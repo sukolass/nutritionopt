@@ -1713,7 +1713,7 @@ function migrateAppStateToV2(state) {
     });
   }
 
-  if ((state.dataVersion || 1) < 2) {
+  if ((state.dataVersion || 1) < 3) {
     const repairList = [...(state.foods || []), ...(state.deletedFoods || [])];
     repairList.forEach(f => {
       const ref = byId[f.id] || byName[f.lebensmittel];
@@ -1725,13 +1725,13 @@ function migrateAppStateToV2(state) {
           }
         });
       } else {
-        ['harnsaeure_aequiv_mg', 'selen_ug', 'o6'].forEach(k => {
+        ['harnsaeure_aequiv_mg', 'selen_ug', 'o6', 'vitamin_b12_ug', 'vitamin_d_ug', 'vitamin_b2_ug'].forEach(k => {
           if (ref[k] !== undefined) f[k] = ref[k];
         });
       }
       if (ref.id) f.id = ref.id;
     });
-    state.dataVersion = 2;
+    state.dataVersion = 3;
   }
 }
 
@@ -1792,6 +1792,77 @@ const NUTRITION_PRESETS = {
       eierschalenpulver: [0.0, 0.01],
       jodiertes_salz: [0.02, 0.045],
       dessauer_leitungswasser: [25.0, 40.0]
+    }
+  },
+  veganA: {
+    label: 'Vegan A: Schoko-Porridge + Minced-Soy-Seitan (2/3)',
+    rules: {
+      haferflocken: [0.40, 0.80],
+      beerenmischung: [1.0, 1.0],
+      neu_kakaopulver_schwach_entoelt: [0.08, 0.12],
+      leinsamen: [0.20, 0.25],
+      walnuesse: [0.0, 0.30],
+      dmbio_paranuss: [0.04, 0.04],
+      reisprotein_isolat_80: [0.20, 0.50],
+      weizengluten_seitan_fix: [0.25, 0.85],
+      vantastic_minced_soy_sojagranulat: [0.70, 1.0],
+      hefeflocken: [0.04, 0.06],
+      kikkoman_sojasauce: [0.05, 0.05],
+      geraeuchertes_paprikapulver: [0.02, 0.02],
+      olivenoel: [0.0, 0.85],
+      tomatenmark: [0.20, 0.30],
+      zwiebeln_gegart: [0.40, 0.50],
+      karotte_gekocht: [0.50, 0.80],
+      paprikaschoten_tk: [0.50, 0.80],
+      kartoffeln_ungeschaelt_gekocht: [0.0, 4.0],
+      sonnenblumenkerne: [0.05, 0.20],
+      neu_kuerbiskerne: [0.0, 0.50],
+      teigwaren_spaghetti_allgemein_trocken: [0.0, 2.2],
+      glasnudeln_trocken: [0.0, 3.8],
+      algenoel_omega_3_epa_dha_vegan: [0.005, 0.012],
+      calciumcitrat_pulver_vegan_21_ca: [0.0, 0.05],
+      vegan_basis_kombi_b12_d3_jod_b2_b5_1_stueck: [1, 1],
+      zitronensaft: [0.15, 0.25],
+      jodiertes_salz: [0.02, 0.045],
+      dessauer_leitungswasser: [25.0, 40.0],
+      vitamin_e_tropfen: [0.0, 1.0]
+    }
+  },
+  veganB: {
+    label: 'Vegan B: Schoko-Porridge + Brokkoli-Bohnen-Tofu (1/3)',
+    rules: {
+      haferflocken: [0.40, 0.80],
+      beerenmischung: [1.0, 1.0],
+      neu_kakaopulver_schwach_entoelt: [0.08, 0.12],
+      leinsamen: [0.20, 0.25],
+      walnuesse: [0.0, 0.30],
+      dmbio_paranuss: [0.04, 0.04],
+      reisprotein_isolat_80: [0.20, 0.50],
+      weizengluten_seitan_fix: [0.25, 0.85],
+      weisse_bohnen_getrocknet: [0.80, 1.25],
+      rewe_naturtofu: [0.50, 1.50],
+      brokkoli_tiefgefroren: [0.80, 1.20],
+      gruenkohl_tk: [0.60, 0.90],
+      senfpulver_senfsaat_gemahlen: [0.01, 0.01],
+      hefeflocken: [0.04, 0.06],
+      kikkoman_sojasauce: [0.05, 0.05],
+      geraeuchertes_paprikapulver: [0.02, 0.02],
+      olivenoel: [0.0, 0.85],
+      tomatenmark: [0.20, 0.30],
+      zwiebeln_gegart: [0.40, 0.50],
+      karotte_gekocht: [0.50, 0.80],
+      kartoffeln_ungeschaelt_gekocht: [0.0, 4.0],
+      sonnenblumenkerne: [0.05, 0.20],
+      neu_kuerbiskerne: [0.0, 0.50],
+      reis: [0.0, 2.2],
+      glasnudeln_trocken: [0.0, 3.8],
+      algenoel_omega_3_epa_dha_vegan: [0.005, 0.012],
+      calciumcitrat_pulver_vegan_21_ca: [0.0, 0.05],
+      vegan_basis_kombi_b12_d3_jod_b2_b5_1_stueck: [1, 1],
+      zitronensaft: [0.15, 0.25],
+      jodiertes_salz: [0.02, 0.045],
+      dessauer_leitungswasser: [25.0, 40.0],
+      vitamin_e_tropfen: [0.0, 1.0]
     }
   }
 };
@@ -2006,18 +2077,28 @@ function loadFromURL(hashOrUrl, { autoSolve = true } = {}) {
 }
 
 let currentTierView = 'rotation';
+let currentTierDiet = 'classic';
 
-function renderTiersTab(viewMode) {
+function renderTiersTab(viewMode, dietMode) {
   if (viewMode) currentTierView = viewMode;
+  if (dietMode) currentTierDiet = dietMode;
   const banner = document.getElementById('tiers-summary-banner');
   const container = document.getElementById('tiers-content');
   if (!container || !banner) return;
 
-  const dataset = window.TIERS_1500_3000;
+  const isVegan = currentTierDiet === 'vegan';
+  const dataset = isVegan ? window.TIERS_VEGAN_1500_3000 : window.TIERS_1500_3000;
   if (!dataset || !Array.isArray(dataset.tiers)) {
     container.innerHTML = '<div style="padding:1rem;color:var(--text2);">Keine Stufendaten geladen (`tiers_data.js`).</div>';
     return;
   }
+
+  document.querySelectorAll('.tier-diet-btn').forEach(btn => {
+    const isAct = btn.dataset.tierDiet === currentTierDiet;
+    btn.classList.toggle('active', isAct);
+    btn.classList.toggle('btn-accent', isAct);
+    btn.classList.toggle('btn-secondary', !isAct);
+  });
 
   document.querySelectorAll('.tier-view-btn').forEach(btn => {
     const isAct = btn.dataset.tierView === currentTierView;
@@ -2026,12 +2107,22 @@ function renderTiersTab(viewMode) {
     btn.classList.toggle('btn-secondary', !isAct);
   });
 
-  if (currentTierView === 'rotation') {
-    banner.innerHTML = '<strong>6-Tage-Rotationsmodell (2/3 Minced Soy + 1/3 Brokkoli-Grünkohl-Bohnen):</strong> 4 Tage <em>Plan A</em> (100 g Vantastic Minced Soy = 45,99 ct/Tag aus 15-kg-Gebinde à 68,99 €) + 2 Tage <em>Plan B</em> (120–125 g weiße Bohnen + Brokkoli + Grünkohl + 1 g Senfpulver frisch). Alle Stufen erfüllen <strong>Protein ≥ 115 g</strong>, <strong>Harnsäure ≤ 500 mg</strong>, <strong>Selen ≥ 70 µg</strong> (durch 4 g dmBio Paranuss separat), <strong>Zink ≥ 12 mg</strong>, <strong>Vit D ≥ 15 µg</strong> (15–16 g/Tag Dorschleber, an 2 Tagen separat), <strong>EPA+DHA ≥ 0,30 g</strong> und <strong>Fettanteil ≤ 35 %</strong>.';
-  } else if (currentTierView === 'planA') {
-    banner.innerHTML = '<strong>Plan A — Vantastic Minced Soy (4 von 6 Tagen):</strong> Salzwasser-Rehydrierung + leicht ausdrücken, Marinade mit Olivenöl, Tomatenmark, 5 g Kikkoman & 2 g geräuchertem Paprikapulver (Airfryer), 4 g Hefeflocken frisch am Tisch. Frühstück: Quark + 180 g Wasser + 4 g Flüssigstevia + 2 g Ceylon-Zimt + 100 g TK-Beeren + Walnüsse + Leinsamen (4 g Paranuss & Dorschleber separat).';
+  if (isVegan) {
+    if (currentTierView === 'rotation') {
+      banner.innerHTML = '<strong>🌱 100 % Vegan (ohne Sojaquark / Sojajoghurt) — 2/3-Rotation:</strong> Frühstück als <em>Warmes Schoko-Beeren-Zimt-Porridge</em> (Haferflocken + 20 g Reisprotein 80% + Kakao + 25 g Leinsamen + Beeren + 4 g Paranuss separat). 4 Tage <em>Vegan A</em> (70 g Minced Soy + 25 g Seitan als knusprige Airfryer-Chunks + Kartoffeln/Pasta) + 2 Tage <em>Vegan B</em> (Brokkoli-Grünkohl-Bohnen-Tofu-Topf + Seitan + 1 g Senfpulver). Mikronährstoffe: Algenöl EPA+DHA, Calciumcitrat & 1× Vegan-Basis (B12/D3/Jod/B2/B5). Alle Stufen erfüllen 100 % aller harten Constraints.';
+    } else if (currentTierView === 'planA') {
+      banner.innerHTML = '<strong>🌱 Vegan A — Schoko-Porridge & Airfryer Minced-Soy-Seitan (4 von 6 Tagen):</strong> 70 g Minced Soy + 25 g Weizengluten verknetet ergeben bissfeste, knusprige Airfryer-Nuggets (PDCAAS ~1,0 durch Lysin+Methionin!). Ohne tierische Produkte, 0 % Sojajoghurt.';
+    } else {
+      banner.innerHTML = '<strong>🌱 Vegan B — Schoko-Porridge & Brokkoli-Grünkohl-Bohnen-Tofu (2 von 6 Tagen):</strong> 80–94 g weiße Bohnen + 50 g Naturtofu + knuspriges Seitan-Topping + 80 g Brokkoli + 60 g Grünkohl + 1 g Senfpulver (erst nach dem Kochen!) + 4 g Hefeflocken frisch am Teller.';
+    }
   } else {
-    banner.innerHTML = '<strong>Plan B — Brokkoli-Grünkohl-Bohnen-Topf (2 von 6 Tagen):</strong> 120–125 g weiße Bohnen getrocknet + 80 g Brokkoli TK + 60 g Grünkohl TK + Reis/Glasnudeln + 1 g Senfpulver (Myrosinase!) & 4 g Hefeflocken erst nach dem Erhitzen unterrühren. Frühstück identisch (ohne Sojaflocken), 4 g Paranuss & Dorschleber separat.';
+    if (currentTierView === 'rotation') {
+      banner.innerHTML = '<strong>6-Tage-Rotationsmodell (2/3 Minced Soy + 1/3 Brokkoli-Grünkohl-Bohnen):</strong> 4 Tage <em>Plan A</em> (100 g Vantastic Minced Soy = 45,99 ct/Tag aus 15-kg-Gebinde à 68,99 €) + 2 Tage <em>Plan B</em> (120–125 g weiße Bohnen + Brokkoli + Grünkohl + 1 g Senfpulver frisch). Alle Stufen erfüllen <strong>Protein ≥ 115 g</strong>, <strong>Harnsäure ≤ 500 mg</strong>, <strong>Selen ≥ 70 µg</strong> (durch 4 g dmBio Paranuss separat), <strong>Zink ≥ 12 mg</strong>, <strong>Vit D ≥ 15 µg</strong> (15–16 g/Tag Dorschleber, an 2 Tagen separat), <strong>EPA+DHA ≥ 0,30 g</strong> und <strong>Fettanteil ≤ 35 %</strong>.';
+    } else if (currentTierView === 'planA') {
+      banner.innerHTML = '<strong>Plan A — Vantastic Minced Soy (4 von 6 Tagen):</strong> Salzwasser-Rehydrierung + leicht ausdrücken, Marinade mit Olivenöl, Tomatenmark, 5 g Kikkoman & 2 g geräuchertem Paprikapulver (Airfryer), 4 g Hefeflocken frisch am Tisch. Frühstück: Quark + 180 g Wasser + 4 g Flüssigstevia + 2 g Ceylon-Zimt + 100 g TK-Beeren + Walnüsse + Leinsamen (4 g Paranuss & Dorschleber separat).';
+    } else {
+      banner.innerHTML = '<strong>Plan B — Brokkoli-Grünkohl-Bohnen-Topf (2 von 6 Tagen):</strong> 120–125 g weiße Bohnen getrocknet + 80 g Brokkoli TK + 60 g Grünkohl TK + Reis/Glasnudeln + 1 g Senfpulver (Myrosinase!) & 4 g Hefeflocken erst nach dem Erhitzen unterrühren. Frühstück identisch (ohne Sojaflocken), 4 g Paranuss & Dorschleber separat.';
+    }
   }
 
   let html = '<div class="tiers-table-wrap"><table class="tiers-table"><thead><tr>';
@@ -2039,8 +2130,8 @@ function renderTiersTab(viewMode) {
   html += '</tr></thead><tbody>';
 
   dataset.tiers.forEach(tier => {
-    const a = tier.planA_MincedSoy;
-    const b = tier.planB_BrokkoliBohnen;
+    const a = isVegan ? tier.planA_VeganSoySeitan : tier.planA_MincedSoy;
+    const b = isVegan ? tier.planB_VeganBrokkoliTofu : tier.planB_BrokkoliBohnen;
     let costDay, cost6, cost30, prot, carbs, sugar, fat, fatPct, fiber, uric, selen, ok;
     if (currentTierView === 'planA') {
       costDay = a.costEur; cost6 = +(a.costEur * 6).toFixed(2); cost30 = +(a.costEur * 30).toFixed(2);
@@ -2063,6 +2154,10 @@ function renderTiersTab(viewMode) {
       ok = tier.rotationAllHardMet;
     }
 
+    const loadPreset = isVegan
+      ? (currentTierView === 'planB' ? 'veganB' : 'veganA')
+      : (currentTierView === 'planB' ? 'planB' : 'planA');
+
     html += `<tr data-testid="tier-row-${tier.kcal}">
       <td><strong>${tier.kcal} kcal</strong></td>
       <td>${costDay.toFixed(2)} €</td>
@@ -2077,21 +2172,23 @@ function renderTiersTab(viewMode) {
       <td class="${ok ? 'tier-status-ok' : 'tier-status-bad'}">${ok ? '✅ OK' : '❌ Prüfen'}</td>
       <td>
         <button class="btn btn-sm btn-secondary" onclick="toggleTierDetails(${tier.kcal})">📋 Details</button>
-        <button class="btn btn-sm btn-accent" onclick="loadTierIntoOptimizer(${tier.kcal}, '${currentTierView === 'planB' ? 'planB' : 'planA'}')">▶ Laden</button>
+        <button class="btn btn-sm btn-accent" onclick="loadTierIntoOptimizer(${tier.kcal}, '${loadPreset}')">▶ Laden</button>
       </td>
     </tr>`;
-    html += `<tr id="tier-detail-${tier.kcal}" class="tiers-detail-row" style="display:none;"><td colspan="12">${buildTierDetailHtml(tier)}</td></tr>`;
+    html += `<tr id="tier-detail-${tier.kcal}" class="tiers-detail-row" style="display:none;"><td colspan="12">${buildTierDetailHtml(tier, isVegan)}</td></tr>`;
   });
 
   html += '</tbody></table></div>';
   container.innerHTML = html;
 }
 
-function buildTierDetailHtml(tier) {
+function buildTierDetailHtml(tier, isVegan) {
+  const planA = isVegan ? tier.planA_VeganSoySeitan : tier.planA_MincedSoy;
+  const planB = isVegan ? tier.planB_VeganBrokkoliTofu : tier.planB_BrokkoliBohnen;
   const renderCard = (title, plan) => {
     const items = (plan.items || []).filter(it => it.grams > 0.05 && it.id !== 'dessauer_leitungswasser');
     const lis = items.map(it => {
-      const unit = it.id === 'dessauer_leitungswasser' ? 'g' : 'g';
+      const unit = window.NutritionOptCore ? window.NutritionOptCore.getFoodUnit(it.name) : (/kapsel|tablette|zehe|stück/i.test(it.name) ? 'Stk' : 'g');
       return `<li><span>${it.name}</span><span><strong>${it.grams.toFixed(1)} ${unit}</strong> <span style="color:var(--text3)">(${it.kcal} kcal · ${(it.costEur * 100).toFixed(1)} ct)</span></span></li>`;
     }).join('');
     return `<div class="tiers-detail-card">
@@ -2100,8 +2197,8 @@ function buildTierDetailHtml(tier) {
     </div>`;
   };
   return `<div class="tiers-detail-grid">
-    ${renderCard('🥩 Plan A: Minced Soy (4/6 Tage)', tier.planA_MincedSoy)}
-    ${renderCard('🥦 Plan B: Brokkoli-Grünkohl-Bohnen (2/6 Tage)', tier.planB_BrokkoliBohnen)}
+    ${renderCard(isVegan ? '🌱 Vegan A: Porridge + Minced-Soy-Seitan (4/6)' : '🥩 Plan A: Minced Soy (4/6 Tage)', planA)}
+    ${renderCard(isVegan ? '🌱 Vegan B: Porridge + Brokkoli-Bohnen-Tofu (2/6)' : '🥦 Plan B: Brokkoli-Grünkohl-Bohnen (2/6 Tage)', planB)}
   </div>`;
 }
 
@@ -2112,7 +2209,7 @@ function toggleTierDetails(kcal) {
 }
 
 function loadTierIntoOptimizer(kcal, presetId) {
-  const preset = presetId === 'planB' ? 'planB' : 'planA';
+  const preset = NUTRITION_PRESETS[presetId] ? presetId : 'planA';
   applyNutritionPreset(preset, kcal);
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
@@ -2133,9 +2230,10 @@ function recomputeTiersLive() {
   const savedRatios = JSON.parse(JSON.stringify(appState.ratios));
 
   try {
-    applyNutritionPreset('planA', 1800);
+    const isVegan = currentTierDiet === 'vegan';
+    applyNutritionPreset(isVegan ? 'veganA' : 'planA', 1800);
     const stateA = JSON.parse(JSON.stringify(appState));
-    applyNutritionPreset('planB', 1800);
+    applyNutritionPreset(isVegan ? 'veganB' : 'planB', 1800);
     const stateB = JSON.parse(JSON.stringify(appState));
 
     const sweepA = window.NutritionOptCore.solveCalorieSweep(stateA, { from: 1500, to: 3000, step: 100, useNiacinEquivalents: true, hardMode: true }, solver);
@@ -2143,7 +2241,10 @@ function recomputeTiersLive() {
 
     const newTiers = sweepA.map((pa, idx) => {
       const pb = sweepB[idx];
-      const rot = window.NutritionOptCore.combineRotation(stateA, [pa, pb], [2, 1], { useNiacinEquivalents: true });
+      const rotState = JSON.parse(JSON.stringify(stateA));
+      if (rotState.constraints.energy_min) rotState.constraints.energy_min.value = pa.kcalTarget;
+      if (rotState.constraints.energy_max) rotState.constraints.energy_max.value = pa.kcalTarget + 20;
+      const rot = window.NutritionOptCore.combineRotation(rotState, [pa, pb], [2, 1], { useNiacinEquivalents: true });
       const toPlanObj = r => ({
         feasible: r.feasible,
         uricLimitUsed: 500,
@@ -2160,23 +2261,27 @@ function recomputeTiersLive() {
         hardMet: !!(r.allHardMet && r.allRatiosMet),
         items: r.items || []
       });
-      const avgCost = rot ? +rot.totalCostEur.toFixed(3) : 0;
+      const avgCost = rot ? +rot.totalCostEur.toFixed(2) : 0;
+      const keyA = isVegan ? 'planA_VeganSoySeitan' : 'planA_MincedSoy';
+      const keyB = isVegan ? 'planB_VeganBrokkoliTofu' : 'planB_BrokkoliBohnen';
       return {
         kcal: pa.kcalTarget,
         rotation2of3AvgCostEur: avgCost,
         rotation6DayCostEur: +(avgCost * 6).toFixed(2),
         rotationMonthCostEur: +(avgCost * 30).toFixed(2),
-        rotationAllHardMet: !!(pa.feasible && pa.allHardMet && pb.feasible && pb.allHardMet),
-        planA_MincedSoy: toPlanObj(pa),
-        planB_BrokkoliBohnen: toPlanObj(pb)
+        rotationAllHardMet: !!(pa.feasible && pa.allHardMet && pb.feasible && pb.allHardMet && rot && rot.allHardMet),
+        [keyA]: toPlanObj(pa),
+        [keyB]: toPlanObj(pb)
       };
     });
 
-    window.TIERS_1500_3000 = {
+    const outObj = {
       generatedAt: new Date().toISOString(),
-      rotation: '2/3 Minced Soy + 1/3 Brokkoli-Grünkohl-Bohnen (Live berechnet)',
+      rotation: isVegan ? '100% Vegan Live berechnet' : '2/3 Minced Soy + 1/3 Brokkoli-Grünkohl-Bohnen (Live berechnet)',
       tiers: newTiers
     };
+    if (isVegan) window.TIERS_VEGAN_1500_3000 = outObj;
+    else window.TIERS_1500_3000 = outObj;
   } finally {
     appState.foods = savedFoods;
     appState.constraints = savedConstraints;
@@ -2185,16 +2290,18 @@ function recomputeTiersLive() {
     renderFoodsTable();
     renderConstraints();
     syncKcalSliders();
-    renderTiersTab(currentTierView);
+    renderTiersTab(currentTierView, currentTierDiet);
   }
 }
 
 function buildTiersMarkdown() {
-  const dataset = window.TIERS_1500_3000;
+  const isVegan = currentTierDiet === 'vegan';
+  const dataset = isVegan ? window.TIERS_VEGAN_1500_3000 : window.TIERS_1500_3000;
   if (!dataset || !dataset.tiers) return '';
   const lines = ['| Stufe | Kosten/Tag | 6-Tage | Protein | KH | Fett (%) | Ballastst. | Harnsäure | Selen | Status |', '| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |'];
   dataset.tiers.forEach(t => {
-    const a = t.planA_MincedSoy, b = t.planB_BrokkoliBohnen;
+    const a = isVegan ? t.planA_VeganSoySeitan : t.planA_MincedSoy;
+    const b = isVegan ? t.planB_VeganBrokkoliTofu : t.planB_BrokkoliBohnen;
     const avg = currentTierView === 'planA' ? a : (currentTierView === 'planB' ? b : null);
     const costDay = avg ? avg.costEur : t.rotation2of3AvgCostEur;
     const cost6 = avg ? +(avg.costEur * 6).toFixed(2) : t.rotation6DayCostEur;

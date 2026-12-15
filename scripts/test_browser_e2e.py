@@ -53,7 +53,7 @@ def main():
         assert ver == "2.0.0", f"Unexpected version: {ver}"
 
         foods_count = driver.execute_script("return window.NutritionOpt.getState().foods.length;")
-        assert foods_count == 160, f"Expected 160 foods in UI, got {foods_count}"
+        assert foods_count == 165, f"Expected 165 foods in UI, got {foods_count}"
 
         # Test Preset Plan A @ 1800 kcal via Agent API + UI render
         driver.execute_script("""
@@ -89,6 +89,37 @@ def main():
 
         tiers_shot = ARTIFACTS / "screenshot_nutritionopt_v2_tiers.png"
         driver.save_screenshot(str(tiers_shot))
+
+        # Test Vegan toggle inside Tiers tab & Vegan Preset solve
+        driver.find_element(By.CSS_SELECTOR, '[data-testid="btn-tier-diet-vegan"]').click()
+        time.sleep(0.3)
+        vegan_rows = driver.find_elements(By.CSS_SELECTOR, 'tr[data-testid^="tier-row-"]')
+        assert len(vegan_rows) == 16, f"Expected 16 vegan tier rows, got {len(vegan_rows)}"
+        assert "Prüfen" not in driver.find_element(By.CSS_SELECTOR, '[data-testid="tiers-content"]').text
+        driver.execute_script("toggleTierDetails(1800);")
+        time.sleep(0.3)
+        vegan_tiers_shot = ARTIFACTS / "screenshot_nutritionopt_v2_vegan_tiers.png"
+        driver.save_screenshot(str(vegan_tiers_shot))
+
+        driver.execute_script("""
+            document.querySelector('[data-testid="tab-results"]').click();
+            window.NutritionOpt.applyPreset('veganA', 1800);
+            window.NutritionOpt.solve({ updateUI: true });
+        """)
+        time.sleep(0.8)
+        vegan_status = driver.find_element(By.CSS_SELECTOR, '[data-testid="result-status"]').text
+        assert "✅" in vegan_status, f"Vegan A solve failed: {vegan_status}"
+        vegan_foods = driver.find_element(By.CSS_SELECTOR, '[data-testid="result-foods"]').text
+        assert "Weizengluten" in vegan_foods and "Reisprotein" in vegan_foods, f"Vegan proteins missing in UI: {vegan_foods}"
+        vegan_res = driver.execute_script("return window.NutritionOpt.getLastResult();")
+        assert vegan_res and vegan_res["allHardMet"] is True, f"Vegan hard constraints not met: {vegan_res}"
+
+        # Restore Plan A before Share URL check
+        driver.execute_script("""
+            window.NutritionOpt.applyPreset('planA', 1800);
+            window.NutritionOpt.solve({ updateUI: true });
+        """)
+        time.sleep(0.5)
 
         # Test Share URL round-trip into clean localStorage session (fresh navigation via about:blank)
         share_url = driver.execute_script("return window.NutritionOpt.exportShareURL();")

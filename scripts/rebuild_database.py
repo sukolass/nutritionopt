@@ -71,7 +71,15 @@ REPAIRS = {
         "einfach_ungesaettigt_g": 23.3, "o6": 13.2, "o3ala": 0.25,
         "kohlenhydrate_g": 11.6, "zucker_g": 7.7, "ballaststoffe_g": 10.3,
         "harnsaeure_aequiv_mg": 25, "selen_ug": 7
-    }
+    },
+    # Vegan audit fixes: remove biologically inactive/phantom plant B12 & Vit D; set USDA B2
+    "Leinsamen": {"vitamin_d_ug": 0},
+    "[NEU] Hanfsamen geschält": {"vitamin_d_ug": 0},
+    "[NEU] Kakaopulver schwach entölt": {"vitamin_b12_ug": 0, "vitamin_d_ug": 0},
+    "[NEU] Spirulina getrocknet": {"vitamin_b12_ug": 0},
+    "[NEU] Tempeh": {"vitamin_b12_ug": 0},
+    "Mandel süß roh": {"vitamin_b2_ug": 1138},
+    "[NEU] Champignons roh": {"vitamin_b2_ug": 400},
 }
 
 # 2. Missing uric acid equivalents (BLS Purintabelle, mg/100g)
@@ -290,6 +298,71 @@ NEW_FOODS = [
         "natrium_mg": 3, "kalium_mg": 659, "calcium_mg": 160, "magnesium_mg": 376, "phosphor_mg": 725,
         "chlorid_mg": 5, "eisen_ug": 2430, "zink_ug": 4060, "kupfer_ug": 1740, "mangan_ug": 1220,
         "fluorid_ug": 0, "iodid_ug": 0, "selen_ug": 1917, "harnsaeure_aequiv_mg": 22, "wasser_g": 3.5
+    },
+    {
+        "lebensmittel": "Weizengluten (Seitan-Fix)",
+        "pro_100g_kcal": 378, "preis_pro_100g_cent": 75, "eiweiss_g": 78, "ballaststoffe_g": 0.6,
+        "salz_g": 0.07, "kohlenhydrate_g": 11.0, "zucker_g": 0.3, "fett_g": 1.8, "ges_fett_g": 0.3,
+        "einfach_ungesaettigt_g": 0.3, "o6": 0.9, "o3ala": 0.08, "o3epa_dha": 0,
+        "lysin_mg": 840, "methionin_mg": 1200, "leucin_mg": 4080,
+        "vitamin_a_ug": 0, "vitamin_b1_ug": 0, "vitamin_b2_ug": 0, "vitamin_b3_ug": 0,
+        "vitamin_b5_ug": 0, "vitamin_b6_ug": 0, "vitamin_b7_ug": 0, "vitamin_b9_ug": 0,
+        "vitamin_b12_ug": 0, "vitamin_c_ug": 0, "vitamin_d_ug": 0, "vitamin_e_ug": 0, "vitamin_k_ug": 0,
+        "natrium_mg": 29, "kalium_mg": 100, "calcium_mg": 40, "magnesium_mg": 25, "phosphor_mg": 260,
+        "chlorid_mg": 45, "eisen_ug": 5200, "zink_ug": 850, "kupfer_ug": 180, "mangan_ug": 350,
+        "fluorid_ug": 0, "iodid_ug": 0, "selen_ug": 39, "harnsaeure_aequiv_mg": 30, "wasser_g": 8.0
+    },
+    {
+        "lebensmittel": "Reisprotein-Isolat (80%)",
+        "pro_100g_kcal": 390, "preis_pro_100g_cent": 190, "eiweiss_g": 82, "ballaststoffe_g": 3.5,
+        "salz_g": 0.13, "kohlenhydrate_g": 4.0, "zucker_g": 0.2, "fett_g": 3.0, "ges_fett_g": 0.8,
+        "einfach_ungesaettigt_g": 1.0, "o6": 1.1, "o3ala": 0.05, "o3epa_dha": 0,
+        "lysin_mg": 2600, "methionin_mg": 1950, "leucin_mg": 6200,
+        "vitamin_a_ug": 0, "vitamin_b1_ug": 0, "vitamin_b2_ug": 0, "vitamin_b3_ug": 0,
+        "vitamin_b5_ug": 0, "vitamin_b6_ug": 0, "vitamin_b7_ug": 0, "vitamin_b9_ug": 0,
+        "vitamin_b12_ug": 0, "vitamin_c_ug": 0, "vitamin_d_ug": 0, "vitamin_e_ug": 0, "vitamin_k_ug": 0,
+        "natrium_mg": 50, "kalium_mg": 60, "calcium_mg": 12, "magnesium_mg": 25, "phosphor_mg": 150,
+        "chlorid_mg": 75, "eisen_ug": 2700, "zink_ug": 600, "kupfer_ug": 120, "mangan_ug": 250,
+        "fluorid_ug": 0, "iodid_ug": 0, "selen_ug": 1.2, "harnsaeure_aequiv_mg": 25, "wasser_g": 5.0
+    },
+    {
+        "lebensmittel": "Algenöl Omega-3 (EPA+DHA, vegan)",
+        "pro_100g_kcal": 900, "preis_pro_100g_cent": 2270, "eiweiss_g": 0, "ballaststoffe_g": 0,
+        "salz_g": 0, "kohlenhydrate_g": 0, "zucker_g": 0, "fett_g": 100, "ges_fett_g": 20,
+        "einfach_ungesaettigt_g": 10, "o6": 2.0, "o3ala": 1.0, "o3epa_dha": 66.6,
+        "lysin_mg": 0, "methionin_mg": 0, "leucin_mg": 0,
+        "vitamin_a_ug": 0, "vitamin_b1_ug": 0, "vitamin_b2_ug": 0, "vitamin_b3_ug": 0,
+        "vitamin_b5_ug": 0, "vitamin_b6_ug": 0, "vitamin_b7_ug": 0, "vitamin_b9_ug": 0,
+        "vitamin_b12_ug": 0, "vitamin_c_ug": 0, "vitamin_d_ug": 0, "vitamin_e_ug": 15000, "vitamin_k_ug": 0,
+        "natrium_mg": 0, "kalium_mg": 0, "calcium_mg": 0, "magnesium_mg": 0, "phosphor_mg": 0,
+        "chlorid_mg": 0, "eisen_ug": 0, "zink_ug": 0, "kupfer_ug": 0, "mangan_ug": 0,
+        "fluorid_ug": 0, "iodid_ug": 0, "selen_ug": 0, "harnsaeure_aequiv_mg": 0, "wasser_g": 0
+    },
+    {
+        "lebensmittel": "Calciumcitrat Pulver (vegan, 21% Ca)",
+        "pro_100g_kcal": 0, "preis_pro_100g_cent": 175, "eiweiss_g": 0, "ballaststoffe_g": 0,
+        "salz_g": 0, "kohlenhydrate_g": 0, "zucker_g": 0, "fett_g": 0, "ges_fett_g": 0,
+        "einfach_ungesaettigt_g": 0, "o6": 0, "o3ala": 0, "o3epa_dha": 0,
+        "lysin_mg": 0, "methionin_mg": 0, "leucin_mg": 0,
+        "vitamin_a_ug": 0, "vitamin_b1_ug": 0, "vitamin_b2_ug": 0, "vitamin_b3_ug": 0,
+        "vitamin_b5_ug": 0, "vitamin_b6_ug": 0, "vitamin_b7_ug": 0, "vitamin_b9_ug": 0,
+        "vitamin_b12_ug": 0, "vitamin_c_ug": 0, "vitamin_d_ug": 0, "vitamin_e_ug": 0, "vitamin_k_ug": 0,
+        "natrium_mg": 0, "kalium_mg": 0, "calcium_mg": 21000, "magnesium_mg": 0, "phosphor_mg": 0,
+        "chlorid_mg": 0, "eisen_ug": 0, "zink_ug": 0, "kupfer_ug": 0, "mangan_ug": 0,
+        "fluorid_ug": 0, "iodid_ug": 0, "selen_ug": 0, "harnsaeure_aequiv_mg": 0, "wasser_g": 0
+    },
+    {
+        "lebensmittel": "Vegan-Basis-Kombi (B12/D3/Jod/B2/B5, 1 Stück)",
+        "pro_100g_kcal": 0, "preis_pro_100g_cent": 15.0, "eiweiss_g": 0, "ballaststoffe_g": 0,
+        "salz_g": 0, "kohlenhydrate_g": 0, "zucker_g": 0, "fett_g": 0, "ges_fett_g": 0,
+        "einfach_ungesaettigt_g": 0, "o6": 0, "o3ala": 0, "o3epa_dha": 0,
+        "lysin_mg": 0, "methionin_mg": 0, "leucin_mg": 0,
+        "vitamin_a_ug": 0, "vitamin_b1_ug": 0, "vitamin_b2_ug": 1400, "vitamin_b3_ug": 0,
+        "vitamin_b5_ug": 3000, "vitamin_b6_ug": 0, "vitamin_b7_ug": 0, "vitamin_b9_ug": 0,
+        "vitamin_b12_ug": 10, "vitamin_c_ug": 0, "vitamin_d_ug": 25, "vitamin_e_ug": 0, "vitamin_k_ug": 0,
+        "natrium_mg": 0, "kalium_mg": 0, "calcium_mg": 0, "magnesium_mg": 0, "phosphor_mg": 0,
+        "chlorid_mg": 0, "eisen_ug": 0, "zink_ug": 0, "kupfer_ug": 0, "mangan_ug": 0,
+        "fluorid_ug": 0, "iodid_ug": 100, "selen_ug": 0, "harnsaeure_aequiv_mg": 0, "wasser_g": 0
     }
 ]
 
@@ -336,7 +409,7 @@ arr_D_foods = [f for f in foods[26:] if (f.get("is_new") or f["lebensmittel"].st
 # Preserve order: orig first 13 (_A), next 13 (_B), rest non-[NEU] (_C), then [NEU] (_D)
 ordered_foods = foods[:26] + arr_C_foods + arr_D_foods
 state["foods"] = ordered_foods
-state["dataVersion"] = 2
+state["dataVersion"] = 3
 
 # Update foods_a.js (keep _A_META), foods_b.js (keep _B_META), foods_c.js, foods_d.js
 fa_old = open(os.path.join(REPO, "foods_a.js"), encoding="utf-8").read()
@@ -366,7 +439,7 @@ with open(os.path.join(REPO, "initial_state.js"), "w", encoding="utf-8", newline
 
 # Machine-readable JSON files for agents & external tools
 with open(os.path.join(REPO, "foods.json"), "w", encoding="utf-8", newline="\n") as fh:
-    json.dump({"version": 2, "count": len(ordered_foods), "foods": ordered_foods}, fh, ensure_ascii=False, indent=2)
+    json.dump({"version": 3, "count": len(ordered_foods), "foods": ordered_foods}, fh, ensure_ascii=False, indent=2)
 
 # Export constraints & ratios cleanly from initial_state
 with open(os.path.join(REPO, "constraints.json"), "w", encoding="utf-8", newline="\n") as fh:

@@ -7,11 +7,12 @@ const REPO = path.resolve(__dirname, '..');
 const foodsDb = JSON.parse(fs.readFileSync(path.join(REPO, 'foods.json'), 'utf-8')).foods;
 const crDb = JSON.parse(fs.readFileSync(path.join(REPO, 'constraints.json'), 'utf-8'));
 const tiersData = JSON.parse(fs.readFileSync(path.join(REPO, 'tiers_1500_3000.json'), 'utf-8'));
+const veganTiersData = JSON.parse(fs.readFileSync(path.join(REPO, 'tiers_vegan_1500_3000.json'), 'utf-8'));
 
 // 1. Database integrity checks
-assert.strictEqual(foodsDb.length, 160, `Expected 160 foods, got ${foodsDb.length}`);
+assert.strictEqual(foodsDb.length, 165, `Expected 165 foods, got ${foodsDb.length}`);
 const ids = new Set(foodsDb.map(f => f.id));
-assert.strictEqual(ids.size, 160, `Expected 160 unique IDs, got ${ids.size}`);
+assert.strictEqual(ids.size, 165, `Expected 165 unique IDs, got ${ids.size}`);
 
 const dairyEggRe = /quark|käse|milch|joghurt|skyr|kefir|molke|whey|mozzarella|feta|ricotta|parmesan|gouda|emmental|cheddar|\bei\b|vollei|eiklar|eierschale/i;
 const noO6FatRe = /kokos|butter|mct/i;
@@ -31,6 +32,12 @@ assert(Math.abs(byId.vantastic_minced_soy_sojagranulat.preis_pro_100g_cent - 45.
 assert.strictEqual(byId.vantastic_minced_soy_sojagranulat.eiweiss_g, 49);
 assert.strictEqual(byId.dmbio_paranuss.selen_ug, 1917);
 assert.strictEqual(byId.neu_kichererbsen_getrocknet.pro_100g_kcal, 364);
+assert.strictEqual(byId.leinsamen.vitamin_d_ug, 0);
+assert.strictEqual(byId.neu_spirulina_getrocknet.vitamin_b12_ug, 0);
+assert.strictEqual(byId.neu_kakaopulver_schwach_entoelt.vitamin_b12_ug, 0);
+assert.strictEqual(byId.mandel_suess_roh.vitamin_b2_ug, 1138);
+assert.strictEqual(byId.weizengluten_seitan_fix.eiweiss_g, 78);
+assert.strictEqual(byId.reisprotein_isolat_80.eiweiss_g, 82);
 
 // 3. Audit & Diagnose intentional violation detection
 const testState = {
@@ -111,4 +118,29 @@ if (fs.existsSync(cachedSolverPath)) {
   });
 }
 
-console.log(`ALL NODE UNIT TESTS PASSED! (${verifiedPlans} tier plans audited = 100% GREEN, 160 foods verified)`);
+console.log(`ALL CLASSIC CHECKS PASSED (${verifiedPlans} plans). Auditing 32 VEGAN plans...`);
+
+assert.strictEqual(veganTiersData.tiers.length, 16, 'Expected 16 vegan tiers');
+let verifiedVeganPlans = 0;
+veganTiersData.tiers.forEach(tier => {
+  assert.strictEqual(tier.rotationAllHardMet, true, `Vegan tier ${tier.kcal} rotationAllHardMet false`);
+  [['planA_VeganSoySeitan', tier.planA_VeganSoySeitan], ['planB_VeganBrokkoliTofu', tier.planB_VeganBrokkoliTofu]].forEach(([label, plan]) => {
+    const qtyMap = {};
+    plan.items.forEach(it => { qtyMap[it.id] = it.qty100g; });
+    const c = JSON.parse(JSON.stringify(strictConstraints));
+    c.energy_min.value = tier.kcal;
+    c.energy_max.value = tier.kcal + 20;
+    const res = core.audit({ foods: foodsDb, constraints: c, ratios: strictRatios }, qtyMap, { useNiacinEquivalents: true });
+    const realViolations = res.violations.filter(v => Math.abs(v.delta) > 1.0);
+    assert.strictEqual(realViolations.length, 0, `Vegan ${tier.kcal} ${label} violations: ${JSON.stringify(realViolations)}`);
+    assert(res.achieved.uric_acid <= 500.5, `Vegan ${tier.kcal} ${label} uric=${res.achieved.uric_acid}`);
+    assert(res.achieved.selen >= 69.5, `Vegan ${tier.kcal} ${label} selen=${res.achieved.selen}`);
+    assert(res.macros.proteinG >= 114.9, `Vegan ${tier.kcal} ${label} protein=${res.macros.proteinG}`);
+    assert(res.achieved.vit_b12 >= 4.0, `Vegan ${tier.kcal} ${label} b12=${res.achieved.vit_b12}`);
+    assert(res.achieved.vit_d >= 15.0, `Vegan ${tier.kcal} ${label} d=${res.achieved.vit_d}`);
+    assert(res.achieved.epa_dha >= 0.30, `Vegan ${tier.kcal} ${label} epa=${res.achieved.epa_dha}`);
+    verifiedVeganPlans++;
+  });
+});
+
+console.log(`ALL NODE UNIT TESTS PASSED! (${verifiedPlans} classic + ${verifiedVeganPlans} vegan tier plans = 100% GREEN, 165 foods verified)`);

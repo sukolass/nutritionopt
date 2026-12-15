@@ -66,6 +66,12 @@ function setupEventListeners() {
     });
   });
 
+  document.querySelectorAll('.tier-diet-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (typeof renderTiersTab === 'function') renderTiersTab(undefined, btn.dataset.tierDiet);
+    });
+  });
+
   document.querySelectorAll('.tier-view-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       if (typeof renderTiersTab === 'function') renderTiersTab(btn.dataset.tierView);
