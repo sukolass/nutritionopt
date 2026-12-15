@@ -47,18 +47,19 @@ function buildPlanBaseState(planKey) {
   const cBase = {
     magerquark: [2.5, 5.5],
     beerenmischung: [1.0, 1.0],
-    haferflocken: [0.0, 0.6],
-    walnuesse: [0.0, 0.3],
+    haferflocken: [0.0, 1.2],
+    walnuesse: [0.0, 0.45],
+    erdnussmus: [0.0, 0.45],
     leinoel: [0.05, 0.12],
     neu_flohsamenschalen: [0.0, 0.10],
     dmbio_paranuss: [0.04, 0.04],
     hefeflocken: [0.04, 0.12],
     kikkoman_sojasauce: [0.05, 0.05],
     geraeuchertes_paprikapulver: [0.02, 0.02],
-    olivenoel: [0.05, 0.85],
+    olivenoel: [0.05, 0.40],
     tomatenmark: [0.20, 0.30],
     zwiebeln_gegart: [0.40, 0.50],
-    sonnenblumenkerne: [0.05, 0.15],
+    sonnenblumenkerne: [0.05, 0.20],
     huehnerei_vollei: [0.60, 1.80],
     dorschleber_roh: [0.15, 0.18],
     zitronensaft: [0.25, 0.25],
@@ -72,16 +73,17 @@ function buildPlanBaseState(planKey) {
     rules = {
       ...cBase,
       vantastic_minced_soy_sojagranulat: [1.0, 1.0],
-      teigwaren_spaghetti_allgemein_trocken: [0.0, 2.2],
-      glasnudeln_trocken: [0.0, 3.8],
+      teigwaren_spaghetti_allgemein_trocken: [0.0, 2.8],
+      glasnudeln_trocken: [0.0, 1.5],
       paprikaschoten_tk: [0.50, 0.80]
     };
   } else if (planKey === 'planA2') {
     rules = {
       ...cBase,
       vantastic_minced_soy_sojagranulat: [1.0, 1.0],
-      kartoffeln_ungeschaelt_gekocht: [1.5, 5.0],
-      glasnudeln_trocken: [0.0, 3.8],
+      kartoffeln_ungeschaelt_gekocht: [1.5, 6.0],
+      reis: [0.0, 2.5],
+      glasnudeln_trocken: [0.0, 1.5],
       karotte_gekocht: [0.50, 1.0],
       neu_weisskohl_roh: [0.60, 1.2]
     };
@@ -90,21 +92,21 @@ function buildPlanBaseState(planKey) {
       ...cBase,
       vantastic_minced_soy_sojagranulat: [1.0, 1.0],
       neu_weisskohl_roh: [2.0, 3.5],
-      reis: [0.0, 2.2],
-      glasnudeln_trocken: [0.0, 3.8],
+      reis: [0.0, 2.8],
+      glasnudeln_trocken: [0.0, 1.5],
       senfpulver_senfsaat_gemahlen: [0.01, 0.01]
     };
   } else {
     rules = {
       ...cBase,
-      olivenoel: [0.0, 0.85],
+      olivenoel: [0.0, 0.40],
       huehnerei_vollei: [1.20, 2.40],
       weisse_bohnen_getrocknet: [1.0, 1.25],
       brokkoli_tiefgefroren: [0.80, 1.20],
       gruenkohl_tk: [0.60, 0.90],
       senfpulver_senfsaat_gemahlen: [0.01, 0.01],
-      reis: [0.0, 2.2],
-      glasnudeln_trocken: [0.0, 3.8]
+      reis: [0.0, 2.8],
+      glasnudeln_trocken: [0.0, 1.5]
     };
   }
 
@@ -138,7 +140,7 @@ function buildPlanBaseState(planKey) {
         s.constraints.uric_acid_max.value = uricLim;
         const test = core.solve(s, solver, { hardMode: true, enforceRatios: true, useNiacinEquivalents: true });
         if (test.feasible && test.allHardMet && test.allRatiosMet) {
-          chosenLimit = uricLim;
+          chosenLimit = core.getUricMaxForCalories(kcal, uricLim);
           res = test;
           break;
         }
@@ -169,7 +171,7 @@ function buildPlanBaseState(planKey) {
   const compactItems = (res) => (res.items || []).map(it => ({
     id: it.id,
     name: it.name,
-    qty100g: Number(it.qty100g.toFixed(4)),
+    qty100g: Number(it.qty100g.toFixed(5)),
     grams: Number(it.gramsOrUnits.toFixed(2)),
     kcal: Math.round(it.kcal),
     costEur: Number(it.costEur.toFixed(3))

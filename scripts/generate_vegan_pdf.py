@@ -37,6 +37,7 @@ BREAKFAST_IDS = {
     "leinoel",
     "neu_flohsamenschalen",
     "walnuesse",
+    "erdnussmus",
     "dmbio_paranuss",
     "reisprotein_isolat_80",
     "neu_kuerbiskerne",
@@ -119,8 +120,8 @@ def build_pdf(out_path: Path):
     story.append(Paragraph("100 % Vegan — 3-Plan-Rotation (2× Soy-Seitan + 1× ohne Soy) · 1.500–3.000 kcal", st_title))
     story.append(Paragraph(
         "Komplett pflanzliche Alternative auf Basis verifizierter BLS/USDA-Daten (ohne Sojaquark/Sojajoghurt, inkl. Bereinigung inaktiver Pflanzen-B12/Vit-D-Scheinwerte). "
-        "Alle 48 Einzelpläne & 16 Rotationsstufen (2× V-A1 + 2× V-A2 + 2× V-B) erfüllen 100 % aller harten Constraints: Protein ≥ 115 g (PDCAAS ~1,0), "
-        "Harnsäure ≤ 500 mg, Selen ≥ 70 µg, Zink ≥ 12 mg, Calcium ≥ 1.000 mg, Vit D ≥ 15 µg, EPA+DHA ≥ 0,30 g, B12 ≥ 4 µg, Jod ≥ 200 µg, Fett ≤ 35 %, B3-Äquiv ≥ 5 µg/kcal.",
+        "Alle 48 Einzelpläne & 16 Rotationsstufen (2× V-A1 + 2× V-A2 + 2× V-B) erfüllen 100 % aller harten Constraints inkl. Olivenöl ≤ 40 g/Tag, Glasnudeln ≤ 150 g/Tag: Protein ≥ 115 g (PDCAAS ~1,0), "
+        "Harnsäure ≤ 500 mg bis 2.000 kcal (darüber moderat mitskaliert bis 650 mg bei 3.000 kcal für Vollwert-KH & Nüsse), Selen ≥ 70 µg, Zink ≥ 12 mg, Calcium ≥ 1.000 mg, Vit D ≥ 15 µg, EPA+DHA ≥ 0,30 g, B12 ≥ 4 µg, Jod ≥ 200 µg, Fett ≤ 35 %, B3-Äquiv ≥ 5 µg/kcal.",
         st_body,
     ))
     story.append(Spacer(1, 3 * mm))

@@ -425,6 +425,8 @@ function runOptimization() {
     let limitValue = c.value;
     if (key === 'sugar_max' || (c.field === 'zucker_g' && type === 'max')) {
       limitValue = window.NutritionOptCore ? window.NutritionOptCore.getSugarMaxForCalories(targetCalories, limitValue) : limitValue;
+    } else if (key === 'uric_acid_max' || (c.field === 'harnsaeure_aequiv_mg' && type === 'max')) {
+      limitValue = window.NutritionOptCore ? window.NutritionOptCore.getUricMaxForCalories(targetCalories, limitValue) : limitValue;
     } else if (type === 'max' && scaleFields.includes(c.field)) {
       limitValue *= athleteScale;
     }
@@ -1099,6 +1101,8 @@ function displayResults(result, model, slackInfo, paramMap) {
     let effVal = Number(c.value);
     if (key === 'sugar_max' || (c.field === 'zucker_g' && type === 'max')) {
       effVal = window.NutritionOptCore ? window.NutritionOptCore.getSugarMaxForCalories(proofTargetKcal, effVal) : effVal;
+    } else if (key === 'uric_acid_max' || (c.field === 'harnsaeure_aequiv_mg' && type === 'max')) {
+      effVal = window.NutritionOptCore ? window.NutritionOptCore.getUricMaxForCalories(proofTargetKcal, effVal) : effVal;
     } else if (type === 'max' && proofScaleFields.includes(c.field)) {
       effVal *= proofAthleteScale;
     }
@@ -2251,6 +2255,8 @@ function buildAndSolveModel(constraintKey, constraintValue, opts = {}) {
 
     if (key !== constraintKey && (key === 'sugar_max' || (c.field === 'zucker_g' && type === 'max'))) {
       limitValue = window.NutritionOptCore ? window.NutritionOptCore.getSugarMaxForCalories(currentEnergyMin, limitValue) : limitValue;
+    } else if (key !== constraintKey && (key === 'uric_acid_max' || (c.field === 'harnsaeure_aequiv_mg' && type === 'max'))) {
+      limitValue = window.NutritionOptCore ? window.NutritionOptCore.getUricMaxForCalories(currentEnergyMin, limitValue) : limitValue;
     } else if (key !== constraintKey && type === 'max' && scaleFields.includes(c.field) && !(constraintKey === 'energy_min' && baseKey === 'energy')) {
       limitValue *= athleteScale;
     }

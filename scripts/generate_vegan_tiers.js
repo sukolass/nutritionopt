@@ -38,19 +38,20 @@ function buildVeganBaseState(planKey) {
   ratios.k_na_min.enabled = false;
 
   const common = {
-    haferflocken: [0.40, 0.80],
+    haferflocken: [0.40, 1.2],
     beerenmischung: [1.0, 1.0],
     neu_kakaopulver_schwach_entoelt: [0.05, 0.05],
     leinoel: [0.05, 0.12],
     neu_flohsamenschalen: [0.0, 0.10],
-    walnuesse: [0.0, 0.30],
+    walnuesse: [0.0, 0.45],
+    erdnussmus: [0.0, 0.45],
     dmbio_paranuss: [0.04, 0.04],
     reisprotein_isolat_80: [0.20, 0.50],
     weizengluten_seitan_fix: [0.25, 0.85],
     hefeflocken: [0.04, 0.06],
     kikkoman_sojasauce: [0.05, 0.05],
     geraeuchertes_paprikapulver: [0.02, 0.02],
-    olivenoel: [0.0, 0.85],
+    olivenoel: [0.0, 0.40],
     tomatenmark: [0.20, 0.30],
     zwiebeln_gegart: [0.40, 0.50],
     karotte_gekocht: [0.50, 0.80],
@@ -62,7 +63,7 @@ function buildVeganBaseState(planKey) {
     zitronensaft: [0.15, 0.25],
     jodiertes_salz: [0.02, 0.045],
     dessauer_leitungswasser: [25.0, 40.0],
-    glasnudeln_trocken: [0.0, 3.8],
+    glasnudeln_trocken: [0.0, 1.5],
     vitamin_e_tropfen: [0.0, 1.0]
   };
 
@@ -73,25 +74,26 @@ function buildVeganBaseState(planKey) {
       vantastic_minced_soy_sojagranulat: [0.70, 1.0],
       paprikaschoten_tk: [0.50, 0.80],
       spinat_tiefgefroren: [0.50, 1.20],
-      teigwaren_spaghetti_allgemein_trocken: [0.0, 2.2]
+      teigwaren_spaghetti_allgemein_trocken: [0.0, 2.8]
     };
   } else if (planKey === 'veganA2') {
     rules = {
       ...common,
       vantastic_minced_soy_sojagranulat: [0.70, 1.0],
-      kartoffeln_ungeschaelt_gekocht: [1.5, 5.0],
+      kartoffeln_ungeschaelt_gekocht: [1.5, 6.0],
+      reis: [0.0, 2.5],
       neu_weisskohl_roh: [0.60, 1.2]
     };
   } else {
     rules = {
       ...common,
-      kartoffeln_ungeschaelt_gekocht: [0.0, 4.0],
+      kartoffeln_ungeschaelt_gekocht: [0.0, 5.0],
       weisse_bohnen_getrocknet: [0.80, 1.25],
       rewe_naturtofu: [0.50, 1.50],
       brokkoli_tiefgefroren: [0.80, 1.20],
       gruenkohl_tk: [0.60, 0.90],
       senfpulver_senfsaat_gemahlen: [0.01, 0.01],
-      reis: [0.0, 2.2]
+      reis: [0.0, 2.8]
     };
   }
 
@@ -123,7 +125,7 @@ function buildVeganBaseState(planKey) {
   const compactItems = (res) => (res.items || []).map(it => ({
     id: it.id,
     name: it.name,
-    qty100g: Number(it.qty100g.toFixed(4)),
+    qty100g: Number(it.qty100g.toFixed(5)),
     grams: Number(it.gramsOrUnits.toFixed(2)),
     kcal: Math.round(it.kcal),
     costEur: Number(it.costEur.toFixed(3))
@@ -131,7 +133,7 @@ function buildVeganBaseState(planKey) {
 
   const formatPlanSummary = (r) => ({
     feasible: r.feasible && r.allHardMet,
-    uricLimitUsed: 500,
+    uricLimitUsed: core.getUricMaxForCalories(r.kcalTarget, 500),
     costEur: Number(r.totalCostEur.toFixed(2)),
     kcal: Number(r.totalKcal.toFixed(1)),
     proteinG: Number(r.macros.proteinG.toFixed(1)),

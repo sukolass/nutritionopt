@@ -1771,18 +1771,19 @@ function migrateAppStateToV2(state) {
 const CLASSIC_BASE_RULES = {
   magerquark: [2.5, 5.5],
   beerenmischung: [1.0, 1.0],
-  haferflocken: [0.0, 0.6],
-  walnuesse: [0.0, 0.3],
+  haferflocken: [0.0, 1.2],
+  walnuesse: [0.0, 0.45],
+  erdnussmus: [0.0, 0.45],
   leinoel: [0.05, 0.12],
   neu_flohsamenschalen: [0.0, 0.10],
   dmbio_paranuss: [0.04, 0.04],
   hefeflocken: [0.04, 0.12],
   kikkoman_sojasauce: [0.05, 0.05],
   geraeuchertes_paprikapulver: [0.02, 0.02],
-  olivenoel: [0.05, 0.85],
+  olivenoel: [0.05, 0.40],
   tomatenmark: [0.20, 0.30],
   zwiebeln_gegart: [0.40, 0.50],
-  sonnenblumenkerne: [0.05, 0.15],
+  sonnenblumenkerne: [0.05, 0.20],
   huehnerei_vollei: [0.60, 1.80],
   dorschleber_roh: [0.15, 0.18],
   zitronensaft: [0.25, 0.25],
@@ -1792,19 +1793,20 @@ const CLASSIC_BASE_RULES = {
 };
 
 const VEGAN_BASE_RULES = {
-  haferflocken: [0.40, 0.80],
+  haferflocken: [0.40, 1.2],
   beerenmischung: [1.0, 1.0],
   neu_kakaopulver_schwach_entoelt: [0.05, 0.05],
   leinoel: [0.05, 0.12],
   neu_flohsamenschalen: [0.0, 0.10],
-  walnuesse: [0.0, 0.30],
+  walnuesse: [0.0, 0.45],
+  erdnussmus: [0.0, 0.45],
   dmbio_paranuss: [0.04, 0.04],
   reisprotein_isolat_80: [0.20, 0.50],
   weizengluten_seitan_fix: [0.25, 0.85],
   hefeflocken: [0.04, 0.06],
   kikkoman_sojasauce: [0.05, 0.05],
   geraeuchertes_paprikapulver: [0.02, 0.02],
-  olivenoel: [0.0, 0.85],
+  olivenoel: [0.0, 0.40],
   tomatenmark: [0.20, 0.30],
   zwiebeln_gegart: [0.40, 0.50],
   karotte_gekocht: [0.50, 0.80],
@@ -1816,7 +1818,7 @@ const VEGAN_BASE_RULES = {
   zitronensaft: [0.15, 0.25],
   jodiertes_salz: [0.02, 0.045],
   dessauer_leitungswasser: [25.0, 40.0],
-  glasnudeln_trocken: [0.0, 3.8],
+  glasnudeln_trocken: [0.0, 1.5],
   vitamin_e_tropfen: [0.0, 1.0]
 };
 
@@ -1826,8 +1828,8 @@ const NUTRITION_PRESETS = {
     rules: {
       ...CLASSIC_BASE_RULES,
       vantastic_minced_soy_sojagranulat: [1.0, 1.0],
-      teigwaren_spaghetti_allgemein_trocken: [0.0, 2.2],
-      glasnudeln_trocken: [0.0, 3.8],
+      teigwaren_spaghetti_allgemein_trocken: [0.0, 2.8],
+      glasnudeln_trocken: [0.0, 1.5],
       paprikaschoten_tk: [0.50, 0.80]
     }
   },
@@ -1836,8 +1838,9 @@ const NUTRITION_PRESETS = {
     rules: {
       ...CLASSIC_BASE_RULES,
       vantastic_minced_soy_sojagranulat: [1.0, 1.0],
-      kartoffeln_ungeschaelt_gekocht: [1.5, 5.0],
-      glasnudeln_trocken: [0.0, 3.8],
+      kartoffeln_ungeschaelt_gekocht: [1.5, 6.0],
+      reis: [0.0, 2.5],
+      glasnudeln_trocken: [0.0, 1.5],
       karotte_gekocht: [0.50, 1.0],
       neu_weisskohl_roh: [0.60, 1.2]
     }
@@ -1848,8 +1851,8 @@ const NUTRITION_PRESETS = {
       ...CLASSIC_BASE_RULES,
       vantastic_minced_soy_sojagranulat: [1.0, 1.0],
       neu_weisskohl_roh: [2.0, 3.5],
-      reis: [0.0, 2.2],
-      glasnudeln_trocken: [0.0, 3.8],
+      reis: [0.0, 2.8],
+      glasnudeln_trocken: [0.0, 1.5],
       senfpulver_senfsaat_gemahlen: [0.01, 0.01]
     }
   },
@@ -1857,14 +1860,14 @@ const NUTRITION_PRESETS = {
     label: 'Plan B: Brokkoli-Grünkohl-Bohnen (1/3)',
     rules: {
       ...CLASSIC_BASE_RULES,
-      olivenoel: [0.0, 0.85],
+      olivenoel: [0.0, 0.40],
       huehnerei_vollei: [1.20, 2.40],
       weisse_bohnen_getrocknet: [1.0, 1.25],
       brokkoli_tiefgefroren: [0.80, 1.20],
       gruenkohl_tk: [0.60, 0.90],
       senfpulver_senfsaat_gemahlen: [0.01, 0.01],
-      reis: [0.0, 2.2],
-      glasnudeln_trocken: [0.0, 3.8]
+      reis: [0.0, 2.8],
+      glasnudeln_trocken: [0.0, 1.5]
     }
   },
   veganA1: {
@@ -1874,7 +1877,7 @@ const NUTRITION_PRESETS = {
       vantastic_minced_soy_sojagranulat: [0.70, 1.0],
       paprikaschoten_tk: [0.50, 0.80],
       spinat_tiefgefroren: [0.50, 1.20],
-      teigwaren_spaghetti_allgemein_trocken: [0.0, 2.2]
+      teigwaren_spaghetti_allgemein_trocken: [0.0, 2.8]
     }
   },
   veganA2: {
@@ -1882,7 +1885,8 @@ const NUTRITION_PRESETS = {
     rules: {
       ...VEGAN_BASE_RULES,
       vantastic_minced_soy_sojagranulat: [0.70, 1.0],
-      kartoffeln_ungeschaelt_gekocht: [1.5, 5.0],
+      kartoffeln_ungeschaelt_gekocht: [1.5, 6.0],
+      reis: [0.0, 2.5],
       neu_weisskohl_roh: [0.60, 1.2]
     }
   },
@@ -1890,13 +1894,13 @@ const NUTRITION_PRESETS = {
     label: 'Vegan B: Porridge + Brokkoli-Bohnen-Tofu (1/3)',
     rules: {
       ...VEGAN_BASE_RULES,
-      kartoffeln_ungeschaelt_gekocht: [0.0, 4.0],
+      kartoffeln_ungeschaelt_gekocht: [0.0, 5.0],
       weisse_bohnen_getrocknet: [0.80, 1.25],
       rewe_naturtofu: [0.50, 1.50],
       brokkoli_tiefgefroren: [0.80, 1.20],
       gruenkohl_tk: [0.60, 0.90],
       senfpulver_senfsaat_gemahlen: [0.01, 0.01],
-      reis: [0.0, 2.2]
+      reis: [0.0, 2.8]
     }
   }
 };
@@ -2151,7 +2155,7 @@ function renderTiersTab(viewMode, dietMode) {
 
   if (isVegan) {
     if (currentTierView === 'rotation') {
-      banner.innerHTML = '<strong>🌱 100 % Vegan — 3-Plan-Rotation (2× V-A1 + 2× V-A2 + 2× V-B = 2/3 Soy + 1/3 ohne):</strong> Frühstück als <em>Warmes Schoko-Beeren-Zimt-Porridge</em> (Haferflocken + 20 g Reisprotein 80% + 5 g Backkakao [max. 5 g wegen Cadmium, bevorzugt Westafrika] + 5 g kaltes Leinöl [0 % Blausäure/Cadmium, kein Schroten] + Beeren + 4 g Paranuss separat). <strong>2 Tage V-A1</strong> (Minced-Soy-Seitan mit Pasta, Paprika & Spinat), <strong>2 Tage V-A2</strong> (Minced-Soy-Seitan mit Airfryer-Kartoffel-Wedges & Weißkohl-Karotte), <strong>2 Tage V-B</strong> (Brokkoli-Grünkohl-Bohnen-Tofu-Topf + Seitan + Reis + 1 g Senfpulver).';
+      banner.innerHTML = '<strong>🌱 100 % Vegan — 3-Plan-Rotation (2× V-A1 + 2× V-A2 + 2× V-B = 2/3 Soy + 1/3 ohne):</strong> Frühstück als <em>Warmes Schoko-Beeren-Zimt-Porridge</em> (Haferflocken + 20 g Reisprotein 80% + 5 g Backkakao [max. 5 g wegen Cadmium, bevorzugt Westafrika] + 5 g kaltes Leinöl [0 % Blausäure/Cadmium, kein Schroten] + Beeren + 4 g Paranuss separat). <strong>2 Tage V-A1</strong> (Pasta-Spinat), <strong>2 Tage V-A2</strong> (Kartoffel-Wedges & Weißkohl-Karotte), <strong>2 Tage V-B</strong> (Brokkoli-Grünkohl-Bohnen-Tofu). Alle Stufen mit <strong>Olivenöl ≤ 40 g/Tag</strong>, <strong>Glasnudeln ≤ 150 g</strong> & gedämpfter Harnsäure-Skalierung (> 2.000 kcal bis 650 mg bei 3.000 kcal für Vollwert-KH & Nüsse).';
     } else if (currentTierView === 'planA1') {
       banner.innerHTML = '<strong>🌱 Vegan A1 — Minced-Soy-Seitan Pasta-Spinat (2 von 6 Tagen):</strong> 70 g Minced Soy + 25 g Seitan als knusprige Airfryer-Chunks mit Pasta/Glasnudeln, Paprika & Spinat. Frühstück mit 5 g kaltem Leinöl & 5 g Backkakao.';
     } else if (currentTierView === 'planA2') {
@@ -2161,7 +2165,7 @@ function renderTiersTab(viewMode, dietMode) {
     }
   } else {
     if (currentTierView === 'rotation') {
-      banner.innerHTML = '<strong>🥛 Klassisch — 4-Plan-Rotation (2/3 Minced Soy [A1 Pasta · A2 Kartoffel · A3 Kraut-Pfanne] + 1/3 Plan B ohne Soy):</strong> Frühstück mit Quark + 180 g Wasser + 4 g Flüssigstevia + 2 g Ceylon-Zimt + <strong>5 g kaltem Leinöl</strong> (0 % Blausäure/Cadmium) + Beeren + 4 g Paranuss separat (Dorschleber separat an 2 Tagen). <strong>Plan A1</strong> (Pasta-Bowl), <strong>Plan A2</strong> (Kartoffel-Wedges), <strong>Plan A3</strong> (<strong>Kraut-Hack-Pfanne mit 200 g Weißkohl</strong> + 1 g Senfpulver) & <strong>Plan B</strong> (Brokkoli-Grünkohl-Bohnen-Topf). Alle 112 Pläne erfüllen 100 % aller harten Constraints.';
+      banner.innerHTML = '<strong>🥛 Klassisch — 4-Plan-Rotation (2/3 Minced Soy [A1 Pasta · A2 Kartoffel · A3 Kraut-Pfanne] + 1/3 Plan B ohne Soy):</strong> Frühstück mit Quark + 180 g Wasser + 4 g Flüssigstevia + 2 g Ceylon-Zimt + <strong>5 g kaltem Leinöl</strong> + Beeren + 4 g Paranuss separat (Dorschleber separat an 2 Tagen). <strong>Plan A1</strong> (Pasta), <strong>Plan A2</strong> (Kartoffel-Wedges), <strong>Plan A3</strong> (<strong>Kraut-Hack-Pfanne mit 200 g Weißkohl</strong> + 1 g Senfpulver) & <strong>Plan B</strong> (Brokkoli-Bohnen). <strong>Olivenöl ≤ 40 g/Tag</strong>, <strong>Glasnudeln ≤ 150 g</strong> & gedämpfte Harnsäure (> 2.000 kcal bis 650 mg bei 3.000 kcal für Vollwert-KH/Nüsse). Alle 112 Pläne 100 % grün.';
     } else if (currentTierView === 'planA1') {
       banner.innerHTML = '<strong>🍝 Plan A1 — Minced Soy Pasta-Bowl:</strong> 100 g Minced Soy in Salzwasser rehydriert + Olivenöl-Tomatenmark-Kikkoman-Paprika-Marinade (Airfryer) + Spaghetti/Glasnudeln + Paprika TK + 4 g Hefeflocken frisch am Teller.';
     } else if (currentTierView === 'planA2') {

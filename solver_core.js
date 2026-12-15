@@ -109,6 +109,14 @@
     return Math.round(b * scale * 10) / 10;
   }
 
+  function getUricMaxForCalories(kcal, baseMax = 500) {
+    const b = Number(baseMax) || 500;
+    if (!Number.isFinite(kcal) || kcal <= 2000) return b;
+    // Damped calorie scaling above 2000 kcal: +30% of baseMax per +1000 kcal, capped at 1.6x baseMax (500 -> 575 @ 2500 -> 650 @ 3000 -> max 800)
+    const scale = Math.min(1.6, 1 + 0.30 * ((kcal - 2000) / 1000));
+    return Math.round(b * scale * 10) / 10;
+  }
+
   function getNutrientValue(food, baseKey, options) {
     const field = PARAM_MAP[baseKey];
     let val = Number(food[field]) || 0;
@@ -151,6 +159,8 @@
       let limitValue = Number(c.value);
       if (key === 'sugar_max' || (c.field === 'zucker_g' && type === 'max')) {
         limitValue = getSugarMaxForCalories(targetCalories, limitValue);
+      } else if (key === 'uric_acid_max' || (c.field === 'harnsaeure_aequiv_mg' && type === 'max')) {
+        limitValue = getUricMaxForCalories(targetCalories, limitValue);
       } else if (type === 'max' && SCALE_MAX_FIELDS.has(c.field)) {
         limitValue *= athleteScale;
       }
@@ -372,6 +382,8 @@
       let lim = Number(c.value);
       if (key === 'sugar_max' || (c.field === 'zucker_g' && type === 'max')) {
         lim = getSugarMaxForCalories(targetCalories, lim);
+      } else if (key === 'uric_acid_max' || (c.field === 'harnsaeure_aequiv_mg' && type === 'max')) {
+        lim = getUricMaxForCalories(targetCalories, lim);
       } else if (type === 'max' && SCALE_MAX_FIELDS.has(c.field)) {
         lim *= athleteScale;
       }
@@ -647,6 +659,7 @@
     getWaterTargetForCalories,
     getFiberTargetForCalories,
     getSugarMaxForCalories,
+    getUricMaxForCalories,
     buildModel,
     evaluateQuantities,
     solve,

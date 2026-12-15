@@ -35,6 +35,7 @@ BREAKFAST_IDS = {
     "haferflocken",
     "beerenmischung",
     "walnuesse",
+    "erdnussmus",
     "leinoel",
     "neu_flohsamenschalen",
     "dmbio_paranuss",
@@ -109,7 +110,8 @@ def build_pdf(out_path: Path):
     story.append(Paragraph("Klassisch — 4-Plan-Rotation (2/3 Minced Soy [A1·A2·A3] + 1/3 ohne Soy [B]) · 1.500–3.000 kcal", st_title))
     story.append(Paragraph(
         "Berechnet & vollständig verifiziert mit dem Stigler-Optimierer v2.0 (165 Lebensmittel, korrigierte BLS/USDA-Purin-, Selen- & Omega-6-Werte). "
-        "Alle 64 Einzelpläne & 16 Rotationsstufen (je 100 kcal Schrittweite) erfüllen sämtliche harten Nährstoff-Constraints inkl. Harnsäure ≤ 500 mg, "
+        "Alle 64 Einzelpläne & 16 Rotationsstufen (je 100 kcal Schrittweite) erfüllen sämtliche harten Nährstoff-Constraints inkl. Olivenöl ≤ 40 g/Tag, "
+        "Glasnudeln ≤ 150 g/Tag, Harnsäure ≤ 500 mg bis 2.000 kcal (darüber moderat mitskaliert bis 650 mg bei 3.000 kcal für echte Vollwert-KH & Nüsse), "
         "Selen ≥ 70 µg, Zink ≥ 12 mg, Protein ≥ 115 g, Vitamin D ≥ 15 µg, EPA+DHA ≥ 0,30 g, Fettanteil ≤ 35 % sowie Vitamin B3-Äquivalent ≥ 5,0 µg/kcal.",
         st_body,
     ))
