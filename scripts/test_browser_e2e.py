@@ -257,6 +257,35 @@ def main():
         assert "Vantastic Minced Soy" in share_foods, "Share URL did not restore Plan A"
 
         # Check final console logs on V2 before checking v1 backup
+        # Test Bulk Enable All / Except Supplements + Undo / Redo on Foods tab
+        driver.find_element(By.CSS_SELECTOR, '[data-testid="tab-foods"]').click()
+        time.sleep(0.2)
+        before_enabled = driver.execute_script("return window.NutritionOpt.getState().foods.filter(f => f.enabled).length;")
+        driver.find_element(By.CSS_SELECTOR, '[data-testid="btn-foods-enable-all"]').click()
+        time.sleep(0.2)
+        all_enabled = driver.execute_script("return window.NutritionOpt.getState().foods.filter(f => f.enabled).length;")
+        assert all_enabled == 165, f"Expected 165 enabled after enable-all, got {all_enabled}"
+
+        driver.find_element(By.CSS_SELECTOR, '[data-testid="btn-foods-undo"]').click()
+        time.sleep(0.2)
+        after_undo = driver.execute_script("return window.NutritionOpt.getState().foods.filter(f => f.enabled).length;")
+        assert after_undo == before_enabled, f"Undo failed: expected {before_enabled}, got {after_undo}"
+
+        driver.find_element(By.CSS_SELECTOR, '[data-testid="btn-foods-redo"]').click()
+        time.sleep(0.2)
+        after_redo = driver.execute_script("return window.NutritionOpt.getState().foods.filter(f => f.enabled).length;")
+        assert after_redo == 165, f"Redo failed: expected 165, got {after_redo}"
+
+        driver.find_element(By.CSS_SELECTOR, '[data-testid="btn-foods-enable-wholefoods"]').click()
+        time.sleep(0.2)
+        whole_enabled = driver.execute_script("return window.NutritionOpt.getState().foods.filter(f => f.enabled).length;")
+        assert 150 <= whole_enabled < 165, f"Expected supplements disabled (<165), got {whole_enabled}"
+
+        driver.find_element(By.CSS_SELECTOR, '[data-testid="btn-foods-undo"]').click()
+        time.sleep(0.2)
+        restored_all = driver.execute_script("return window.NutritionOpt.getState().foods.filter(f => f.enabled).length;")
+        assert restored_all == 165, f"Undo after wholefoods failed: got {restored_all}"
+
         severe_after = [l for l in driver.get_log("browser") if l["level"] == "SEVERE"]
         assert not severe_after, f"JS SEVERE errors during E2E: {severe_after}"
 

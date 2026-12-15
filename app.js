@@ -186,6 +186,65 @@ function updateUndoRedoButtons() {
 
 
 
+const SUPPLEMENT_PREPARATION_IDS = new Set([
+  'zink_bisglycinat_1_tablette',
+  'selen_komplex_1_tablette',
+  'vitamin_e_tropfen',
+  'mivolis_omega_3_1000_kapsel',
+  'algenoel_omega_3_epa_dha_vegan',
+  'calciumcitrat_pulver_vegan_21_ca',
+  'vegan_basis_kombi_b12_d3_jod_b2_b5_1_stueck',
+  'eierschalenpulver',
+  'neu_spirulina_getrocknet'
+]);
+
+function isSupplementPreparation(food) {
+  const id = food.id || (window.NutritionOptCore ? window.NutritionOptCore.slugifyFoodId(food.lebensmittel) : '');
+  if (SUPPLEMENT_PREPARATION_IDS.has(id)) return true;
+  return /tablette|kapsel|tropfen|bisglycinat|citrat|kombi|präparat|praeparat|eierschalenpulver|spirulina/i.test(food.lebensmittel || '');
+}
+
+function enableAllFoods() {
+  saveConstraintState();
+  let changed = false;
+  appState.foods.forEach(f => {
+    if (!f.enabled) {
+      f.enabled = true;
+      changed = true;
+    }
+  });
+  if (changed) {
+    saveConstraintState();
+    renderFoodsTable();
+    saveState();
+  } else {
+    appStateHistory.pop();
+    appStateHistoryIndex--;
+    updateUndoRedoButtons();
+  }
+}
+
+function enableAllExceptSupplements() {
+  saveConstraintState();
+  let changed = false;
+  appState.foods.forEach(f => {
+    const target = !isSupplementPreparation(f);
+    if (!!f.enabled !== target) {
+      f.enabled = target;
+      changed = true;
+    }
+  });
+  if (changed) {
+    saveConstraintState();
+    renderFoodsTable();
+    saveState();
+  } else {
+    appStateHistory.pop();
+    appStateHistoryIndex--;
+    updateUndoRedoButtons();
+  }
+}
+
 function disableAllFoodMin() {
 
 
@@ -705,41 +764,15 @@ function saveState() {
 
 
 function toggleAllNewFoods() {
-
-
-
-  saveConstraintState();
-
-
-
+  if (appStateHistoryIndex < 0) saveConstraintState();
   const newFoods = appState.foods.filter(f => f.is_new || (f.lebensmittel && f.lebensmittel.startsWith('[NEU]')));
-
-
-
   if (newFoods.length === 0) return;
-
-
-
   const anyEnabled = newFoods.some(f => f.enabled);
-
-
-
   const targetState = !anyEnabled;
-
-
-
   newFoods.forEach(f => f.enabled = targetState);
-
-
-
+  saveConstraintState();
   saveState();
-
-
-
   renderFoodsTable();
-
-
-
 }
 
 

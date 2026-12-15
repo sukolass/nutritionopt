@@ -137,6 +137,14 @@ function setupEventListeners() {
   if (btnDeleteAllNew) {
     btnDeleteAllNew.addEventListener('click', deleteAllNewFoods);
   }
+  const btnFoodsEnableAll = document.getElementById('btn-foods-enable-all');
+  if (btnFoodsEnableAll) {
+    btnFoodsEnableAll.addEventListener('click', enableAllFoods);
+  }
+  const btnFoodsEnableWhole = document.getElementById('btn-foods-enable-wholefoods');
+  if (btnFoodsEnableWhole) {
+    btnFoodsEnableWhole.addEventListener('click', enableAllExceptSupplements);
+  }
   const btnFoodsUndo = document.getElementById('btn-foods-undo');
   if (btnFoodsUndo) {
     btnFoodsUndo.addEventListener('click', undoHistory);

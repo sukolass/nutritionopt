@@ -48,10 +48,12 @@
             <option value="original">Nur Ursprüngliche</option>
             <option value="active">Nur Aktive</option>
           </select>
+          <button id="btn-foods-enable-all" data-testid="btn-foods-enable-all" class="btn btn-secondary" title="Alle Lebensmittel aktivieren">✅ Alle aktivieren</button>
+          <button id="btn-foods-enable-wholefoods" data-testid="btn-foods-enable-wholefoods" class="btn btn-secondary" title="Alle normalen Lebensmittel aktivieren (Extrapräparate/Supplemente aus)">🥗 Alle außer Präparate</button>
           <button id="btn-toggle-all-new" class="btn btn-secondary" title="Alle [NEU] Lebensmittel aktivieren oder deaktivieren">⚡ [NEU] an/aus</button>
           <button id="btn-delete-all-new" class="btn btn-secondary" title="Alle [NEU] Lebensmittel in den Papierkorb verschieben" style="color:var(--danger, #ff4d4f);">🗑️ Alle [NEU] löschen</button>
-          <button id="btn-foods-undo" class="btn btn-secondary" title="Rückgängig (Strg+Z)" disabled>↩️ Undo</button>
-          <button id="btn-foods-redo" class="btn btn-secondary" title="Wiederherstellen (Strg+Y)" disabled>↪️ Redo</button>
+          <button id="btn-foods-undo" data-testid="btn-foods-undo" class="btn btn-secondary" title="Rückgängig (Strg+Z)" disabled>↩️ Rückgängig</button>
+          <button id="btn-foods-redo" data-testid="btn-foods-redo" class="btn btn-secondary" title="Wiederherstellen (Strg+Y)" disabled>↪️ Wiederherstellen</button>
           <button id="btn-foods-disable-min" class="btn btn-secondary">🔻 Alle Min aus</button>
           <button id="btn-foods-disable-max" class="btn btn-secondary">🔺 Alle Max aus</button>
           <button id="btn-add-food" class="btn btn-primary">+ Hinzufügen</button>
