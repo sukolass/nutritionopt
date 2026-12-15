@@ -103,13 +103,32 @@ const defaultRatios = {
   fiber_kcal_min:{value:15,unit:"g/1000kcal",label:"Ballaststoffe pro 1000 kcal min",priority:3,enabled:true}
 };
 
+function slugifyFoodId(name) {
+  return String(name || '')
+    .toLowerCase()
+    .replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
+    .replace(/\[neu\]\s*/g, 'neu_')
+    .replace(/[^a-z0-9]+/g, '_')
+    .replace(/^_+|_+$/g, '');
+}
+
 // Combine all food arrays and build objects
 const _ALL = _A.concat(_B, _C, (typeof _D !== 'undefined' ? _D : []));
+const _usedFoodIds = new Set();
 const defaultFoods = _ALL.map(row => {
   const obj = {};
   for (let i = 0; i < _K.length; i++) { 
     obj[_K[i]] = row[i]; 
   }
+  const baseId = slugifyFoodId(obj.lebensmittel);
+  let fid = baseId;
+  let n = 2;
+  while (_usedFoodIds.has(fid)) {
+    fid = `${baseId}_${n++}`;
+  }
+  _usedFoodIds.add(fid);
+  obj.id = fid;
+
   if (obj.lebensmittel && obj.lebensmittel.startsWith('[NEU]')) {
     obj.is_new = true;
   }

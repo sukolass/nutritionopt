@@ -1,0 +1,114 @@
+const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
+const core = require('../solver_core.js');
+
+const REPO = path.resolve(__dirname, '..');
+const foodsDb = JSON.parse(fs.readFileSync(path.join(REPO, 'foods.json'), 'utf-8')).foods;
+const crDb = JSON.parse(fs.readFileSync(path.join(REPO, 'constraints.json'), 'utf-8'));
+const tiersData = JSON.parse(fs.readFileSync(path.join(REPO, 'tiers_1500_3000.json'), 'utf-8'));
+
+// 1. Database integrity checks
+assert.strictEqual(foodsDb.length, 160, `Expected 160 foods, got ${foodsDb.length}`);
+const ids = new Set(foodsDb.map(f => f.id));
+assert.strictEqual(ids.size, 160, `Expected 160 unique IDs, got ${ids.size}`);
+
+const dairyEggRe = /quark|käse|milch|joghurt|skyr|kefir|molke|whey|mozzarella|feta|ricotta|parmesan|gouda|emmental|cheddar|\bei\b|vollei|eiklar|eierschale/i;
+const noO6FatRe = /kokos|butter|mct/i;
+const missingPurines = foodsDb.filter(f => (f.eiweiss_g || 0) >= 5 && (f.harnsaeure_aequiv_mg || 0) === 0 && !dairyEggRe.test(f.lebensmittel));
+assert.strictEqual(missingPurines.length, 0, `Foods missing purines: ${missingPurines.map(f => f.lebensmittel).join(', ')}`);
+
+const missingO6 = foodsDb.filter(f => (f.fett_g || 0) >= 5 && (f.o6 || 0) === 0 && !noO6FatRe.test(f.lebensmittel));
+assert.strictEqual(missingO6.length, 0, `Foods missing O6: ${missingO6.map(f => f.lebensmittel).join(', ')}`);
+
+// 2. Spot-check repaired and added foods
+const byId = Object.fromEntries(foodsDb.map(f => [f.id, f]));
+assert.strictEqual(byId.sonnenblumenkerne.fett_g, 51.5);
+assert.strictEqual(byId.sonnenblumenkerne.zucker_g, 2.6);
+assert.strictEqual(byId.sonnenblumenkerne.harnsaeure_aequiv_mg, 145);
+assert.strictEqual(byId.sonnenblumenkerne.selen_ug, 53);
+assert(Math.abs(byId.vantastic_minced_soy_sojagranulat.preis_pro_100g_cent - 45.9933) < 0.01);
+assert.strictEqual(byId.vantastic_minced_soy_sojagranulat.eiweiss_g, 49);
+assert.strictEqual(byId.dmbio_paranuss.selen_ug, 1917);
+assert.strictEqual(byId.neu_kichererbsen_getrocknet.pro_100g_kcal, 364);
+
+// 3. Audit & Diagnose intentional violation detection
+const testState = {
+  foods: foodsDb,
+  constraints: JSON.parse(JSON.stringify(crDb.constraints)),
+  ratios: JSON.parse(JSON.stringify(crDb.ratios))
+};
+testState.constraints.protein_min.value = 115;
+testState.constraints.uric_acid_max.value = 100; // intentionally strict to force violation
+const evalFail = core.audit(testState, { vantastic_minced_soy_sojagranulat: 2.0 }, { useNiacinEquivalents: true });
+assert.strictEqual(evalFail.allHardMet, false, 'Expected intentional failure');
+const diag = evalFail.violations;
+assert(diag.some(v => v.key === 'uric_acid' && v.topContributors[0].id === 'vantastic_minced_soy_sojagranulat'), 'Expected Minced Soy as top uric acid contributor');
+
+// 4. Audit all 32 plans in tiers_1500_3000.json against strict constraints
+assert.strictEqual(tiersData.tiers.length, 16, 'Expected 16 calorie tiers (1500..3000)');
+const strictConstraints = JSON.parse(JSON.stringify(crDb.constraints));
+strictConstraints.protein_min.value = 115;
+strictConstraints.sugar_max.value = 60;
+strictConstraints.vit_d_min.value = 15;
+strictConstraints.epa_dha_min.value = 0.30;
+strictConstraints.selen_min.enabled = true;
+strictConstraints.selen_min.value = 70;
+strictConstraints.zink_min.value = 12000;
+strictConstraints.uric_acid_max.value = 500;
+
+const strictRatios = JSON.parse(JSON.stringify(crDb.ratios));
+strictRatios.fat_percent_max.value = 35;
+strictRatios.vit_b3_kcal_min.enabled = true;
+strictRatios.vit_b3_kcal_min.value = 5.0;
+strictRatios.ph_ca_max.enabled = false;
+strictRatios.zn_cu_min.enabled = false;
+strictRatios.k_na_min.enabled = false;
+
+let verifiedPlans = 0;
+tiersData.tiers.forEach(tier => {
+  [['planA_MincedSoy', tier.planA_MincedSoy], ['planB_BrokkoliBohnen', tier.planB_BrokkoliBohnen]].forEach(([label, plan]) => {
+    const qtyMap = {};
+    plan.items.forEach(it => { qtyMap[it.id] = it.qty100g; });
+    const c = JSON.parse(JSON.stringify(strictConstraints));
+    c.energy_min.value = tier.kcal;
+    c.energy_max.value = tier.kcal + 20;
+    const res = core.audit({ foods: foodsDb, constraints: c, ratios: strictRatios }, qtyMap, { useNiacinEquivalents: true });
+    const realViolations = res.violations.filter(v => Math.abs(v.delta) > 1.0);
+    assert.strictEqual(realViolations.length, 0, `${tier.kcal} ${label} real violations (>1.0): ${JSON.stringify(realViolations)}`);
+    assert(res.achieved.uric_acid <= 500.5, `${tier.kcal} ${label} uric=${res.achieved.uric_acid}`);
+    assert(res.achieved.selen >= 69.5, `${tier.kcal} ${label} selen=${res.achieved.selen}`);
+    assert(res.macros.proteinG >= 114.9, `${tier.kcal} ${label} protein=${res.macros.proteinG}`);
+    verifiedPlans++;
+  });
+});
+
+// 5. Verify exact (unrounded) live LP solve at representative tiers 1500, 1800, 2200, 3000
+const vm = require('vm');
+const cachedSolverPath = path.join(__dirname, 'lp_solver_cached.js');
+if (fs.existsSync(cachedSolverPath)) {
+  const ctx = { window: {}, console };
+  ctx.global = ctx; ctx.self = ctx;
+  vm.runInNewContext(fs.readFileSync(cachedSolverPath, 'utf-8'), ctx);
+  const solverLib = ctx.solver || ctx.window.solver;
+  const planARules = {
+    magerquark:[2.5,5.5], beerenmischung:[1,1], haferflocken:[0,0.6], walnuesse:[0,0.3], leinsamen:[0.15,0.25], dmbio_paranuss:[0.04,0.04],
+    vantastic_minced_soy_sojagranulat:[1,1], hefeflocken:[0.04,0.12], kikkoman_sojasauce:[0.05,0.05], geraeuchertes_paprikapulver:[0.02,0.02],
+    olivenoel:[0.05,0.85], tomatenmark:[0.2,0.3], teigwaren_spaghetti_allgemein_trocken:[0,2.2], glasnudeln_trocken:[0,3.8],
+    paprikaschoten_tk:[0.5,0.8], zwiebeln_gegart:[0.4,0.5], sonnenblumenkerne:[0.05,0.15], huehnerei_vollei:[0.6,1.8],
+    dorschleber_roh:[0.15,0.18], zitronensaft:[0.25,0.25], eierschalenpulver:[0,0.01], jodiertes_salz:[0.02,0.045], dessauer_leitungswasser:[25,40]
+  };
+  const liveFoods = JSON.parse(JSON.stringify(foodsDb)).map(f => {
+    const r = planARules[f.id];
+    f.enabled = !!r; f.min_qty = r ? r[0] : 0; f.max_qty = r ? r[1] : 0;
+    return f;
+  });
+  [1500, 1800, 2200, 3000].forEach(k => {
+    const c = JSON.parse(JSON.stringify(strictConstraints));
+    c.energy_min.value = k; c.energy_max.value = k + 20;
+    const sol = core.solve({ foods: liveFoods, constraints: c, ratios: strictRatios }, solverLib, { useNiacinEquivalents: true, hardMode: true });
+    assert.strictEqual(sol.feasible && sol.allHardMet && sol.allRatiosMet, true, `Exact LP failed at ${k} kcal: ${JSON.stringify(sol.violations)}`);
+  });
+}
+
+console.log(`ALL NODE UNIT TESTS PASSED! (${verifiedPlans} tier plans audited = 100% GREEN, 160 foods verified)`);

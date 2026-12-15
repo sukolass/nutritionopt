@@ -1,335 +1,380 @@
-<!DOCTYPE html>
-<html lang="de">
-
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description"
-    content="Stigler Ernährungsplan Optimierer – Lineare Programmierung für optimale Nährstoffversorgung">
-  <title>Stigler Ernährungsplan Optimierer</title>
-  <link rel="stylesheet" href="style.css">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-</head>
-
-<body>
-  <header id="app-header">
-    <div class="header-content">
-      <h1>🥗 Stigler Ernährungsplan</h1>
-      <p class="subtitle">Optimale Ernährung durch lineare Programmierung</p>
-    </div>
-    <div class="header-actions">
-      <button id="btn-export-state" class="btn btn-secondary" title="Aktuellen State als JSON exportieren">⬇ Exportieren</button>
-      <button id="btn-save-profile" class="btn btn-secondary" title="Profile speichern & laden">💾 Profile</button>
-      <button id="btn-reset" class="btn btn-danger" title="Alles zurücksetzen">⟲ Reset</button>
-    </div>
-  </header>
-
-  <nav id="tab-nav">
-    <button class="tab-btn active" data-tab="foods">🍎 Lebensmittel</button>
-    <button class="tab-btn" data-tab="constraints">⚙️ Constraints</button>
-    <button class="tab-btn" data-tab="results">📊 Optimierung</button>
-    <button class="tab-btn" data-tab="trash">🗑️ Papierkorb</button>
-  </nav>
-
-  <main id="app-main">
-    <!-- FOODS TAB -->
-    <section id="tab-foods" class="tab-panel active">
-      <div class="panel-header" style="flex-wrap:wrap; gap:12px;">
-        <h2>Lebensmittel-Datenbank <span id="food-count-badge" style="font-size:0.85rem; color:var(--text3); font-weight:normal;"></span></h2>
-        <div class="panel-actions" style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
-          <input type="text" id="food-search-input" placeholder="🔍 Suchen (z.B. [NEU], Linsen)..." style="padding:6px 10px; border:1px solid var(--border); border-radius:6px; background:var(--bg2); color:var(--text); font-size:0.85rem; width:220px;">
-          <select id="food-filter-select" style="padding:6px 8px; border:1px solid var(--border); border-radius:6px; background:var(--bg2); color:var(--text); font-size:0.85rem; cursor:pointer;">
-            <option value="all">Alle anzeigen</option>
-            <option value="new">Nur [NEU] (neu hinzugefügt)</option>
-            <option value="original">Nur Ursprüngliche</option>
-            <option value="active">Nur Aktive</option>
-          </select>
-          <button id="btn-toggle-all-new" class="btn btn-secondary" title="Alle [NEU] Lebensmittel aktivieren oder deaktivieren">⚡ [NEU] an/aus</button>
-          <button id="btn-delete-all-new" class="btn btn-secondary" title="Alle [NEU] Lebensmittel in den Papierkorb verschieben" style="color:var(--danger, #ff4d4f);">🗑️ Alle [NEU] löschen</button>
-          <button id="btn-foods-undo" class="btn btn-secondary" title="Rückgängig (Strg+Z)" disabled>↩️ Undo</button>
-          <button id="btn-foods-redo" class="btn btn-secondary" title="Wiederherstellen (Strg+Y)" disabled>↪️ Redo</button>
-          <button id="btn-foods-disable-min" class="btn btn-secondary">🔻 Alle Min aus</button>
-          <button id="btn-foods-disable-max" class="btn btn-secondary">🔺 Alle Max aus</button>
-          <button id="btn-add-food" class="btn btn-primary">+ Hinzufügen</button>
-          <button id="btn-import-json" class="btn btn-secondary">📋 JSON Import</button>
-        </div>
-      </div>
-      <div class="table-wrapper" id="foods-table-wrapper">
-        <table id="foods-table">
-          <thead id="foods-thead"></thead>
-          <tbody id="foods-tbody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- CONSTRAINTS TAB -->
-    <section id="tab-constraints" class="tab-panel">
-      <div class="panel-header">
-        <h2>Ernährungs-Constraints</h2>
-        <div class="panel-actions">
-           
-           
-           
-           
-        </div>
-      </div>
-      <div class="constraints-grid" id="constraints-container"></div>
-    </section>
-
-    <!-- RESULTS TAB -->
-    <section id="tab-results" class="tab-panel">
-      <div class="panel-header">
-        <h2>Optimierungs-Ergebnis</h2>
-        <div class="panel-actions">
-          <button id="btn-optimize" class="btn btn-accent">▶ Optimieren</button>
-          <button id="btn-manual-mode" class="btn btn-secondary">🛠️ Anpassen</button>
-          <div id="manual-controls" style="display:none; gap:6px; align-items:center; border-left:1px solid var(--border); padding-left:10px; margin-left:4px;">
-            <button id="btn-undo" class="btn btn-sm btn-secondary" title="Rückgängig">⟲</button>
-            <button id="btn-redo" class="btn btn-sm btn-secondary" title="Wiederholen">⟳</button>
-          </div>
-          <button id="btn-shopping-list" class="btn btn-secondary" style="display:none">📋 Einkaufsliste</button>
-          <button id="btn-sensitivity" class="btn btn-secondary" style="display:none">🔬 Sensitivität</button>
-        </div>
-      </div>
-      <div id="result-status" class="result-status"></div>
-      <div id="result-content" class="result-content">
-        <div id="result-summary" class="result-summary">
-          <div id="summary-main" class="result-summary-flex"></div>
-          <div id="fat-chart-container" class="summary-card pie-card" style="display:none;"></div>
-        </div>
-        <div id="result-foods" class="result-foods" style="margin-bottom:1rem;"></div>
-        <div id="result-constraint-proof" class="result-foods" style="margin-bottom:1rem;"></div>
-        <div id="result-nutrients" class="result-nutrients"></div>
-        <div class="matrix-section" id="result-matrix-container" style="margin-top: 1.5rem; display:none;">
-          <div class="matrix-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-            <h3 style="margin:0; font-size:1.1rem;">📊 Nährstoff-Effizienz-Matrix</h3>
-            <span style="font-size:0.8rem; color:var(--text3);">Farbtiefe = Anteil am Tagesbedarf</span>
-          </div>
-          <div class="matrix-wrapper" style="overflow-x:auto;-webkit-overflow-scrolling:touch; border:1px solid var(--border); border-radius:8px;">
-            <table class="bloomberg-table" style="width:100%; border-collapse:collapse; font-size:0.85rem;">
-              <thead id="matrix-thead"></thead>
-              <tbody id="matrix-tbody"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TRASH TAB -->
-    <section id="tab-trash" class="tab-panel">
-      <div class="panel-header">
-        <h2>Papierkorb</h2>
-        <div class="panel-actions">
-          <button id="btn-empty-trash" class="btn btn-danger">🗑️ Papierkorb leeren</button>
-        </div>
-      </div>
-      <div id="trash-content"></div>
-    </section>
-  </main>
-
-  <!-- MODAL: Add Food -->
-  <div id="modal-add" class="modal-overlay" style="display:none">
-    <div class="modal">
-      <div class="modal-header">
-        <h3>Lebensmittel hinzufügen</h3>
-        <button class="modal-close" data-close="modal-add">✕</button>
-      </div>
-      <div class="modal-body">
-        <div class="form-group">
-          <label for="new-food-name">Name</label>
-          <input type="text" id="new-food-name" placeholder="z.B. Brokkoli">
-        </div>
-        <div class="form-group">
-          <label for="new-food-price">Preis (Cent pro Einheit)</label>
-          <input type="number" id="new-food-price" value="0" min="0" step="0.1">
-        </div>
-        <p class="hint">Weitere Nährwerte können nach dem Erstellen in der Tabelle bearbeitet werden.</p>
-      </div>
-      <div class="modal-footer">
-        <button class="btn btn-secondary" data-close="modal-add">Abbrechen</button>
-        <button id="btn-confirm-add" class="btn btn-primary">Hinzufügen</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL: JSON Import -->
-  <div id="modal-import" class="modal-overlay" style="display:none">
-    <div class="modal modal-wide">
-      <div class="modal-header">
-        <h3>JSON Import</h3>
-        <button class="modal-close" data-close="modal-import">✕</button>
-      </div>
-      <div class="modal-body">
-        <textarea id="json-import-area" rows="12"
-          placeholder='{"lebensmittel":"Name","pro_100g_kcal":100,...}'></textarea>
-      </div>
-      <div class="modal-footer">
-        <button class="btn btn-secondary" data-close="modal-import">Abbrechen</button>
-        <button id="btn-confirm-import" class="btn btn-primary">Importieren</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL: Profile Manager -->
-  <div id="modal-profiles" class="modal-overlay" style="display:none">
-    <div class="modal modal-wide">
-      <div class="modal-header">
-        <h3>💾 Profile verwalten</h3>
-        <button class="modal-close" data-close="modal-profiles">✕</button>
-      </div>
-      <div class="modal-body">
-        <div class="form-group">
-          <label for="profile-name-input">Neues Profil speichern (aktueller State)</label>
-          <div style="display:flex;gap:8px;">
-            <input type="text" id="profile-name-input" placeholder="z.B. Mein Winterplan">
-            <button id="btn-confirm-save-profile" class="btn btn-primary" style="white-space:nowrap;">💾 Speichern</button>
-          </div>
-        </div>
-        <div style="margin-bottom:0.8rem; display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-          <span style="color:var(--text2); font-weight:500; font-size:0.9rem;">Gespeicherte Profile:</span>
-          <button id="btn-import-profile-file" class="btn btn-sm btn-secondary">📂 Aus Datei laden</button>
-          <button id="btn-load-benchmark" class="btn btn-sm btn-accent" title="Das unzerstörbare Basisprofil aus der initialen JSON laden">⭐ 1700kcal Basis-Profil laden</button>
-        </div>
-        <div id="profile-list"></div>
-      </div>
-      <div class="modal-footer">
-        <button class="btn btn-secondary" data-close="modal-profiles">Schließen</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL: Food Analysis -->
-  <div id="modal-food-analysis" class="modal-overlay" style="display:none">
-    <div class="modal modal-wide">
-      <div class="modal-header">
-        <h3 id="analysis-title">Zutaten-Analyse</h3>
-        <button class="modal-close" data-close="modal-food-analysis">✕</button>
-      </div>
-      <div class="modal-body" id="analysis-body" style="max-height: 70vh; overflow-y: auto;">
-        <!-- Tables will be injected here -->
-      </div>
-      <div class="modal-footer">
-        <button class="btn btn-secondary" data-close="modal-food-analysis">Schließen</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL: Shopping List -->
-  <div id="modal-shopping-list" class="modal-overlay" style="display:none">
-    <div class="modal modal-extra-wide shopping-list-modal">
-      <div class="modal-header">
-        <h3>🛒 Einkaufsliste (Tag, Woche, Monat, Jahr)</h3>
-        <button class="modal-close" data-close="modal-shopping-list">✕</button>
-      </div>
-      <div class="modal-body">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; background:var(--bg3); padding:10px; border-radius:8px; border:1px solid var(--border);">
-          <div style="display:flex; gap:8px;">
-            <button id="btn-shop-view-table" onclick="window.setShoppingListView('table')" class="btn btn-sm btn-accent">📊 Tabelle</button>
-            <button id="btn-shop-view-text" onclick="window.setShoppingListView('text')" class="btn btn-sm btn-secondary">📄 Text-Datei (.txt)</button>
-          </div>
-          <div id="shop-text-actions" style="display:none; gap:8px;">
-            <button onclick="window.sortShoppingListText('name')" class="btn btn-sm btn-secondary">ABC sortieren</button>
-            <button onclick="window.sortShoppingListText('qty')" class="btn btn-sm btn-secondary">Menge sortieren</button>
-            <button onclick="window.sortShoppingListText('cost')" class="btn btn-sm btn-secondary">Preis sortieren</button>
-            <button onclick="window.downloadShoppingListText()" class="btn btn-sm btn-primary">💾 .txt herunterladen</button>
-          </div>
-        </div>
-        
-        <div id="shopping-list-table-wrap">
-          <div id="shopping-list-body"></div>
-        </div>
-
-        <div id="shopping-list-text-wrap" style="display:none;">
-          <pre id="shopping-list-text-view" style="background:#0c0c0c; color:#00ff00; padding:1.5rem; border-radius:8px; border:1px solid #333; font-family:'Consolas', 'Courier New', monospace; font-size:0.9rem; line-height:1.4; max-height:60vh; overflow-y:auto; box-shadow:inset 0 0 10px #000;"></pre>
-        </div>
-      </div>
-      <div class="modal-footer">
-        <button class="btn btn-primary" onclick="window.printShoppingList()">🖨️ Drucken / PDF</button>
-        <button class="btn btn-secondary" data-close="modal-shopping-list">Schließen</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL: Sensitivity Analysis -->
-  <div id="modal-sensitivity" class="modal-overlay" style="display:none">
-    <div class="modal modal-extra-wide">
-      <div class="modal-header">
-        <h3>🔬 Sensitivitätsanalyse</h3>
-        <button class="modal-close" data-close="modal-sensitivity">✕</button>
-      </div>
-      <div class="modal-body" style="padding:1rem;">
-        <!-- Config row -->
-        <div id="sensitivity-config" style="display:flex; flex-wrap:wrap; gap:12px; align-items:flex-end; margin-bottom:14px; background:var(--bg3); padding:12px; border-radius:8px; border:1px solid var(--border);">
-          <div>
-            <label style="display:block; font-size:0.8rem; color:var(--text2); margin-bottom:4px;">Constraint</label>
-            <select id="sens-constraint" style="background:var(--bg); border:1px solid var(--border); color:var(--text); padding:6px 10px; border-radius:6px; font:inherit;"></select>
-          </div>
-          <div>
-            <label style="display:block; font-size:0.8rem; color:var(--text2); margin-bottom:4px;">Von</label>
-            <input id="sens-from" type="number" style="width:90px; background:var(--bg); border:1px solid var(--border); color:var(--text); padding:6px 8px; border-radius:6px; font:inherit;">
-          </div>
-          <div>
-            <label style="display:block; font-size:0.8rem; color:var(--text2); margin-bottom:4px;">Bis</label>
-            <input id="sens-to" type="number" style="width:90px; background:var(--bg); border:1px solid var(--border); color:var(--text); padding:6px 8px; border-radius:6px; font:inherit;">
-          </div>
-          <div>
-            <label style="display:block; font-size:0.8rem; color:var(--text2); margin-bottom:4px;">Schritte</label>
-            <input id="sens-steps" type="number" min="2" max="200" value="30" style="width:70px; background:var(--bg); border:1px solid var(--border); color:var(--text); padding:6px 8px; border-radius:6px; font:inherit;">
-          </div>
-          <div style="display:flex; flex-direction:column; gap:4px;">
-            <label style="font-size:0.8rem; color:var(--text2);">Y-Achse</label>
-            <div style="display:flex; border:1px solid var(--border); border-radius:6px; overflow:hidden;">
-              <button id="sens-y-cost" onclick="window.setSensYMode('cost')" style="padding:5px 10px; font-size:0.8rem; background:var(--accent); color:#000; border:none; cursor:pointer; font-weight:700;">Preis</button>
-              <button id="sens-y-weight" onclick="window.setSensYMode('weight')" style="padding:5px 10px; font-size:0.8rem; background:var(--bg); color:var(--text); border:none; cursor:pointer;">Gewicht</button>
-            </div>
-          </div>
-          <div style="display:flex; flex-direction:column; gap:4px;">
-            <label style="font-size:0.8rem; color:var(--text2);">Darstellung</label>
-            <div style="display:flex; border:1px solid var(--border); border-radius:6px; overflow:hidden;">
-              <button id="sens-m-abs" onclick="window.setSensMode('abs')" style="padding:5px 10px; font-size:0.8rem; background:var(--accent); color:#000; border:none; cursor:pointer; font-weight:700;">Absolut</button>
-              <button id="sens-m-norm" onclick="window.setSensMode('norm')" style="padding:5px 10px; font-size:0.8rem; background:var(--bg); color:var(--text); border:none; cursor:pointer;">100 %</button>
-            </div>
-          </div>
-          <button id="btn-run-sensitivity" onclick="window.runSensitivityAnalysis()" class="btn btn-accent">▶ Berechnen</button>
-          <button id="btn-sens-zoom-reset" onclick="window.sensZoomReset()" class="btn btn-sm btn-secondary" style="display:none;">↩ Zoom</button>
-        </div>
-        <!-- Main chart -->
-        <div id="sens-chart-wrap" style="position:relative; overflow:hidden; border:1px solid var(--border); border-radius:8px; background:var(--bg2); user-select:none;">
-          <div id="sens-loading" style="display:none; position:absolute; inset:0; background:rgba(0,0,0,0.5); display:none; align-items:center; justify-content:center; z-index:20;">
-            <span style="color:#fff; font-size:1.1rem;">⏳ Berechne ...</span>
-          </div>
-          <svg id="sens-svg" width="100%" height="420" style="display:block;"></svg>
-        </div>
-        <!-- Inspector panel -->
-        <div id="sens-inspector" style="display:none; margin-top:10px; background:var(--bg3); border:1px solid var(--border); border-radius:8px; padding:10px;">
-          <div id="sens-inspector-content"></div>
-        </div>
-        <!-- Focus chart (secondary) -->
-        <div id="sens-focus-wrap" style="display:none; margin-top:10px;">
-          <h5 id="sens-focus-title" style="margin-bottom:6px; color:var(--accent2);"></h5>
-          <svg id="sens-focus-svg" width="100%" height="120" style="display:block; border:1px solid var(--border); border-radius:8px;"></svg>
-        </div>
-        <!-- Legend -->
-        <div id="sens-legend" style="margin-top:12px; display:flex; flex-wrap:wrap; gap:8px;"></div>
-      </div>
-      <div class="modal-footer">
-        <button class="btn btn-secondary" data-close="modal-sensitivity">Schließen</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Hidden file input for profile import -->
-  <input type="file" id="profile-file-input" accept=".json" style="display:none">
-
-  <script src="https://unpkg.com/javascript-lp-solver@0.4.24/prod/solver.js"></script>
-  <script src="foods_a.js" charset="utf-8"></script>
-  <script src="foods_b.js" charset="utf-8"></script>
-  <script src="foods_c.js" charset="utf-8"></script>
-  <script src="foods_d.js" charset="utf-8"></script>
-  <script src="data.js" charset="utf-8"></script>
-  <script src="initial_state.js" charset="utf-8"></script>
-  <script src="app.js" charset="utf-8"></script>
-  <script src="solver_logic.js" charset="utf-8"></script>
-</body>
-
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Stigler Ernährungsplan Optimierer – Lineare Programmierung für optimale Nährstoffversorgung">
+  <title>Stigler Ernährungsplan Optimierer</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥗</text></svg>">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <header id="app-header">
+    <div class="header-content">
+      <h1>🥗 Stigler Ernährungsplan</h1>
+      <p class="subtitle">Optimale Ernährung durch lineare Programmierung</p>
+    </div>
+    <div class="header-actions">
+      <a href="v1/index.html" class="btn btn-secondary" data-testid="link-v1-backup" title="Zur unveränderten früheren Version (v1) wechseln" style="text-decoration:none;">🕰️ v1 Backup</a>
+      <button id="btn-share-url" class="btn btn-secondary" data-testid="btn-share-url" title="Aktuellen Plan als teilbaren URL-Link kopieren">🔗 Link teilen</button>
+      <button id="btn-export-state" class="btn btn-secondary" data-testid="btn-export-state" title="Aktuellen State als JSON exportieren">⬇ Exportieren</button>
+      <button id="btn-save-profile" class="btn btn-secondary" data-testid="btn-save-profile" title="Profile speichern & laden">💾 Profile</button>
+      <button id="btn-reset" class="btn btn-danger" data-testid="btn-reset" title="Alles zurücksetzen">⟲ Reset</button>
+    </div>
+  </header>
+
+  <nav id="tab-nav">
+    <button class="tab-btn active" data-tab="foods" data-testid="tab-foods">🍎 Lebensmittel</button>
+    <button class="tab-btn" data-tab="constraints" data-testid="tab-constraints">⚙️ Constraints</button>
+    <button class="tab-btn" data-tab="results" data-testid="tab-results">📊 Optimierung</button>
+    <button class="tab-btn" data-tab="tiers" data-testid="tab-tiers">📅 Stufen & Rotation</button>
+    <button class="tab-btn" data-tab="trash" data-testid="tab-trash">🗑️ Papierkorb</button>
+  </nav>
+
+  <main id="app-main">
+    <!-- FOODS TAB -->
+    <section id="tab-foods" class="tab-panel active">
+      <div class="panel-header" style="flex-wrap:wrap; gap:12px;">
+        <h2>Lebensmittel-Datenbank <span id="food-count-badge" style="font-size:0.85rem; color:var(--text3); font-weight:normal;"></span></h2>
+        <div class="panel-actions" style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+          <input type="text" id="food-search-input" placeholder="🔍 Suchen (z.B. [NEU], Linsen)..." style="padding:6px 10px; border:1px solid var(--border); border-radius:6px; background:var(--bg2); color:var(--text); font-size:0.85rem; width:220px;">
+          <select id="food-filter-select" style="padding:6px 8px; border:1px solid var(--border); border-radius:6px; background:var(--bg2); color:var(--text); font-size:0.85rem; cursor:pointer;">
+            <option value="all">Alle anzeigen</option>
+            <option value="new">Nur [NEU] (neu hinzugefügt)</option>
+            <option value="original">Nur Ursprüngliche</option>
+            <option value="active">Nur Aktive</option>
+          </select>
+          <button id="btn-toggle-all-new" class="btn btn-secondary" title="Alle [NEU] Lebensmittel aktivieren oder deaktivieren">⚡ [NEU] an/aus</button>
+          <button id="btn-delete-all-new" class="btn btn-secondary" title="Alle [NEU] Lebensmittel in den Papierkorb verschieben" style="color:var(--danger, #ff4d4f);">🗑️ Alle [NEU] löschen</button>
+          <button id="btn-foods-undo" class="btn btn-secondary" title="Rückgängig (Strg+Z)" disabled>↩️ Undo</button>
+          <button id="btn-foods-redo" class="btn btn-secondary" title="Wiederherstellen (Strg+Y)" disabled>↪️ Redo</button>
+          <button id="btn-foods-disable-min" class="btn btn-secondary">🔻 Alle Min aus</button>
+          <button id="btn-foods-disable-max" class="btn btn-secondary">🔺 Alle Max aus</button>
+          <button id="btn-add-food" class="btn btn-primary">+ Hinzufügen</button>
+          <button id="btn-import-json" class="btn btn-secondary">📋 JSON Import</button>
+        </div>
+      </div>
+      <div class="table-wrapper" id="foods-table-wrapper">
+        <table id="foods-table">
+          <thead id="foods-thead"></thead>
+          <tbody id="foods-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- CONSTRAINTS TAB -->
+    <section id="tab-constraints" class="tab-panel" data-testid="panel-constraints">
+      <div class="panel-header">
+        <h2>Ernährungs-Constraints</h2>
+        <div class="panel-actions">
+          <button class="btn btn-secondary preset-btn" data-preset="planA" data-testid="btn-preset-planA">🥩 Plan A: Minced Soy (2/3)</button>
+          <button class="btn btn-secondary preset-btn" data-preset="planB" data-testid="btn-preset-planB">🥦 Plan B: Brokkoli-Grünkohl (1/3)</button>
+          <button class="btn btn-secondary preset-btn" data-preset="open" data-testid="btn-preset-open">🔓 Alle Grenzen offen</button>
+        </div>
+      </div>
+      <div class="quick-bar" id="constraints-quickbar">
+        <div class="quick-bar-group">
+          <label for="kcal-slider-constraints"><strong>Kalorienziel:</strong> <span id="kcal-display-constraints" class="kcal-pill">1800 kcal</span></label>
+          <input type="range" id="kcal-slider-constraints" class="kcal-slider" min="1500" max="3000" step="100" value="1800" data-testid="kcal-slider-constraints">
+        </div>
+        <button class="btn btn-accent btn-sm quick-solve-btn" data-testid="btn-quick-solve-constraints">▶ Mit Zielwert optimieren</button>
+      </div>
+      <div class="constraints-grid" id="constraints-container"></div>
+    </section>
+
+    <!-- RESULTS TAB -->
+    <section id="tab-results" class="tab-panel" data-testid="panel-results">
+      <div class="panel-header">
+        <h2>Optimierungs-Ergebnis</h2>
+        <div class="panel-actions">
+          <button id="btn-optimize" class="btn btn-accent" data-testid="btn-optimize">▶ Optimieren</button>
+          <button id="btn-manual-mode" class="btn btn-secondary" data-testid="btn-manual-mode">🛠️ Anpassen</button>
+          <div id="manual-controls" style="display:none; gap:6px; align-items:center; border-left:1px solid var(--border); padding-left:10px; margin-left:4px;">
+            <button id="btn-undo" class="btn btn-sm btn-secondary" title="Rückgängig">⟲</button>
+            <button id="btn-redo" class="btn btn-sm btn-secondary" title="Wiederholen">⟳</button>
+          </div>
+          <button id="btn-shopping-list" class="btn btn-secondary" style="display:none" data-testid="btn-shopping-list">📋 Einkaufsliste</button>
+          <button id="btn-sensitivity" class="btn btn-secondary" style="display:none" data-testid="btn-sensitivity">🔬 Sensitivität</button>
+        </div>
+      </div>
+      <div class="quick-bar" id="results-quickbar">
+        <div class="quick-bar-group">
+          <span style="color:var(--text2); font-size:0.85rem;">Preset:</span>
+          <button class="btn btn-sm btn-secondary preset-btn" data-preset="planA">Plan A (Minced Soy)</button>
+          <button class="btn btn-sm btn-secondary preset-btn" data-preset="planB">Plan B (Brokkoli-Grünkohl)</button>
+          <button class="btn btn-sm btn-secondary preset-btn" data-preset="open">Offen</button>
+        </div>
+        <div class="quick-bar-group">
+          <label for="kcal-slider-results"><strong>Stufe:</strong> <span id="kcal-display-results" class="kcal-pill">1800 kcal</span></label>
+          <input type="range" id="kcal-slider-results" class="kcal-slider" min="1500" max="3000" step="100" value="1800" data-testid="kcal-slider-results">
+          <button class="btn btn-accent btn-sm quick-solve-btn" data-testid="btn-quick-solve-results">▶</button>
+        </div>
+      </div>
+      <div id="result-status" class="result-status" data-testid="result-status"></div>
+      <div id="result-diagnosis" class="diag-box" style="display:none;" data-testid="result-diagnosis"></div>
+      <div id="result-content" class="result-content">
+        <div id="result-kpis" class="kpi-grid" style="display:none;" data-testid="result-kpis"></div>
+        <div id="result-summary" class="result-summary">
+          <div id="summary-main" class="result-summary-flex"></div>
+          <div id="fat-chart-container" class="summary-card pie-card" style="display:none;"></div>
+        </div>
+        <div id="result-foods" class="result-foods" style="margin-bottom:1rem;" data-testid="result-foods"></div>
+        <div id="result-constraint-proof" class="result-foods" style="margin-bottom:1rem;" data-testid="result-constraint-proof"></div>
+        <div id="result-nutrients" class="result-nutrients"></div>
+        <div class="matrix-section" id="result-matrix-container" style="margin-top: 1.5rem; display:none;">
+          <div class="matrix-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <h3 style="margin:0; font-size:1.1rem;">📊 Nährstoff-Effizienz-Matrix</h3>
+            <span style="font-size:0.8rem; color:var(--text3);">Farbtiefe = Anteil am Tagesbedarf</span>
+          </div>
+          <div class="matrix-wrapper" style="overflow-x:auto;-webkit-overflow-scrolling:touch; border:1px solid var(--border); border-radius:8px;">
+            <table class="bloomberg-table" style="width:100%; border-collapse:collapse; font-size:0.85rem;">
+              <thead id="matrix-thead"></thead>
+              <tbody id="matrix-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIERS & ROTATION TAB -->
+    <section id="tab-tiers" class="tab-panel" data-testid="panel-tiers">
+      <div class="panel-header">
+        <h2>📅 Kalorien-Stufen (1.500–3.000 kcal) & 2/3-Rotation</h2>
+        <div class="panel-actions">
+          <div class="tiers-mode-group">
+            <button class="btn btn-sm btn-accent tier-view-btn active" data-tier-view="rotation" data-testid="btn-tier-view-rotation">🔄 2/3-Rotation (Ø/Tag)</button>
+            <button class="btn btn-sm btn-secondary tier-view-btn" data-tier-view="planA" data-testid="btn-tier-view-planA">🥩 Plan A: Minced Soy (4/6)</button>
+            <button class="btn btn-sm btn-secondary tier-view-btn" data-tier-view="planB" data-testid="btn-tier-view-planB">🥦 Plan B: Brokkoli-Grünkohl (2/6)</button>
+          </div>
+          <button id="btn-recompute-tiers" class="btn btn-sm btn-secondary" data-testid="btn-recompute-tiers" title="Alle 16 Stufen live im Browser neu lösen">⚡ Live neu berechnen</button>
+          <button id="btn-copy-tiers" class="btn btn-sm btn-secondary" data-testid="btn-copy-tiers">📋 Tabelle kopieren</button>
+        </div>
+      </div>
+      <div id="tiers-summary-banner" class="tiers-banner"></div>
+      <div id="tiers-content" data-testid="tiers-content"></div>
+    </section>
+
+    <!-- TRASH TAB -->
+    <section id="tab-trash" class="tab-panel">
+      <div class="panel-header">
+        <h2>Papierkorb</h2>
+        <div class="panel-actions">
+          <button id="btn-empty-trash" class="btn btn-danger">🗑️ Papierkorb leeren</button>
+        </div>
+      </div>
+      <div id="trash-content"></div>
+    </section>
+  </main>
+
+  <!-- MODAL: Add Food -->
+  <div id="modal-add" class="modal-overlay" style="display:none">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Lebensmittel hinzufügen</h3>
+        <button class="modal-close" data-close="modal-add">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="new-food-name">Name</label>
+          <input type="text" id="new-food-name" placeholder="z.B. Brokkoli">
+        </div>
+        <div class="form-group">
+          <label for="new-food-price">Preis (Cent pro Einheit)</label>
+          <input type="number" id="new-food-price" value="0" min="0" step="0.1">
+        </div>
+        <p class="hint">Weitere Nährwerte können nach dem Erstellen in der Tabelle bearbeitet werden.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-close="modal-add">Abbrechen</button>
+        <button id="btn-confirm-add" class="btn btn-primary">Hinzufügen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: JSON Import -->
+  <div id="modal-import" class="modal-overlay" style="display:none">
+    <div class="modal modal-wide">
+      <div class="modal-header">
+        <h3>JSON Import</h3>
+        <button class="modal-close" data-close="modal-import">✕</button>
+      </div>
+      <div class="modal-body">
+        <textarea id="json-import-area" rows="12"
+          placeholder='{"lebensmittel":"Name","pro_100g_kcal":100,...}'></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-close="modal-import">Abbrechen</button>
+        <button id="btn-confirm-import" class="btn btn-primary">Importieren</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Profile Manager -->
+  <div id="modal-profiles" class="modal-overlay" style="display:none">
+    <div class="modal modal-wide">
+      <div class="modal-header">
+        <h3>💾 Profile verwalten</h3>
+        <button class="modal-close" data-close="modal-profiles">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="profile-name-input">Neues Profil speichern (aktueller State)</label>
+          <div style="display:flex;gap:8px;">
+            <input type="text" id="profile-name-input" placeholder="z.B. Mein Winterplan">
+            <button id="btn-confirm-save-profile" class="btn btn-primary" style="white-space:nowrap;">💾 Speichern</button>
+          </div>
+        </div>
+        <div style="margin-bottom:0.8rem; display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <span style="color:var(--text2); font-weight:500; font-size:0.9rem;">Gespeicherte Profile:</span>
+          <button id="btn-import-profile-file" class="btn btn-sm btn-secondary">📂 Aus Datei laden</button>
+          <button id="btn-load-benchmark" class="btn btn-sm btn-accent" title="Das unzerstörbare Basisprofil aus der initialen JSON laden">⭐ 1700kcal Basis-Profil laden</button>
+        </div>
+        <div id="profile-list"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-close="modal-profiles">Schließen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Food Analysis -->
+  <div id="modal-food-analysis" class="modal-overlay" style="display:none">
+    <div class="modal modal-wide">
+      <div class="modal-header">
+        <h3 id="analysis-title">Zutaten-Analyse</h3>
+        <button class="modal-close" data-close="modal-food-analysis">✕</button>
+      </div>
+      <div class="modal-body" id="analysis-body" style="max-height: 70vh; overflow-y: auto;">
+        <!-- Tables will be injected here -->
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-close="modal-food-analysis">Schließen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Shopping List -->
+  <div id="modal-shopping-list" class="modal-overlay" style="display:none">
+    <div class="modal modal-extra-wide shopping-list-modal">
+      <div class="modal-header">
+        <h3>🛒 Einkaufsliste (Tag, Woche, Monat, Jahr)</h3>
+        <button class="modal-close" data-close="modal-shopping-list">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; background:var(--bg3); padding:10px; border-radius:8px; border:1px solid var(--border);">
+          <div style="display:flex; gap:8px;">
+            <button id="btn-shop-view-table" onclick="window.setShoppingListView('table')" class="btn btn-sm btn-accent">📊 Tabelle</button>
+            <button id="btn-shop-view-text" onclick="window.setShoppingListView('text')" class="btn btn-sm btn-secondary">📄 Text-Datei (.txt)</button>
+          </div>
+          <div id="shop-text-actions" style="display:none; gap:8px;">
+            <button onclick="window.sortShoppingListText('name')" class="btn btn-sm btn-secondary">ABC sortieren</button>
+            <button onclick="window.sortShoppingListText('qty')" class="btn btn-sm btn-secondary">Menge sortieren</button>
+            <button onclick="window.sortShoppingListText('cost')" class="btn btn-sm btn-secondary">Preis sortieren</button>
+            <button onclick="window.downloadShoppingListText()" class="btn btn-sm btn-primary">💾 .txt herunterladen</button>
+          </div>
+        </div>
+        
+        <div id="shopping-list-table-wrap">
+          <div id="shopping-list-body"></div>
+        </div>
+
+        <div id="shopping-list-text-wrap" style="display:none;">
+          <pre id="shopping-list-text-view" style="background:#0c0c0c; color:#00ff00; padding:1.5rem; border-radius:8px; border:1px solid #333; font-family:'Consolas', 'Courier New', monospace; font-size:0.9rem; line-height:1.4; max-height:60vh; overflow-y:auto; box-shadow:inset 0 0 10px #000;"></pre>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" onclick="window.printShoppingList()">🖨️ Drucken / PDF</button>
+        <button class="btn btn-secondary" data-close="modal-shopping-list">Schließen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Sensitivity Analysis -->
+  <div id="modal-sensitivity" class="modal-overlay" style="display:none">
+    <div class="modal modal-extra-wide">
+      <div class="modal-header">
+        <h3>🔬 Sensitivitätsanalyse</h3>
+        <button class="modal-close" data-close="modal-sensitivity">✕</button>
+      </div>
+      <div class="modal-body" style="padding:1rem;">
+        <!-- Config row -->
+        <div id="sensitivity-config" style="display:flex; flex-wrap:wrap; gap:12px; align-items:flex-end; margin-bottom:14px; background:var(--bg3); padding:12px; border-radius:8px; border:1px solid var(--border);">
+          <div>
+            <label style="display:block; font-size:0.8rem; color:var(--text2); margin-bottom:4px;">Constraint</label>
+            <select id="sens-constraint" style="background:var(--bg); border:1px solid var(--border); color:var(--text); padding:6px 10px; border-radius:6px; font:inherit;"></select>
+          </div>
+          <div>
+            <label style="display:block; font-size:0.8rem; color:var(--text2); margin-bottom:4px;">Von</label>
+            <input id="sens-from" type="number" style="width:90px; background:var(--bg); border:1px solid var(--border); color:var(--text); padding:6px 8px; border-radius:6px; font:inherit;">
+          </div>
+          <div>
+            <label style="display:block; font-size:0.8rem; color:var(--text2); margin-bottom:4px;">Bis</label>
+            <input id="sens-to" type="number" style="width:90px; background:var(--bg); border:1px solid var(--border); color:var(--text); padding:6px 8px; border-radius:6px; font:inherit;">
+          </div>
+          <div>
+            <label style="display:block; font-size:0.8rem; color:var(--text2); margin-bottom:4px;">Schritte</label>
+            <input id="sens-steps" type="number" min="2" max="200" value="30" style="width:70px; background:var(--bg); border:1px solid var(--border); color:var(--text); padding:6px 8px; border-radius:6px; font:inherit;">
+          </div>
+          <div style="display:flex; flex-direction:column; gap:4px;">
+            <label style="font-size:0.8rem; color:var(--text2);">Y-Achse</label>
+            <div style="display:flex; border:1px solid var(--border); border-radius:6px; overflow:hidden;">
+              <button id="sens-y-cost" onclick="window.setSensYMode('cost')" style="padding:5px 10px; font-size:0.8rem; background:var(--accent); color:#000; border:none; cursor:pointer; font-weight:700;">Preis</button>
+              <button id="sens-y-weight" onclick="window.setSensYMode('weight')" style="padding:5px 10px; font-size:0.8rem; background:var(--bg); color:var(--text); border:none; cursor:pointer;">Gewicht</button>
+            </div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:4px;">
+            <label style="font-size:0.8rem; color:var(--text2);">Darstellung</label>
+            <div style="display:flex; border:1px solid var(--border); border-radius:6px; overflow:hidden;">
+              <button id="sens-m-abs" onclick="window.setSensMode('abs')" style="padding:5px 10px; font-size:0.8rem; background:var(--accent); color:#000; border:none; cursor:pointer; font-weight:700;">Absolut</button>
+              <button id="sens-m-norm" onclick="window.setSensMode('norm')" style="padding:5px 10px; font-size:0.8rem; background:var(--bg); color:var(--text); border:none; cursor:pointer;">100 %</button>
+            </div>
+          </div>
+          <button id="btn-run-sensitivity" onclick="window.runSensitivityAnalysis()" class="btn btn-accent">▶ Berechnen</button>
+          <button id="btn-sens-zoom-reset" onclick="window.sensZoomReset()" class="btn btn-sm btn-secondary" style="display:none;">↩ Zoom</button>
+        </div>
+        <!-- Main chart -->
+        <div id="sens-chart-wrap" style="position:relative; overflow:hidden; border:1px solid var(--border); border-radius:8px; background:var(--bg2); user-select:none;">
+          <div id="sens-loading" style="display:none; position:absolute; inset:0; background:rgba(0,0,0,0.5); display:none; align-items:center; justify-content:center; z-index:20;">
+            <span style="color:#fff; font-size:1.1rem;">⏳ Berechne ...</span>
+          </div>
+          <svg id="sens-svg" width="100%" height="420" style="display:block;"></svg>
+        </div>
+        <!-- Inspector panel -->
+        <div id="sens-inspector" style="display:none; margin-top:10px; background:var(--bg3); border:1px solid var(--border); border-radius:8px; padding:10px;">
+          <div id="sens-inspector-content"></div>
+        </div>
+        <!-- Focus chart (secondary) -->
+        <div id="sens-focus-wrap" style="display:none; margin-top:10px;">
+          <h5 id="sens-focus-title" style="margin-bottom:6px; color:var(--accent2);"></h5>
+          <svg id="sens-focus-svg" width="100%" height="120" style="display:block; border:1px solid var(--border); border-radius:8px;"></svg>
+        </div>
+        <!-- Legend -->
+        <div id="sens-legend" style="margin-top:12px; display:flex; flex-wrap:wrap; gap:8px;"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-close="modal-sensitivity">Schließen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden file input for profile import -->
+  <input type="file" id="profile-file-input" accept=".json" style="display:none">
+
+  <script src="https://unpkg.com/javascript-lp-solver@0.4.24/prod/solver.js"></script>
+  <script src="foods_a.js" charset="utf-8"></script>
+  <script src="foods_b.js" charset="utf-8"></script>
+  <script src="foods_c.js" charset="utf-8"></script>
+  <script src="foods_d.js" charset="utf-8"></script>
+  <script src="data.js" charset="utf-8"></script>
+  <script src="initial_state.js" charset="utf-8"></script>
+  <script src="solver_core.js" charset="utf-8"></script>
+  <script src="tiers_data.js" charset="utf-8"></script>
+  <script src="app.js" charset="utf-8"></script>
+  <script src="solver_logic.js" charset="utf-8"></script>
+</body>
+
 </html>

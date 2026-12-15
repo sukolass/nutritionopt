@@ -386,6 +386,10 @@ function initApp() {
 
 
 
+      migrateAppStateToV2(appState);
+
+
+
       const existingNames = new Set([
 
 
@@ -651,6 +655,20 @@ function initApp() {
 
 
     saveConstraintState();
+
+
+
+    syncKcalSliders();
+
+
+
+    if (typeof renderTiersTab === 'function') renderTiersTab(currentTierView);
+
+
+
+    if (typeof loadFromURL === 'function' && window.location.hash && window.location.hash.startsWith('#plan=')) {
+      loadFromURL(window.location.hash, { autoSolve: true });
+    }
 
 
 
@@ -995,6 +1013,10 @@ function renderFoodsTable() {
 
 
           ${isNew ? '<span style="background:rgba(46,204,113,0.18); color:#2ecc71; border:1px solid #2ecc71; font-size:0.65rem; font-weight:700; padding:1px 5px; border-radius:4px; text-transform:uppercase; letter-spacing:0.5px; flex-shrink:0;">NEU</span>' : ''}
+
+
+
+          ${(() => { const warns = getSuspiciousNutrientWarnings(food); return warns.length ? '<span class="warn-badge-zero" title="' + warns.join(' | ').replace(/"/g, '&quot;') + '">⚠️</span>' : ''; })()}
 
 
 
@@ -1635,18 +1657,560 @@ function toggleConstraint(type, key, checked) {
 
 
 function updateConstraintPriority(type, key, value) {
-
-
-
   appState[type][key].priority = value;
-
-
-
   saveState();
-
-
-
 }
+
+// === V2 MIGRATION, WARNINGS, PRESETS, URL SHARE & TIERS TAB ===
+
+const SUSPICIOUS_DAIRY_EGG_RE = /quark|käse|milch|joghurt|skyr|kefir|molke|whey|mozzarella|feta|ricotta|parmesan|gouda|emmental|cheddar|\bei\b|vollei|eiklar|eierschale/i;
+const SUSPICIOUS_NO_O6_FAT_RE = /kokos|butter|mct/i;
+const V2_FULL_REPAIR_NAMES = new Set([
+  'Sonnenblumenkerne',
+  '[NEU] Kichererbsen getrocknet',
+  '[NEU] Haselnüsse roh',
+  '[NEU] Pistazien ungesalzen'
+]);
+
+function getSuspiciousNutrientWarnings(food) {
+  if (!food) return [];
+  const warns = [];
+  const p = Number(food.eiweiss_g) || 0;
+  const f = Number(food.fett_g) || 0;
+  const uric = Number(food.harnsaeure_aequiv_mg) || 0;
+  const o6 = Number(food.o6) || 0;
+  if (p >= 5 && uric === 0 && !SUSPICIOUS_DAIRY_EGG_RE.test(food.lebensmittel || '')) {
+    warns.push('Harnsäure = 0 mg trotz >= 5 g Eiweiß');
+  }
+  if (f >= 5 && o6 === 0 && !SUSPICIOUS_NO_O6_FAT_RE.test(food.lebensmittel || '')) {
+    warns.push('Omega-6 = 0 g trotz >= 5 g Fett');
+  }
+  return warns;
+}
+
+function migrateAppStateToV2(state) {
+  if (!state) return;
+  const slugify = window.NutritionOptCore
+    ? window.NutritionOptCore.slugifyFoodId
+    : (n => String(n || '').toLowerCase().replace(/[^a-z0-9]+/g, '_'));
+
+  const refFoods = (window.INITIAL_APP_STATE && Array.isArray(window.INITIAL_APP_STATE.foods))
+    ? window.INITIAL_APP_STATE.foods
+    : (Array.isArray(defaultFoods) ? defaultFoods : []);
+  const byId = {};
+  const byName = {};
+  refFoods.forEach(rf => {
+    if (rf.id) byId[rf.id] = rf;
+    if (rf.lebensmittel) byName[rf.lebensmittel] = rf;
+  });
+
+  if (window.NutritionOptCore) {
+    window.NutritionOptCore.ensureFoodIds(state.foods || []);
+    window.NutritionOptCore.ensureFoodIds(state.deletedFoods || []);
+  } else {
+    [...(state.foods || []), ...(state.deletedFoods || [])].forEach(f => {
+      if (!f.id) f.id = slugify(f.lebensmittel);
+    });
+  }
+
+  if ((state.dataVersion || 1) < 2) {
+    const repairList = [...(state.foods || []), ...(state.deletedFoods || [])];
+    repairList.forEach(f => {
+      const ref = byId[f.id] || byName[f.lebensmittel];
+      if (!ref) return;
+      if (V2_FULL_REPAIR_NAMES.has(f.lebensmittel)) {
+        Object.keys(ref).forEach(k => {
+          if (!['enabled', 'min_qty', 'max_qty', 'id', 'lebensmittel'].includes(k)) {
+            f[k] = ref[k];
+          }
+        });
+      } else {
+        ['harnsaeure_aequiv_mg', 'selen_ug', 'o6'].forEach(k => {
+          if (ref[k] !== undefined) f[k] = ref[k];
+        });
+      }
+      if (ref.id) f.id = ref.id;
+    });
+    state.dataVersion = 2;
+  }
+}
+
+const NUTRITION_PRESETS = {
+  planA: {
+    label: 'Plan A: Minced Soy (2/3)',
+    rules: {
+      magerquark: [2.5, 5.5],
+      beerenmischung: [1.0, 1.0],
+      haferflocken: [0.0, 0.6],
+      walnuesse: [0.0, 0.3],
+      leinsamen: [0.15, 0.25],
+      dmbio_paranuss: [0.04, 0.04],
+      vantastic_minced_soy_sojagranulat: [1.0, 1.0],
+      hefeflocken: [0.04, 0.12],
+      kikkoman_sojasauce: [0.05, 0.05],
+      geraeuchertes_paprikapulver: [0.02, 0.02],
+      olivenoel: [0.05, 0.85],
+      tomatenmark: [0.20, 0.30],
+      teigwaren_spaghetti_allgemein_trocken: [0.0, 2.2],
+      glasnudeln_trocken: [0.0, 3.8],
+      paprikaschoten_tk: [0.50, 0.80],
+      zwiebeln_gegart: [0.40, 0.50],
+      sonnenblumenkerne: [0.05, 0.15],
+      huehnerei_vollei: [0.60, 1.80],
+      dorschleber_roh: [0.15, 0.18],
+      zitronensaft: [0.25, 0.25],
+      eierschalenpulver: [0.0, 0.01],
+      jodiertes_salz: [0.02, 0.045],
+      dessauer_leitungswasser: [25.0, 40.0]
+    }
+  },
+  planB: {
+    label: 'Plan B: Brokkoli-Grünkohl-Bohnen (1/3)',
+    rules: {
+      magerquark: [2.5, 5.5],
+      beerenmischung: [1.0, 1.0],
+      haferflocken: [0.0, 0.6],
+      walnuesse: [0.0, 0.3],
+      leinsamen: [0.15, 0.25],
+      dmbio_paranuss: [0.04, 0.04],
+      weisse_bohnen_getrocknet: [1.0, 1.25],
+      brokkoli_tiefgefroren: [0.80, 1.20],
+      gruenkohl_tk: [0.60, 0.90],
+      huehnerei_vollei: [1.20, 2.40],
+      dorschleber_roh: [0.15, 0.18],
+      olivenoel: [0.0, 0.85],
+      tomatenmark: [0.20, 0.30],
+      zwiebeln_gegart: [0.40, 0.50],
+      sonnenblumenkerne: [0.05, 0.15],
+      hefeflocken: [0.04, 0.12],
+      kikkoman_sojasauce: [0.05, 0.05],
+      geraeuchertes_paprikapulver: [0.02, 0.02],
+      senfpulver_senfsaat_gemahlen: [0.01, 0.01],
+      reis: [0.0, 2.2],
+      glasnudeln_trocken: [0.0, 3.8],
+      zitronensaft: [0.25, 0.25],
+      eierschalenpulver: [0.0, 0.01],
+      jodiertes_salz: [0.02, 0.045],
+      dessauer_leitungswasser: [25.0, 40.0]
+    }
+  }
+};
+
+function syncKcalSliders(explicitKcal) {
+  const kcal = Math.round(
+    explicitKcal !== undefined
+      ? explicitKcal
+      : (appState.constraints && appState.constraints.energy_min ? appState.constraints.energy_min.value : 1800)
+  );
+  const clamped = Math.min(3000, Math.max(1500, kcal));
+  ['constraints', 'results'].forEach(suffix => {
+    const slider = document.getElementById('kcal-slider-' + suffix);
+    const disp = document.getElementById('kcal-display-' + suffix);
+    if (slider) slider.value = clamped;
+    if (disp) disp.textContent = kcal + ' kcal';
+  });
+}
+
+function setTargetCalories(kcal, { save = true, render = true } = {}) {
+  const k = Number(kcal);
+  if (!Number.isFinite(k) || k <= 0) return;
+  if (appState.constraints.energy_min) {
+    appState.constraints.energy_min.enabled = true;
+    appState.constraints.energy_min.value = k;
+  }
+  if (appState.constraints.energy_max) {
+    appState.constraints.energy_max.enabled = true;
+    appState.constraints.energy_max.value = k + 20;
+  }
+  syncKcalSliders(k);
+  if (render) renderConstraints();
+  if (save) saveState();
+}
+
+function applyNutritionPreset(presetId, targetKcal) {
+  const kcal = Number(targetKcal) || (appState.constraints.energy_min ? appState.constraints.energy_min.value : 1800) || 1800;
+  if (presetId === 'open') {
+    const baseFoods = (window.INITIAL_APP_STATE && window.INITIAL_APP_STATE.foods) || [];
+    const baseByName = {};
+    baseFoods.forEach(f => { baseByName[f.lebensmittel] = f; });
+    appState.foods.forEach(f => {
+      const bf = baseByName[f.lebensmittel];
+      f.enabled = bf ? !!bf.enabled : true;
+      f.min_qty = 0;
+      f.max_qty = bf && typeof bf.max_qty === 'number' ? bf.max_qty : 100;
+    });
+    setTargetCalories(kcal, { save: false, render: false });
+  } else if (NUTRITION_PRESETS[presetId]) {
+    const rules = NUTRITION_PRESETS[presetId].rules;
+    const slugify = window.NutritionOptCore ? window.NutritionOptCore.slugifyFoodId : (x => x);
+    appState.foods.forEach(f => {
+      const id = f.id || slugify(f.lebensmittel);
+      if (rules[id]) {
+        f.enabled = true;
+        f.min_qty = rules[id][0];
+        f.max_qty = rules[id][1];
+      } else {
+        f.enabled = false;
+        f.min_qty = 0;
+        f.max_qty = 0;
+      }
+    });
+    const c = appState.constraints;
+    const r = appState.ratios;
+    c.protein_min.enabled = true; c.protein_min.value = 115;
+    c.sugar_max.enabled = true; c.sugar_max.value = 60;
+    c.vit_d_min.enabled = true; c.vit_d_min.value = 15;
+    c.epa_dha_min.enabled = true; c.epa_dha_min.value = 0.30;
+    c.selen_min.enabled = true; c.selen_min.value = 70;
+    c.zink_min.enabled = true; c.zink_min.value = 12000;
+    c.uric_acid_max.enabled = true; c.uric_acid_max.value = 500;
+    r.fat_percent_max.enabled = true; r.fat_percent_max.value = 35;
+    r.vit_b3_kcal_min.enabled = true; r.vit_b3_kcal_min.value = 5.0;
+    r.ph_ca_max.enabled = false;
+    r.zn_cu_min.enabled = false;
+    r.k_na_min.enabled = false;
+    setTargetCalories(kcal, { save: false, render: false });
+  } else {
+    return false;
+  }
+  saveState();
+  renderFoodsTable();
+  renderConstraints();
+  syncKcalSliders(kcal);
+  return true;
+}
+
+function encodeBase64UrlUtf8(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  bytes.forEach(b => { bin += String.fromCharCode(b); });
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function decodeBase64UrlUtf8(b64u) {
+  let b64 = b64u.replace(/-/g, '+').replace(/_/g, '/');
+  while (b64.length % 4) b64 += '=';
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+
+function exportShareURL() {
+  const slugify = window.NutritionOptCore ? window.NutritionOptCore.slugifyFoodId : (x => x);
+  const cDiff = {};
+  Object.keys(appState.constraints || {}).forEach(k => {
+    const cur = appState.constraints[k];
+    const def = defaultConstraints[k];
+    if (!def || cur.enabled !== def.enabled || cur.value !== def.value) {
+      cDiff[k] = [cur.enabled ? 1 : 0, cur.value];
+    }
+  });
+  const rDiff = {};
+  Object.keys(appState.ratios || {}).forEach(k => {
+    const cur = appState.ratios[k];
+    const def = defaultRatios[k];
+    if (!def || cur.enabled !== def.enabled || cur.value !== def.value) {
+      rDiff[k] = [cur.enabled ? 1 : 0, cur.value];
+    }
+  });
+  const payload = {
+    v: 2,
+    c: cDiff,
+    r: rDiff,
+    f: (appState.foods || []).filter(f => f.enabled).map(f => [
+      f.id || slugify(f.lebensmittel),
+      Number(f.min_qty) || 0,
+      Number(f.max_qty) || 0
+    ])
+  };
+  const encoded = encodeBase64UrlUtf8(JSON.stringify(payload));
+  const baseUrl = window.location.href.split('#')[0];
+  return baseUrl + '#plan=' + encoded;
+}
+
+function loadFromURL(hashOrUrl, { autoSolve = true } = {}) {
+  try {
+    const rawStr = hashOrUrl || window.location.hash || '';
+    const idx = rawStr.indexOf('#plan=');
+    if (idx === -1) return false;
+    const token = rawStr.slice(idx + 6).trim();
+    if (!token) return false;
+    const payload = JSON.parse(decodeBase64UrlUtf8(token));
+    if (!payload || !Array.isArray(payload.f)) return false;
+
+    // Reset constraints & ratios to defaults, then apply diffs
+    for (const k in defaultConstraints) {
+      if (appState.constraints[k]) {
+        appState.constraints[k].enabled = defaultConstraints[k].enabled;
+        appState.constraints[k].value = defaultConstraints[k].value;
+      }
+    }
+    if (payload.c) {
+      Object.keys(payload.c).forEach(k => {
+        if (appState.constraints[k]) {
+          appState.constraints[k].enabled = !!payload.c[k][0];
+          appState.constraints[k].value = Number(payload.c[k][1]);
+        }
+      });
+    }
+    for (const k in defaultRatios) {
+      if (appState.ratios[k]) {
+        appState.ratios[k].enabled = defaultRatios[k].enabled;
+        appState.ratios[k].value = defaultRatios[k].value;
+      }
+    }
+    if (payload.r) {
+      Object.keys(payload.r).forEach(k => {
+        if (appState.ratios[k]) {
+          appState.ratios[k].enabled = !!payload.r[k][0];
+          appState.ratios[k].value = Number(payload.r[k][1]);
+        }
+      });
+    }
+
+    const activeMap = {};
+    payload.f.forEach(entry => { activeMap[entry[0]] = [Number(entry[1]), Number(entry[2])]; });
+    const slugify = window.NutritionOptCore ? window.NutritionOptCore.slugifyFoodId : (x => x);
+    appState.foods.forEach(f => {
+      const id = f.id || slugify(f.lebensmittel);
+      if (activeMap[id]) {
+        f.enabled = true;
+        f.min_qty = activeMap[id][0];
+        f.max_qty = activeMap[id][1];
+      } else {
+        f.enabled = false;
+        f.min_qty = 0;
+        f.max_qty = 0;
+      }
+    });
+
+    saveState();
+    renderFoodsTable();
+    renderConstraints();
+    syncKcalSliders();
+    if (autoSolve && typeof runOptimization === 'function') {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      const resBtn = document.querySelector('.tab-btn[data-tab="results"]');
+      const resPanel = document.getElementById('tab-results');
+      if (resBtn) resBtn.classList.add('active');
+      if (resPanel) resPanel.classList.add('active');
+      runOptimization();
+    }
+    return true;
+  } catch (e) {
+    console.warn('Fehler beim Laden des URL-Plans:', e);
+    return false;
+  }
+}
+
+let currentTierView = 'rotation';
+
+function renderTiersTab(viewMode) {
+  if (viewMode) currentTierView = viewMode;
+  const banner = document.getElementById('tiers-summary-banner');
+  const container = document.getElementById('tiers-content');
+  if (!container || !banner) return;
+
+  const dataset = window.TIERS_1500_3000;
+  if (!dataset || !Array.isArray(dataset.tiers)) {
+    container.innerHTML = '<div style="padding:1rem;color:var(--text2);">Keine Stufendaten geladen (`tiers_data.js`).</div>';
+    return;
+  }
+
+  document.querySelectorAll('.tier-view-btn').forEach(btn => {
+    const isAct = btn.dataset.tierView === currentTierView;
+    btn.classList.toggle('active', isAct);
+    btn.classList.toggle('btn-accent', isAct);
+    btn.classList.toggle('btn-secondary', !isAct);
+  });
+
+  if (currentTierView === 'rotation') {
+    banner.innerHTML = '<strong>6-Tage-Rotationsmodell (2/3 Minced Soy + 1/3 Brokkoli-Grünkohl-Bohnen):</strong> 4 Tage <em>Plan A</em> (100 g Vantastic Minced Soy = 45,99 ct/Tag aus 15-kg-Gebinde à 68,99 €) + 2 Tage <em>Plan B</em> (120–125 g weiße Bohnen + Brokkoli + Grünkohl + 1 g Senfpulver frisch). Alle Stufen erfüllen <strong>Protein ≥ 115 g</strong>, <strong>Harnsäure ≤ 500 mg</strong>, <strong>Selen ≥ 70 µg</strong> (durch 4 g dmBio Paranuss separat), <strong>Zink ≥ 12 mg</strong>, <strong>Vit D ≥ 15 µg</strong> (15–16 g/Tag Dorschleber, an 2 Tagen separat), <strong>EPA+DHA ≥ 0,30 g</strong> und <strong>Fettanteil ≤ 35 %</strong>.';
+  } else if (currentTierView === 'planA') {
+    banner.innerHTML = '<strong>Plan A — Vantastic Minced Soy (4 von 6 Tagen):</strong> Salzwasser-Rehydrierung + leicht ausdrücken, Marinade mit Olivenöl, Tomatenmark, 5 g Kikkoman & 2 g geräuchertem Paprikapulver (Airfryer), 4 g Hefeflocken frisch am Tisch. Frühstück: Quark + 180 g Wasser + 4 g Flüssigstevia + 2 g Ceylon-Zimt + 100 g TK-Beeren + Walnüsse + Leinsamen (4 g Paranuss & Dorschleber separat).';
+  } else {
+    banner.innerHTML = '<strong>Plan B — Brokkoli-Grünkohl-Bohnen-Topf (2 von 6 Tagen):</strong> 120–125 g weiße Bohnen getrocknet + 80 g Brokkoli TK + 60 g Grünkohl TK + Reis/Glasnudeln + 1 g Senfpulver (Myrosinase!) & 4 g Hefeflocken erst nach dem Erhitzen unterrühren. Frühstück identisch (ohne Sojaflocken), 4 g Paranuss & Dorschleber separat.';
+  }
+
+  let html = '<div class="tiers-table-wrap"><table class="tiers-table"><thead><tr>';
+  html += '<th>Stufe</th><th>Kosten/Tag</th><th>6-Tage-Zyklus</th><th>Monat (30d)</th><th>Protein</th><th>KH (Zucker)</th><th>Fett (%)</th><th>Ballastst.</th><th>Harnsäure</th><th>Selen</th><th>Status</th><th>Aktionen</th>';
+  html += '</tr></thead><tbody>';
+
+  dataset.tiers.forEach(tier => {
+    const a = tier.planA_MincedSoy;
+    const b = tier.planB_BrokkoliBohnen;
+    let costDay, cost6, cost30, prot, carbs, sugar, fat, fatPct, fiber, uric, selen, ok;
+    if (currentTierView === 'planA') {
+      costDay = a.costEur; cost6 = +(a.costEur * 6).toFixed(2); cost30 = +(a.costEur * 30).toFixed(2);
+      prot = a.proteinG; carbs = a.carbsG; sugar = a.sugarG; fat = a.fatG; fatPct = a.fatPct;
+      fiber = a.fiberG; uric = a.uricMg; selen = a.selenUg; ok = a.feasible && a.hardMet;
+    } else if (currentTierView === 'planB') {
+      costDay = b.costEur; cost6 = +(b.costEur * 6).toFixed(2); cost30 = +(b.costEur * 30).toFixed(2);
+      prot = b.proteinG; carbs = b.carbsG; sugar = b.sugarG; fat = b.fatG; fatPct = b.fatPct;
+      fiber = b.fiberG; uric = b.uricMg; selen = b.selenUg; ok = b.feasible && b.hardMet;
+    } else {
+      costDay = tier.rotation2of3AvgCostEur; cost6 = tier.rotation6DayCostEur; cost30 = tier.rotationMonthCostEur;
+      prot = +((a.proteinG * 2 + b.proteinG) / 3).toFixed(1);
+      carbs = +((a.carbsG * 2 + b.carbsG) / 3).toFixed(1);
+      sugar = +((a.sugarG * 2 + b.sugarG) / 3).toFixed(1);
+      fat = +((a.fatG * 2 + b.fatG) / 3).toFixed(1);
+      fatPct = +((a.fatPct * 2 + b.fatPct) / 3).toFixed(1);
+      fiber = +((a.fiberG * 2 + b.fiberG) / 3).toFixed(1);
+      uric = +((a.uricMg * 2 + b.uricMg) / 3).toFixed(1);
+      selen = +((a.selenUg * 2 + b.selenUg) / 3).toFixed(1);
+      ok = tier.rotationAllHardMet;
+    }
+
+    html += `<tr data-testid="tier-row-${tier.kcal}">
+      <td><strong>${tier.kcal} kcal</strong></td>
+      <td>${costDay.toFixed(2)} €</td>
+      <td>${cost6.toFixed(2)} €</td>
+      <td>${cost30.toFixed(2)} €</td>
+      <td>${prot} g</td>
+      <td>${carbs} g <span style="color:var(--text3)">(${sugar} g)</span></td>
+      <td>${fat} g <span style="color:var(--text3)">(${fatPct}%)</span></td>
+      <td>${fiber} g</td>
+      <td>${uric} mg</td>
+      <td>${selen} µg</td>
+      <td class="${ok ? 'tier-status-ok' : 'tier-status-bad'}">${ok ? '✅ OK' : '❌ Prüfen'}</td>
+      <td>
+        <button class="btn btn-sm btn-secondary" onclick="toggleTierDetails(${tier.kcal})">📋 Details</button>
+        <button class="btn btn-sm btn-accent" onclick="loadTierIntoOptimizer(${tier.kcal}, '${currentTierView === 'planB' ? 'planB' : 'planA'}')">▶ Laden</button>
+      </td>
+    </tr>`;
+    html += `<tr id="tier-detail-${tier.kcal}" class="tiers-detail-row" style="display:none;"><td colspan="12">${buildTierDetailHtml(tier)}</td></tr>`;
+  });
+
+  html += '</tbody></table></div>';
+  container.innerHTML = html;
+}
+
+function buildTierDetailHtml(tier) {
+  const renderCard = (title, plan) => {
+    const items = (plan.items || []).filter(it => it.grams > 0.05 && it.id !== 'dessauer_leitungswasser');
+    const lis = items.map(it => {
+      const unit = it.id === 'dessauer_leitungswasser' ? 'g' : 'g';
+      return `<li><span>${it.name}</span><span><strong>${it.grams.toFixed(1)} ${unit}</strong> <span style="color:var(--text3)">(${it.kcal} kcal · ${(it.costEur * 100).toFixed(1)} ct)</span></span></li>`;
+    }).join('');
+    return `<div class="tiers-detail-card">
+      <h5>${title} — ${plan.costEur.toFixed(2)} €/Tag · ${plan.kcal} kcal · ${plan.proteinG} g Protein · ${plan.uricMg} mg Harnsäure</h5>
+      <ul>${lis}</ul>
+    </div>`;
+  };
+  return `<div class="tiers-detail-grid">
+    ${renderCard('🥩 Plan A: Minced Soy (4/6 Tage)', tier.planA_MincedSoy)}
+    ${renderCard('🥦 Plan B: Brokkoli-Grünkohl-Bohnen (2/6 Tage)', tier.planB_BrokkoliBohnen)}
+  </div>`;
+}
+
+function toggleTierDetails(kcal) {
+  const row = document.getElementById('tier-detail-' + kcal);
+  if (!row) return;
+  row.style.display = row.style.display === 'none' ? 'table-row' : 'none';
+}
+
+function loadTierIntoOptimizer(kcal, presetId) {
+  const preset = presetId === 'planB' ? 'planB' : 'planA';
+  applyNutritionPreset(preset, kcal);
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  const resBtn = document.querySelector('.tab-btn[data-tab="results"]');
+  const resPanel = document.getElementById('tab-results');
+  if (resBtn) resBtn.classList.add('active');
+  if (resPanel) resPanel.classList.add('active');
+  if (typeof runOptimization === 'function') runOptimization();
+}
+
+function recomputeTiersLive() {
+  if (!window.NutritionOptCore || typeof solver === 'undefined') {
+    alert('Solver ist noch nicht bereit.');
+    return;
+  }
+  const savedFoods = JSON.parse(JSON.stringify(appState.foods));
+  const savedConstraints = JSON.parse(JSON.stringify(appState.constraints));
+  const savedRatios = JSON.parse(JSON.stringify(appState.ratios));
+
+  try {
+    applyNutritionPreset('planA', 1800);
+    const stateA = JSON.parse(JSON.stringify(appState));
+    applyNutritionPreset('planB', 1800);
+    const stateB = JSON.parse(JSON.stringify(appState));
+
+    const sweepA = window.NutritionOptCore.solveCalorieSweep(stateA, { from: 1500, to: 3000, step: 100, useNiacinEquivalents: true, hardMode: true }, solver);
+    const sweepB = window.NutritionOptCore.solveCalorieSweep(stateB, { from: 1500, to: 3000, step: 100, useNiacinEquivalents: true, hardMode: true }, solver);
+
+    const newTiers = sweepA.map((pa, idx) => {
+      const pb = sweepB[idx];
+      const rot = window.NutritionOptCore.combineRotation(stateA, [pa, pb], [2, 1], { useNiacinEquivalents: true });
+      const toPlanObj = r => ({
+        feasible: r.feasible,
+        uricLimitUsed: 500,
+        costEur: +(r.totalCostEur || 0).toFixed(2),
+        kcal: Math.round(r.totalKcal || 0),
+        proteinG: +(r.macros ? r.macros.proteinG : 0).toFixed(1),
+        carbsG: +(r.macros ? r.macros.carbsG : 0).toFixed(1),
+        sugarG: +(r.macros ? r.macros.sugarG : 0).toFixed(1),
+        fatG: +(r.macros ? r.macros.fatG : 0).toFixed(1),
+        fatPct: +(r.macros ? r.macros.fatPct9 : 0).toFixed(1),
+        fiberG: +(r.macros ? r.macros.fiberG : 0).toFixed(1),
+        uricMg: +(r.achieved ? (r.achieved.uric_acid || 0) : 0).toFixed(1),
+        selenUg: +(r.achieved ? (r.achieved.selen || 0) : 0).toFixed(1),
+        hardMet: !!(r.allHardMet && r.allRatiosMet),
+        items: r.items || []
+      });
+      const avgCost = rot ? +rot.totalCostEur.toFixed(3) : 0;
+      return {
+        kcal: pa.kcalTarget,
+        rotation2of3AvgCostEur: avgCost,
+        rotation6DayCostEur: +(avgCost * 6).toFixed(2),
+        rotationMonthCostEur: +(avgCost * 30).toFixed(2),
+        rotationAllHardMet: !!(pa.feasible && pa.allHardMet && pb.feasible && pb.allHardMet),
+        planA_MincedSoy: toPlanObj(pa),
+        planB_BrokkoliBohnen: toPlanObj(pb)
+      };
+    });
+
+    window.TIERS_1500_3000 = {
+      generatedAt: new Date().toISOString(),
+      rotation: '2/3 Minced Soy + 1/3 Brokkoli-Grünkohl-Bohnen (Live berechnet)',
+      tiers: newTiers
+    };
+  } finally {
+    appState.foods = savedFoods;
+    appState.constraints = savedConstraints;
+    appState.ratios = savedRatios;
+    saveState();
+    renderFoodsTable();
+    renderConstraints();
+    syncKcalSliders();
+    renderTiersTab(currentTierView);
+  }
+}
+
+function buildTiersMarkdown() {
+  const dataset = window.TIERS_1500_3000;
+  if (!dataset || !dataset.tiers) return '';
+  const lines = ['| Stufe | Kosten/Tag | 6-Tage | Protein | KH | Fett (%) | Ballastst. | Harnsäure | Selen | Status |', '| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |'];
+  dataset.tiers.forEach(t => {
+    const a = t.planA_MincedSoy, b = t.planB_BrokkoliBohnen;
+    const avg = currentTierView === 'planA' ? a : (currentTierView === 'planB' ? b : null);
+    const costDay = avg ? avg.costEur : t.rotation2of3AvgCostEur;
+    const cost6 = avg ? +(avg.costEur * 6).toFixed(2) : t.rotation6DayCostEur;
+    const prot = avg ? avg.proteinG : ((a.proteinG * 2 + b.proteinG) / 3).toFixed(1);
+    const carbs = avg ? avg.carbsG : ((a.carbsG * 2 + b.carbsG) / 3).toFixed(1);
+    const fat = avg ? avg.fatG : ((a.fatG * 2 + b.fatG) / 3).toFixed(1);
+    const fatPct = avg ? avg.fatPct : ((a.fatPct * 2 + b.fatPct) / 3).toFixed(1);
+    const fiber = avg ? avg.fiberG : ((a.fiberG * 2 + b.fiberG) / 3).toFixed(1);
+    const uric = avg ? avg.uricMg : ((a.uricMg * 2 + b.uricMg) / 3).toFixed(1);
+    const selen = avg ? avg.selenUg : ((a.selenUg * 2 + b.selenUg) / 3).toFixed(1);
+    const ok = avg ? (avg.feasible && avg.hardMet) : t.rotationAllHardMet;
+    lines.push(`| ${t.kcal} kcal | ${costDay.toFixed(2)} € | ${cost6.toFixed(2)} € | ${prot} g | ${carbs} g | ${fat} g (${fatPct}%) | ${fiber} g | ${uric} mg | ${selen} µg | ${ok ? 'OK' : 'WARN'} |`);
+  });
+  return lines.join('\n');
+}
+
 
 
 
