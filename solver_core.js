@@ -101,6 +101,14 @@
     return (ratioPer1000 / 1000) * 2000 + (kcal - 2000) * (ratioPer1000 * 0.5 / 1000);
   }
 
+  function getSugarMaxForCalories(kcal, baseMax = 40) {
+    const b = Number(baseMax) || 40;
+    if (!Number.isFinite(kcal) || kcal <= 2000) return b;
+    // Damped calorie scaling above 2000 kcal: +35% of baseMax per +1000 kcal, capped at 2.0x baseMax
+    const scale = Math.min(2.0, 1 + 0.35 * ((kcal - 2000) / 1000));
+    return Math.round(b * scale * 10) / 10;
+  }
+
   function getNutrientValue(food, baseKey, options) {
     const field = PARAM_MAP[baseKey];
     let val = Number(food[field]) || 0;
@@ -141,7 +149,9 @@
       const baseKey = parts.join('_');
 
       let limitValue = Number(c.value);
-      if (type === 'max' && SCALE_MAX_FIELDS.has(c.field)) {
+      if (key === 'sugar_max' || (c.field === 'zucker_g' && type === 'max')) {
+        limitValue = getSugarMaxForCalories(targetCalories, limitValue);
+      } else if (type === 'max' && SCALE_MAX_FIELDS.has(c.field)) {
         limitValue *= athleteScale;
       }
 
@@ -360,7 +370,11 @@
       const type = parts.pop();
       const baseKey = parts.join('_');
       let lim = Number(c.value);
-      if (type === 'max' && SCALE_MAX_FIELDS.has(c.field)) lim *= athleteScale;
+      if (key === 'sugar_max' || (c.field === 'zucker_g' && type === 'max')) {
+        lim = getSugarMaxForCalories(targetCalories, lim);
+      } else if (type === 'max' && SCALE_MAX_FIELDS.has(c.field)) {
+        lim *= athleteScale;
+      }
 
       if (!groupedHard[baseKey]) {
         groupedHard[baseKey] = {
@@ -632,6 +646,7 @@
     getFoodUnit,
     getWaterTargetForCalories,
     getFiberTargetForCalories,
+    getSugarMaxForCalories,
     buildModel,
     evaluateQuantities,
     solve,

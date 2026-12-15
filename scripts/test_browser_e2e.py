@@ -114,12 +114,106 @@ def main():
         vegan_res = driver.execute_script("return window.NutritionOpt.getLastResult();")
         assert vegan_res and vegan_res["allHardMet"] is True, f"Vegan hard constraints not met: {vegan_res}"
 
-        # Restore Plan A before Share URL check
+        # Restore Plan A before Sensitivity & Share URL checks
         driver.execute_script("""
             window.NutritionOpt.applyPreset('planA', 1800);
             window.NutritionOpt.solve({ updateUI: true });
         """)
         time.sleep(0.5)
+
+        # === SENSITIVITY MODAL FULL TEST SUITE ===
+        driver.find_element(By.CSS_SELECTOR, '[data-testid="btn-sensitivity"]').click()
+        time.sleep(0.3)
+        sens_modal = driver.find_element(By.CSS_SELECTOR, '[data-testid="modal-sensitivity"]')
+        assert sens_modal.is_displayed(), "Sensitivity modal did not open"
+
+        # 1. Verify optgroups (both constraints and ratios present)
+        opt_vals = driver.execute_script(
+            "return [...document.querySelectorAll('#sens-constraint option')].map(o => o.value);"
+        )
+        assert "energy_min" in opt_vals and "ratio:fat_percent_max" in opt_vals, f"Missing options in #sens-constraint: {opt_vals}"
+
+        # 2. Sweep energy_min 1500..2600 (11 steps) -> auto-pair energy_max must yield 12/12 strictFeasible!
+        driver.execute_script("""
+            document.getElementById('sens-constraint').value = 'energy_min';
+            document.getElementById('sens-from').value = '1500';
+            document.getElementById('sens-to').value = '2600';
+            document.getElementById('sens-steps').value = '11';
+            window.runSensitivityAnalysis();
+        """)
+        time.sleep(1.0)
+        summary_energy = driver.find_element(By.CSS_SELECTOR, '[data-testid="sens-summary-bar"]').text
+        assert "12/12" in summary_energy, f"Expected 12/12 strict in energy_min sweep: {summary_energy}"
+
+        # Click directly in the middle of #sens-mouse-zone to focus a food
+        driver.execute_script("""
+            const z = document.getElementById('sens-mouse-zone');
+            const r = z.getBoundingClientRect();
+            const cx = r.left + r.width * 0.5;
+            const cy = r.top + r.height * 0.65;
+            z.dispatchEvent(new MouseEvent('mousedown', { clientX: cx, clientY: cy, bubbles: true }));
+            document.dispatchEvent(new MouseEvent('mouseup', { clientX: cx, clientY: cy, bubbles: true }));
+            z.dispatchEvent(new MouseEvent('click', { clientX: cx, clientY: cy, bubbles: true, detail: 1 }));
+        """)
+        time.sleep(0.3)
+        focus_wrap = driver.find_element(By.CSS_SELECTOR, '[data-testid="sens-focus-wrap"]')
+        assert focus_wrap.is_displayed(), "Clicking chart band did not open focus chart"
+
+        energy_sens_shot = ARTIFACTS / "screenshot_sensitivity_energy.png"
+        driver.save_screenshot(str(energy_sens_shot))
+
+        # 3. Switch to Weight + 100% mode -> verify 100% Y-ticks and water toggle works
+        driver.find_element(By.CSS_SELECTOR, '[data-testid="sens-y-weight"]').click()
+        driver.find_element(By.CSS_SELECTOR, '[data-testid="sens-m-norm"]').click()
+        time.sleep(0.3)
+        svg_text_norm = driver.find_element(By.CSS_SELECTOR, '[data-testid="sens-svg"]').text
+        assert "100%" in svg_text_norm and "€" not in svg_text_norm, f"Expected % Y-ticks in 100% mode: {svg_text_norm}"
+        driver.find_element(By.CSS_SELECTOR, '[data-testid="sens-y-cost"]').click()
+        driver.find_element(By.CSS_SELECTOR, '[data-testid="sens-m-abs"]').click()
+
+        # 4. Sweep epa_dha_min 0.15..0.45 -> verify decimal X-ticks
+        res_epa = driver.execute_script("return window.NutritionOpt.runSensitivity('epa_dha_min', { from: 0.15, to: 0.45, steps: 6, updateUI: true });")
+        assert res_epa["strictCount"] == 7, f"Expected 7/7 strict for epa_dha_min sweep: {res_epa}"
+        svg_epa_text = driver.find_element(By.CSS_SELECTOR, '[data-testid="sens-svg"]').text
+        assert "0.15" in svg_epa_text and "0.45" in svg_epa_text, f"Decimal X-ticks missing for epa_dha_min: {svg_epa_text}"
+
+        # 5. Sweep ratio:fat_percent_max 25..40 -> verify ratio sweep runs cleanly
+        res_ratio = driver.execute_script("return window.NutritionOpt.runSensitivity('ratio:fat_percent_max', { from: 25, to: 40, steps: 6, updateUI: false });")
+        assert res_ratio["totalCount"] == 7 and res_ratio["results"][-1]["strictFeasible"] is True, f"Ratio sweep unexpected: {res_ratio}"
+
+        # 6. Sweep uric_acid_max 350..550 -> verify honest relaxation flagging on too-strict low limit + wheel zoom
+        driver.execute_script("""
+            document.getElementById('sens-constraint').value = 'uric_acid_max';
+            document.getElementById('sens-from').value = '350';
+            document.getElementById('sens-to').value = '550';
+            document.getElementById('sens-steps').value = '10';
+            window.runSensitivityAnalysis();
+        """)
+        time.sleep(0.9)
+        summary_uric = driver.find_element(By.CSS_SELECTOR, '[data-testid="sens-summary-bar"]').text
+        assert "11/11" not in summary_uric, f"350 mg uric should flag violations: {summary_uric}"
+        inspector_uric = driver.find_element(By.CSS_SELECTOR, '[data-testid="sens-inspector"]').text
+        assert "gelockert" in inspector_uric, f"Expected relaxation notice in inspector: {inspector_uric}"
+
+        # Wheel zoom test + zoom reset
+        driver.execute_script("""
+            const z = document.getElementById('sens-mouse-zone');
+            const r = z.getBoundingClientRect();
+            for (let i = 0; i < 4; i++) {
+                z.dispatchEvent(new WheelEvent('wheel', { deltaY: -120, clientX: r.left + r.width * 0.7, bubbles: true, cancelable: true }));
+            }
+        """)
+        time.sleep(0.3)
+        zoom_reset_btn = driver.find_element(By.CSS_SELECTOR, '[data-testid="btn-sens-zoom-reset"]')
+        assert zoom_reset_btn.is_displayed(), "Zoom reset button did not appear after wheel zoom"
+        uric_sens_shot = ARTIFACTS / "screenshot_sensitivity_uric.png"
+        driver.save_screenshot(str(uric_sens_shot))
+        zoom_reset_btn.click()
+        time.sleep(0.2)
+
+        # Close sensitivity modal
+        driver.find_element(By.CSS_SELECTOR, '#modal-sensitivity .modal-close').click()
+        time.sleep(0.2)
 
         # Test Share URL round-trip into clean localStorage session (fresh navigation via about:blank)
         share_url = driver.execute_script("return window.NutritionOpt.exportShareURL();")

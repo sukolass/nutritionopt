@@ -415,7 +415,9 @@ function runOptimization() {
     const baseKey = parts.join('_');
     
     let limitValue = c.value;
-    if (type === 'max' && scaleFields.includes(c.field)) {
+    if (key === 'sugar_max' || (c.field === 'zucker_g' && type === 'max')) {
+      limitValue = window.NutritionOptCore ? window.NutritionOptCore.getSugarMaxForCalories(targetCalories, limitValue) : limitValue;
+    } else if (type === 'max' && scaleFields.includes(c.field)) {
       limitValue *= athleteScale;
     }
     
@@ -1077,14 +1079,23 @@ function displayResults(result, model, slackInfo, paramMap) {
 
   let proofRows = '';
   const constraintGroups = {};
+  const proofTargetKcal = appState.constraints.energy_min ? appState.constraints.energy_min.value : totalKcal;
+  const proofAthleteScale = Math.max(1, proofTargetKcal / 2500);
+  const proofScaleFields = ['natrium_mg', 'chlorid_mg', 'phosphor_mg', 'calcium_mg', 'magnesium_mg', 'eisen_ug', 'zink_ug', 'kupfer_ug', 'mangan_ug', 'vitamin_b3_ug', 'vitamin_b6_ug', 'vitamin_c_ug'];
   for (let key in appState.constraints) {
     const c = appState.constraints[key];
     if (!c.enabled) continue;
     const parts = key.split('_');
     const type = parts.pop();
     const baseKey = parts.join('_');
+    let effVal = Number(c.value);
+    if (key === 'sugar_max' || (c.field === 'zucker_g' && type === 'max')) {
+      effVal = window.NutritionOptCore ? window.NutritionOptCore.getSugarMaxForCalories(proofTargetKcal, effVal) : effVal;
+    } else if (type === 'max' && proofScaleFields.includes(c.field)) {
+      effVal *= proofAthleteScale;
+    }
     if (!constraintGroups[baseKey]) constraintGroups[baseKey] = { label: c.label.replace(' min','').replace(' max',''), unit: c.unit };
-    constraintGroups[baseKey][type] = c.value;
+    constraintGroups[baseKey][type] = Number(effVal.toFixed(2));
     constraintGroups[baseKey]['achieved'] = achievedNutrients[baseKey] !== undefined ? achievedNutrients[baseKey] : null;
   }
 
@@ -1992,36 +2003,150 @@ let sensFocusFood = null;  // food name for focus chart
 let sensZoom = { xMin: 0, xMax: 1 }; // normalized [0..1] view window
 let sensDragging = false;
 let sensDragStart = null;
+let sensDragDist = 0;
+let sensDocListenersBound = false;
+let sensChartState = { W: 900, H: 420, chartW: 825, chartH: 360, PAD: { top: 20, right: 20, bottom: 40, left: 55 }, hoveredFood: null };
+
+function formatSensInputVal(v) {
+  if (!Number.isFinite(v)) return '0';
+  if (Math.abs(v) < 2) return Number(v.toFixed(2)).toString();
+  if (Math.abs(v) < 20) return Number(v.toFixed(1)).toString();
+  return String(Math.round(v));
+}
+
+function formatSensTick(v, span) {
+  if (!Number.isFinite(v)) return '';
+  if (span < 1) return v.toFixed(2);
+  if (span < 20) return v.toFixed(1);
+  return v.toFixed(0);
+}
+
+function computeSensSweepSync(cKey, from, to, steps, autoPair = true) {
+  const results = [];
+  const isRatio = cKey.startsWith('ratio:');
+  const rawKey = isRatio ? cKey.slice(6) : cKey;
+  const defObj = isRatio ? appState.ratios[rawKey] : appState.constraints[rawKey];
+  const currentTargetVal = defObj ? Number(defObj.value) : null;
+
+  for (let i = 0; i <= steps; i++) {
+    const val = from + (to - from) * i / steps;
+    const { result: res, violations } = buildAndSolveModel(cKey, val, { autoPair });
+    if (!res || !res.feasible) {
+      results.push({ paramVal: val, feasible: false, strictFeasible: false, violations: violations || [] });
+      continue;
+    }
+    const composition = {};
+    let totalCost = 0, totalWeight = 0, totalWeightExWater = 0;
+    for (let key in res) {
+      if (!key.startsWith('food_')) continue;
+      const idx = parseInt(key.split('_')[1], 10);
+      const food = appState.foods[idx];
+      if (!food) continue;
+      const qty100g = res[key];
+      if (qty100g <= 1e-6) continue;
+      const cost = qty100g * (food.preis_pro_100g_cent || 0) / 100;
+      const isGram = getFoodUnit(food.lebensmittel) === 'g';
+      const weight = isGram ? qty100g * 100 : 0;
+      composition[food.lebensmittel] = { qty100g, cost, weight };
+      totalCost += cost;
+      totalWeight += weight;
+      if (food.lebensmittel !== 'Dessauer Leitungswasser') totalWeightExWater += weight;
+    }
+    results.push({
+      paramVal: val,
+      feasible: true,
+      strictFeasible: violations.length === 0,
+      violations,
+      composition,
+      totalCost,
+      totalWeight,
+      totalWeightExWater
+    });
+  }
+  return { results, cKey, from, to, steps, currentTargetVal };
+}
 
 function openSensitivityModal() {
-  // Populate constraint dropdown
   const sel = document.getElementById('sens-constraint');
   sel.innerHTML = '';
+
+  const grpConstraints = document.createElement('optgroup');
+  grpConstraints.label = 'Nährstoff-Constraints';
   for (let key in appState.constraints) {
     const c = appState.constraints[key];
-    if (!c.enabled) continue;
+    if (!c || !c.enabled) continue;
     const opt = document.createElement('option');
     opt.value = key;
     const typ = key.endsWith('_min') ? 'Min' : 'Max';
     opt.textContent = `${c.label} (${typ}, ${c.value} ${c.unit})`;
-    sel.appendChild(opt);
+    grpConstraints.appendChild(opt);
   }
+  if (grpConstraints.children.length) sel.appendChild(grpConstraints);
 
-  // Pre-fill range from current constraint ±50%
+  const grpRatios = document.createElement('optgroup');
+  grpRatios.label = 'Verhältnisse (Ratios)';
+  for (let rKey in appState.ratios) {
+    const r = appState.ratios[rKey];
+    if (!r || !r.enabled) continue;
+    const opt = document.createElement('option');
+    opt.value = 'ratio:' + rKey;
+    const typ = rKey.endsWith('_min') ? 'Min' : 'Max';
+    opt.textContent = `${r.label} (${typ}, ${r.value} ${r.unit})`;
+    grpRatios.appendChild(opt);
+  }
+  if (grpRatios.children.length) sel.appendChild(grpRatios);
+
   sel.onchange = () => {
-    const key = sel.value;
-    const c = appState.constraints[key];
+    const valKey = sel.value || '';
+    const isRatio = valKey.startsWith('ratio:');
+    const rawKey = isRatio ? valKey.slice(6) : valKey;
+    const c = isRatio ? appState.ratios[rawKey] : appState.constraints[rawKey];
     if (!c) return;
     const v = parseFloat(c.value);
-    document.getElementById('sens-from').value = (v * 0.5).toFixed(1);
-    document.getElementById('sens-to').value = (v * 1.5).toFixed(1);
+    let lo, hi;
+    if (!Number.isFinite(v) || v <= 0) {
+      lo = 0; hi = 10;
+    } else if (rawKey === 'energy_min') {
+      lo = Math.max(1200, Math.min(1500, Math.round(v * 0.75)));
+      hi = Math.max(2600, Math.round(v * 1.5));
+    } else if (rawKey === 'fat_percent_max' || rawKey === 'sat_fat_percent_max' || rawKey === 'fat_percent_min' || rawKey === 'protein_percent_min') {
+      lo = Math.max(5, Math.round(v * 0.7));
+      hi = Math.min(80, Math.round(v * 1.3));
+    } else {
+      lo = v * 0.5;
+      hi = v * 1.5;
+    }
+    document.getElementById('sens-from').value = formatSensInputVal(lo);
+    document.getElementById('sens-to').value = formatSensInputVal(hi);
   };
   sel.dispatchEvent(new Event('change'));
 
+  const hideWaterCb = document.getElementById('sens-hide-water');
+  if (hideWaterCb && !hideWaterCb._sensBound) {
+    hideWaterCb._sensBound = true;
+    hideWaterCb.addEventListener('change', () => {
+      if (sensData) renderSensitivityChart();
+    });
+  }
+
+  sensData = null;
+  sensFocusFood = null;
   sensZoom = { xMin: 0, xMax: 1 };
-  // Clear only the SVG content, NOT the entire chart-wrap (loading div lives there too)
+  sensDragging = false;
+  sensDragStart = null;
+  sensChartState.hoveredFood = null;
+  window.setSensYMode(sensYMode);
+  window.setSensMode(sensMode);
+
   const svgInit = document.getElementById('sens-svg');
-  if (svgInit) svgInit.innerHTML = '';
+  if (svgInit) {
+    svgInit.setAttribute('viewBox', '0 0 900 420');
+    svgInit.innerHTML = '<text x="50%" y="50%" fill="#9ca3b8" font-size="14" text-anchor="middle">Bereich wählen und „▶ Berechnen“ klicken</text>';
+  }
+  const hl = document.getElementById('sens-hover-label');
+  if (hl) hl.style.display = 'none';
+  const sumBar = document.getElementById('sens-summary-bar');
+  if (sumBar) { sumBar.style.display = 'none'; sumBar.innerHTML = ''; }
   document.getElementById('sens-inspector').style.display = 'none';
   document.getElementById('sens-focus-wrap').style.display = 'none';
   document.getElementById('sens-legend').innerHTML = '';
@@ -2044,8 +2169,10 @@ window.setSensMode = function(mode) {
   sensMode = mode;
   document.getElementById('sens-m-abs').style.background = mode === 'abs' ? 'var(--accent)' : 'var(--bg)';
   document.getElementById('sens-m-abs').style.color = mode === 'abs' ? '#000' : 'var(--text)';
+  document.getElementById('sens-m-abs').style.fontWeight = mode === 'abs' ? '700' : '400';
   document.getElementById('sens-m-norm').style.background = mode === 'norm' ? 'var(--accent)' : 'var(--bg)';
   document.getElementById('sens-m-norm').style.color = mode === 'norm' ? '#000' : 'var(--text)';
+  document.getElementById('sens-m-norm').style.fontWeight = mode === 'norm' ? '700' : '400';
   if (sensData) renderSensitivityChart();
 };
 
@@ -2055,8 +2182,12 @@ window.sensZoomReset = function() {
   if (sensData) renderSensitivityChart();
 };
 
-// Build LP model for a single constraint value (internal, no UI)
-function buildAndSolveModel(constraintKey, constraintValue) {
+// Build LP model for a single constraint or ratio value (internal, no UI)
+function buildAndSolveModel(constraintKey, constraintValue, opts = {}) {
+  const autoPair = opts.autoPair !== false;
+  const isRatioSweep = constraintKey.startsWith('ratio:');
+  const ratioSweepKey = isRatioSweep ? constraintKey.slice(6) : null;
+
   const paramMap = {
     "energy": "pro_100g_kcal", "protein": "eiweiss_g", "fiber": "ballaststoffe_g", "sugar": "zucker_g",
     "epa_dha": "o3epa_dha", "lysin": "lysin_mg", "methionin": "methionin_mg", "leucin": "leucin_mg",
@@ -2069,37 +2200,69 @@ function buildAndSolveModel(constraintKey, constraintValue) {
     "fluorid": "fluorid_ug", "phosphor": "phosphor_mg", "uric_acid": "harnsaeure_aequiv_mg"
   };
   const model = { optimize: "cost", opType: "min", constraints: {}, variables: {} };
+  const slackMeta = {};
 
-  const currentEnergyMin = (constraintKey === 'energy_min') ? constraintValue : (appState.constraints.energy_min ? appState.constraints.energy_min.value : 2000);
+  let currentEnergyMin = appState.constraints.energy_min ? appState.constraints.energy_min.value : 2000;
+  if (constraintKey === 'energy_min') currentEnergyMin = constraintValue;
+  else if (constraintKey === 'energy_max' && autoPair && appState.constraints.energy_min && appState.constraints.energy_min.enabled) {
+    currentEnergyMin = Math.min(currentEnergyMin, Math.max(0, constraintValue - 20));
+  }
+
+  const origEnergyMin = appState.constraints.energy_min ? appState.constraints.energy_min.value : 2000;
+  const origEnergyMax = appState.constraints.energy_max ? appState.constraints.energy_max.value : origEnergyMin + 20;
+  const energyWin = Math.max(20, origEnergyMax - origEnergyMin);
+
   const athleteScale = Math.max(1, currentEnergyMin / 2500);
   const scaleFields = ['natrium_mg', 'chlorid_mg', 'phosphor_mg', 'calcium_mg', 'magnesium_mg', 'eisen_ug', 'zink_ug', 'kupfer_ug', 'mangan_ug', 'vitamin_b3_ug', 'vitamin_b6_ug', 'vitamin_c_ug'];
 
   for (let key in appState.constraints) {
     const c = appState.constraints[key];
-    if (!c.enabled) continue;
-    const parts = key.split('_'); const type = parts.pop(); const baseKey = parts.join('_');
-    
-    let limitValue = c.value;
-    // Override the target constraint value
-    if (key === constraintKey) {
+    if (!c || !c.enabled) continue;
+    const parts = key.split('_');
+    const type = parts.pop();
+    const baseKey = parts.join('_');
+
+    let limitValue = Number(c.value);
+    if (!isRatioSweep && key === constraintKey) {
       limitValue = constraintValue;
-    } else if (type === 'max' && scaleFields.includes(c.field)) {
+    } else if (!isRatioSweep && autoPair) {
+      if (constraintKey === 'energy_min' && key === 'energy_max') {
+        limitValue = constraintValue + energyWin;
+      } else if (constraintKey === 'energy_max' && key === 'energy_min') {
+        limitValue = Math.min(limitValue, Math.max(0, constraintValue - 20));
+      } else {
+        const sweepParts = constraintKey.split('_');
+        const sweepType = sweepParts.pop();
+        const sweepBase = sweepParts.join('_');
+        if (sweepBase === baseKey && sweepType !== type) {
+          if (sweepType === 'min' && type === 'max') limitValue = Math.max(limitValue, constraintValue);
+          if (sweepType === 'max' && type === 'min') limitValue = Math.min(limitValue, constraintValue);
+        }
+      }
+    }
+
+    if (key !== constraintKey && (key === 'sugar_max' || (c.field === 'zucker_g' && type === 'max'))) {
+      limitValue = window.NutritionOptCore ? window.NutritionOptCore.getSugarMaxForCalories(currentEnergyMin, limitValue) : limitValue;
+    } else if (key !== constraintKey && type === 'max' && scaleFields.includes(c.field) && !(constraintKey === 'energy_min' && baseKey === 'energy')) {
       limitValue *= athleteScale;
     }
 
     if (!model.constraints[baseKey]) model.constraints[baseKey] = {};
     model.constraints[baseKey][type] = limitValue;
-    
-    model.variables[`slack_${key}`] = { cost: penaltyBase / (c.priority || 3) };
-    model.variables[`slack_${key}`][baseKey] = (type === 'min') ? 1 : -1;
+
+    const sk = `slack_${key}`;
+    model.variables[sk] = { cost: penaltyBase / (c.priority || 3) };
+    model.variables[sk][baseKey] = (type === 'min') ? 1 : -1;
+    slackMeta[sk] = { key, label: c.label, unit: c.unit, type, limit: limitValue };
   }
+
+  const ratioKeysList = ['fat_percent_min','fat_percent_max','sat_fat_percent_max','omega_ratio_max','ph_ca_min','ph_ca_max','zn_cu_min','zn_cu_max','vit_e_pufa_min', 'vit_b1_kcal_min', 'vit_b2_kcal_min', 'vit_b3_kcal_min', 'protein_percent_min', 'k_na_min', 'wasser_kcal_min', 'fiber_kcal_min'];
 
   appState.foods.forEach((food, index) => {
     if (!food.enabled) return;
     const varName = `food_${index}`;
     model.variables[varName] = { cost: food.preis_pro_100g_cent || 0 };
-    
-    // Dynamic Tap Water Cap: max(Default_UI_Limit, Physiological_Need)
+
     let foodMax = (food.max_qty !== undefined) ? food.max_qty : 10;
     if (food.lebensmittel === "Dessauer Leitungswasser") {
       const r1 = 1.0, r2 = 0.7, r3 = 0.5;
@@ -2109,7 +2272,7 @@ function buildAndSolveModel(constraintKey, constraintValue) {
       const minNeededUnits = Math.ceil(physiologicWaterNeededG / 100);
       if (foodMax < minNeededUnits) foodMax = minNeededUnits;
     }
-    
+
     model.constraints[`${varName}_qty`] = { min: food.min_qty || 0, max: foodMax };
     model.variables[varName][`${varName}_qty`] = 1;
     for (let p in paramMap) {
@@ -2119,54 +2282,73 @@ function buildAndSolveModel(constraintKey, constraintValue) {
           : (food[paramMap[p]] || 0);
       }
     }
-    ['fat_percent_min','fat_percent_max','sat_fat_percent_max','omega_ratio_max','ph_ca_min','ph_ca_max','zn_cu_min','zn_cu_max','vit_e_pufa_min', 'vit_b1_kcal_min', 'vit_b2_kcal_min', 'vit_b3_kcal_min', 'protein_percent_min', 'k_na_min', 'wasser_kcal_min', 'fiber_kcal_min'].forEach(rk => {
-      if (appState.ratios[rk] && appState.ratios[rk].enabled) {
-        const r = appState.ratios[rk].value;
-        if (rk === 'fat_percent_min') model.variables[varName].fat_min_ratio = (food.fett_g||0)*9 - (r/100)*(food.pro_100g_kcal||0);
-        if (rk === 'fat_percent_max') model.variables[varName].fat_max_ratio = (food.fett_g||0)*9 - (r/100)*(food.pro_100g_kcal||0);
-        if (rk === 'sat_fat_percent_max') model.variables[varName].sat_fat_ratio = (food.ges_fett_g||0) - (r/100)*(food.fett_g||0);
-        if (rk === 'omega_ratio_max') model.variables[varName].omega_ratio = (food.o6||0) - r*((food.o3ala||0)+(food.o3epa_dha||0));
-        if (rk === 'ph_ca_min') model.variables[varName].ph_ca_min_ratio = (food.phosphor_mg||0) - r*(food.calcium_mg||0);
-        if (rk === 'ph_ca_max') model.variables[varName].ph_ca_max_ratio = (food.phosphor_mg||0) - r*(food.calcium_mg||0);
-        if (rk === 'zn_cu_min') model.variables[varName].zn_cu_min_ratio = (food.zink_ug||0) - r*(food.kupfer_ug||0);
-        if (rk === 'zn_cu_max') model.variables[varName].zn_cu_max_ratio = (food.zink_ug||0) - r*(food.kupfer_ug||0);
-        if (rk === 'vit_e_pufa_min') {
-          const pufaInGrams = (food.o6 || 0) + (food.o3ala || 0) + (food.o3epa_dha || 0);
-          model.variables[varName].vit_e_pufa_ratio = (food.vitamin_e_ug || 0) - (r * 1000) * pufaInGrams;
-        }
-        if (rk === 'vit_b1_kcal_min') model.variables[varName].vit_b1_kcal_ratio = (food.vitamin_b1_ug || 0) - r*(food.pro_100g_kcal || 0);
-        if (rk === 'vit_b2_kcal_min') model.variables[varName].vit_b2_kcal_ratio = (food.vitamin_b2_ug || 0) - r*(food.pro_100g_kcal || 0);
-        if (rk === 'vit_b3_kcal_min') model.variables[varName].vit_b3_kcal_ratio = ((food.vitamin_b3_ug || 0) + (food.eiweiss_g || 0) * 180) - r*(food.pro_100g_kcal || 0);
-        if (rk === 'protein_percent_min') model.variables[varName].protein_pct_ratio = (food.eiweiss_g || 0)*4.1 - (r/100)*(food.pro_100g_kcal || 0);
-        if (rk === 'k_na_min') model.variables[varName].k_na_ratio = (food.kalium_mg || 0) - r*(food.natrium_mg || 0);
-        if (rk === 'wasser_kcal_min') {
+
+    ratioKeysList.forEach(rk => {
+      const ratioDef = appState.ratios[rk];
+      const isThisSweep = isRatioSweep && ratioSweepKey === rk;
+      if ((!ratioDef || !ratioDef.enabled) && !isThisSweep) return;
+      let r = isThisSweep ? constraintValue : Number(ratioDef.value);
+      if (!isThisSweep && isRatioSweep && autoPair) {
+        if (ratioSweepKey === 'fat_percent_min' && rk === 'fat_percent_max') r = Math.max(r, constraintValue);
+        if (ratioSweepKey === 'fat_percent_max' && rk === 'fat_percent_min') r = Math.min(r, constraintValue);
+        if (ratioSweepKey === 'ph_ca_min' && rk === 'ph_ca_max') r = Math.max(r, constraintValue);
+        if (ratioSweepKey === 'ph_ca_max' && rk === 'ph_ca_min') r = Math.min(r, constraintValue);
+        if (ratioSweepKey === 'zn_cu_min' && rk === 'zn_cu_max') r = Math.max(r, constraintValue);
+        if (ratioSweepKey === 'zn_cu_max' && rk === 'zn_cu_min') r = Math.min(r, constraintValue);
+      }
+      if (rk === 'fat_percent_min') model.variables[varName].fat_min_ratio = (food.fett_g||0)*9 - (r/100)*(food.pro_100g_kcal||0);
+      if (rk === 'fat_percent_max') model.variables[varName].fat_max_ratio = (food.fett_g||0)*9 - (r/100)*(food.pro_100g_kcal||0);
+      if (rk === 'sat_fat_percent_max') model.variables[varName].sat_fat_ratio = (food.ges_fett_g||0) - (r/100)*(food.fett_g||0);
+      if (rk === 'omega_ratio_max') model.variables[varName].omega_ratio = (food.o6||0) - r*((food.o3ala||0)+(food.o3epa_dha||0));
+      if (rk === 'ph_ca_min') model.variables[varName].ph_ca_min_ratio = (food.phosphor_mg||0) - r*(food.calcium_mg||0);
+      if (rk === 'ph_ca_max') model.variables[varName].ph_ca_max_ratio = (food.phosphor_mg||0) - r*(food.calcium_mg||0);
+      if (rk === 'zn_cu_min') model.variables[varName].zn_cu_min_ratio = (food.zink_ug||0) - r*(food.kupfer_ug||0);
+      if (rk === 'zn_cu_max') model.variables[varName].zn_cu_max_ratio = (food.zink_ug||0) - r*(food.kupfer_ug||0);
+      if (rk === 'vit_e_pufa_min') {
+        const pufaInGrams = (food.o6 || 0) + (food.o3ala || 0) + (food.o3epa_dha || 0);
+        model.variables[varName].vit_e_pufa_ratio = (food.vitamin_e_ug || 0) - (r * 1000) * pufaInGrams;
+      }
+      if (rk === 'vit_b1_kcal_min') model.variables[varName].vit_b1_kcal_ratio = (food.vitamin_b1_ug || 0) - r*(food.pro_100g_kcal || 0);
+      if (rk === 'vit_b2_kcal_min') model.variables[varName].vit_b2_kcal_ratio = (food.vitamin_b2_ug || 0) - r*(food.pro_100g_kcal || 0);
+      if (rk === 'vit_b3_kcal_min') model.variables[varName].vit_b3_kcal_ratio = ((food.vitamin_b3_ug || 0) + (food.eiweiss_g || 0) * 180) - r*(food.pro_100g_kcal || 0);
+      if (rk === 'protein_percent_min') model.variables[varName].protein_pct_ratio = (food.eiweiss_g || 0)*4.1 - (r/100)*(food.pro_100g_kcal || 0);
+      if (rk === 'k_na_min') model.variables[varName].k_na_ratio = (food.kalium_mg || 0) - r*(food.natrium_mg || 0);
+      if (rk === 'wasser_kcal_min') {
+        let effectiveRatio;
+        if (isThisSweep) {
+          effectiveRatio = r;
+        } else {
           const r1 = 1.0, r2 = 0.7, r3 = 0.5;
           const totalWaterNeeded = currentEnergyMin <= 2000 ? currentEnergyMin * r1 :
                                    currentEnergyMin <= 4000 ? 2000 * r1 + (currentEnergyMin - 2000) * r2 :
                                    2000 * r1 + 2000 * r2 + (currentEnergyMin - 4000) * r3;
-          const effectiveRatio = totalWaterNeeded / currentEnergyMin;
-          const wG = food.wasser_g !== undefined
-            ? (food.wasser_g || 0)
-            : Math.max(0, 100 - ((food.eiweiss_g || 0) + (food.kohlenhydrate_g || 0) + (food.fett_g || 0) + (food.ballaststoffe_g || 0) + (food.salz_g || 0)));
-          model.variables[varName].wasser_kcal_ratio = wG - effectiveRatio * (food.pro_100g_kcal || 0);
+          effectiveRatio = totalWaterNeeded / currentEnergyMin;
         }
-        if (rk === 'fiber_kcal_min') {
-          const totalFiberNeeded = currentEnergyMin <= 2000 ? (r / 1000) * currentEnergyMin :
-                                   (r / 1000) * 2000 + (currentEnergyMin - 2000) * (r * 0.5 / 1000);
-          const effectiveRatio = totalFiberNeeded / currentEnergyMin;
-          model.variables[varName].fiber_kcal_ratio = (food.ballaststoffe_g || 0) - effectiveRatio * (food.pro_100g_kcal || 0);
-        }
+        const wG = food.wasser_g !== undefined
+          ? (food.wasser_g || 0)
+          : Math.max(0, 100 - ((food.eiweiss_g || 0) + (food.kohlenhydrate_g || 0) + (food.fett_g || 0) + (food.ballaststoffe_g || 0) + (food.salz_g || 0)));
+        model.variables[varName].wasser_kcal_ratio = wG - effectiveRatio * (food.pro_100g_kcal || 0);
+      }
+      if (rk === 'fiber_kcal_min') {
+        const totalFiberNeeded = currentEnergyMin <= 2000 ? (r / 1000) * currentEnergyMin :
+                                 (r / 1000) * 2000 + (currentEnergyMin - 2000) * (r * 0.5 / 1000);
+        const effectiveRatio = totalFiberNeeded / currentEnergyMin;
+        model.variables[varName].fiber_kcal_ratio = (food.ballaststoffe_g || 0) - effectiveRatio * (food.pro_100g_kcal || 0);
       }
     });
   });
 
-  // Add ratio constraints and their slack variables (mirrors addRatio() in runOptimization)
   const addRatioSens = (key, modelKey, type) => {
-    if (!appState.ratios[key] || !appState.ratios[key].enabled) return;
     const c = appState.ratios[key];
+    const isThisSweep = isRatioSweep && ratioSweepKey === key;
+    if ((!c || !c.enabled) && !isThisSweep) return;
+    const prio = (c && c.priority) ? c.priority : 3;
+    const limitVal = isThisSweep ? constraintValue : (c ? c.value : 0);
     model.constraints[modelKey] = { [type]: 0 };
-    model.variables[`slack_ratio_${key}`] = { cost: penaltyBase / (c.priority || 3) };
-    model.variables[`slack_ratio_${key}`][modelKey] = (type === 'min') ? 1 : -1;
+    const sk = `slack_ratio_${key}`;
+    model.variables[sk] = { cost: penaltyBase / prio };
+    model.variables[sk][modelKey] = (type === 'min') ? 1 : -1;
+    slackMeta[sk] = { key, label: c ? c.label : key, unit: c ? c.unit : '', type, limit: limitVal, isRatio: true };
   };
   addRatioSens('fat_percent_min',   'fat_min_ratio',    'min');
   addRatioSens('fat_percent_max',   'fat_max_ratio',    'max');
@@ -2185,139 +2367,231 @@ function buildAndSolveModel(constraintKey, constraintValue) {
   addRatioSens('wasser_kcal_min',   'wasser_kcal_ratio', 'min');
   addRatioSens('fiber_kcal_min',    'fiber_kcal_ratio',  'min');
 
-  try { return solver.Solve(model); } catch(e) { return { feasible: false }; }
+  try {
+    const res = solver.Solve(model);
+    const violations = [];
+    if (res && res.feasible) {
+      for (const sk in slackMeta) {
+        const slk = res[sk];
+        if (typeof slk === 'number' && slk > 0.01) {
+          violations.push({ ...slackMeta[sk], amount: slk });
+        }
+      }
+    }
+    return { result: res, violations };
+  } catch (e) {
+    return { result: { feasible: false }, violations: [] };
+  }
 }
 
 window.runSensitivityAnalysis = function() {
   const cKey = document.getElementById('sens-constraint').value;
   const from = parseFloat(document.getElementById('sens-from').value);
   const to = parseFloat(document.getElementById('sens-to').value);
-  const steps = parseInt(document.getElementById('sens-steps').value);
-  if (isNaN(from) || isNaN(to) || from >= to) { alert('Bitte gültige Von/Bis Werte eingeben.'); return; }
+  let steps = parseInt(document.getElementById('sens-steps').value, 10);
+  if (!cKey || isNaN(from) || isNaN(to) || from >= to) {
+    alert('Bitte gültige Von/Bis-Werte eingeben (Von < Bis).');
+    return;
+  }
+  if (!Number.isFinite(steps) || steps < 2 || steps > 200) {
+    alert('Bitte eine Schrittanzahl zwischen 2 und 200 eingeben.');
+    return;
+  }
+  const autoPair = document.getElementById('sens-auto-pair') ? document.getElementById('sens-auto-pair').checked : true;
 
   const loading = document.getElementById('sens-loading');
   loading.style.display = 'flex';
   sensData = null;
 
   setTimeout(() => {
-    const results = [];
-    for (let i = 0; i <= steps; i++) {
-      const val = from + (to - from) * i / steps;
-      const res = buildAndSolveModel(cKey, val);
-      if (!res.feasible) { results.push({ paramVal: val, feasible: false }); continue; }
-      const composition = {};
-      let totalCost = 0, totalWeight = 0;
-      for (let key in res) {
-        if (!key.startsWith('food_')) continue;
-        const idx = parseInt(key.split('_')[1]);
-        const food = appState.foods[idx];
-        const qty100g = res[key];
-        const cost = qty100g * (food.preis_pro_100g_cent || 0) / 100;
-        const weight = qty100g * 100;
-        composition[food.lebensmittel] = { qty100g, cost, weight };
-        totalCost += cost;
-        totalWeight += weight;
-      }
-      results.push({ paramVal: val, feasible: true, composition, totalCost, totalWeight });
-    }
-    sensData = { results, cKey, from, to };
+    sensData = computeSensSweepSync(cKey, from, to, steps, autoPair);
     sensZoom = { xMin: 0, xMax: 1 };
+    document.getElementById('btn-sens-zoom-reset').style.display = 'none';
     loading.style.display = 'none';
     renderSensitivityChart();
-  }, 50);
+  }, 30);
 };
 
 function getAllFoods() {
+  if (!sensData || !sensData.results) return [];
   const foods = new Set();
   sensData.results.forEach(r => { if (r.feasible) Object.keys(r.composition).forEach(f => foods.add(f)); });
   return [...foods];
 }
 
-// Deleted duplicate getFoodColor
-
+function bindGlobalSensDocListeners() {
+  if (sensDocListenersBound) return;
+  sensDocListenersBound = true;
+  document.addEventListener('mousemove', e => {
+    if (!sensDragging || !sensDragStart || !sensData) return;
+    const dxPx = e.clientX - sensDragStart.x;
+    sensDragDist = Math.max(sensDragDist, Math.abs(dxPx));
+    const dx = dxPx / (sensChartState.chartW || 800);
+    const range = sensDragStart.zoom.xMax - sensDragStart.zoom.xMin;
+    let newMin = sensDragStart.zoom.xMin - dx * range;
+    let newMax = sensDragStart.zoom.xMax - dx * range;
+    if (newMin < 0) { newMax -= newMin; newMin = 0; }
+    if (newMax > 1) { newMin -= (newMax - 1); newMax = 1; }
+    sensZoom = { xMin: Math.max(0, newMin), xMax: Math.min(1, newMax) };
+    const isZoomed = Math.abs(sensZoom.xMin) > 0.001 || Math.abs(sensZoom.xMax - 1) > 0.001;
+    const resetBtn = document.getElementById('btn-sens-zoom-reset');
+    if (resetBtn) resetBtn.style.display = isZoomed ? 'inline-block' : 'none';
+    renderSensitivityChart();
+  });
+  document.addEventListener('mouseup', () => {
+    sensDragging = false;
+    sensDragStart = null;
+  });
+}
 
 function renderSensitivityChart() {
   const wrap = document.getElementById('sens-chart-wrap');
   const svgEl = document.getElementById('sens-svg');
+  const sumBar = document.getElementById('sens-summary-bar');
   if (!svgEl || !sensData) return;
+
+  bindGlobalSensDocListeners();
+
+  const hideWater = !!(document.getElementById('sens-hide-water') && document.getElementById('sens-hide-water').checked);
+  const getPointTotal = r => {
+    if (!r || !r.feasible) return 0;
+    if (sensYMode === 'cost') return r.totalCost;
+    return (hideWater ? r.totalWeightExWater : r.totalWeight) / 1000;
+  };
+
+  const allRawFoods = getAllFoods();
+  const visibleFoods = allRawFoods.filter(f => !(sensYMode === 'weight' && hideWater && f === 'Dessauer Leitungswasser'));
+  const feasible = sensData.results.filter(r => r.feasible);
+
+  if (sumBar) {
+    const strictCount = sensData.results.filter(r => r.feasible && r.strictFeasible).length;
+    const totCount = sensData.results.length;
+    const minV = feasible.length ? Math.min(...feasible.map(getPointTotal)) : 0;
+    const maxV = feasible.length ? Math.max(...feasible.map(getPointTotal)) : 0;
+    const unitLbl = sensYMode === 'cost' ? '€' : 'kg';
+    const curLbl = sensData.currentTargetVal !== null ? `Aktuell: <b>${sensData.currentTargetVal}</b> · ` : '';
+    const violColor = strictCount === totCount ? '#22c55e' : '#f59e0b';
+    sumBar.style.display = 'block';
+    sumBar.innerHTML = `${curLbl}Streng erfüllt: <b style="color:${violColor};">${strictCount}/${totCount}</b> Punkte · Spannweite: <b>${minV.toFixed(2)}–${maxV.toFixed(2)} ${unitLbl}/Tag</b>${sensYMode === 'weight' && hideWater ? ' (ohne Leitungswasser)' : ''} · <span style="color:var(--text3);">Mausrad = Zoom · Ziehen = Verschieben · Klick auf Fläche = Lebensmittel-Detail</span>`;
+  }
+
   const W = wrap.clientWidth || svgEl.clientWidth || 900;
   const H = 420;
   svgEl.setAttribute('viewBox', `0 0 ${W} ${H}`);
   svgEl.setAttribute('height', H);
-  const PAD = { top: 20, right: 20, bottom: 40, left: 55 };
-  const chartW = W - PAD.left - PAD.right;
-  const chartH = H - PAD.top - PAD.bottom;
+  const PAD = { top: 24, right: 20, bottom: 40, left: 58 };
+  const chartW = Math.max(100, W - PAD.left - PAD.right);
+  const chartH = Math.max(80, H - PAD.top - PAD.bottom);
+  sensChartState.W = W;
+  sensChartState.H = H;
+  sensChartState.chartW = chartW;
+  sensChartState.chartH = chartH;
+  sensChartState.PAD = PAD;
 
-  const allFoods = getAllFoods();
-  const feasible = sensData.results.filter(r => r.feasible);
-  if (feasible.length === 0) { svgEl.innerHTML = '<text x="50%" y="50%" fill="#fff" text-anchor="middle">Keine machbare Lösung in diesem Bereich.</text>'; return; }
+  if (feasible.length === 0) {
+    svgEl.innerHTML = '<text x="50%" y="50%" fill="#fff" text-anchor="middle">Keine machbare Lösung in diesem Bereich.</text>';
+    renderSensLegend([]);
+    return;
+  }
 
-  // Zoom
   const xFrom = sensData.from + sensZoom.xMin * (sensData.to - sensData.from);
   const xTo   = sensData.from + sensZoom.xMax * (sensData.to - sensData.from);
-  const visData = sensData.results.filter(r => r.paramVal >= xFrom - 0.001 && r.paramVal <= xTo + 0.001);
+  const xSpan = Math.max(1e-6, xTo - xFrom);
+  const visData = sensData.results.filter(r => r.paramVal >= xFrom - 1e-6 && r.paramVal <= xTo + 1e-6);
   const visFeasible = visData.filter(r => r.feasible);
 
-  // Y scale
+  if (visFeasible.length === 0) {
+    svgEl.innerHTML = '<text x="50%" y="50%" fill="#fff" text-anchor="middle">Keine Datenpunkte im gezoomten Ausschnitt.</text>';
+    return;
+  }
+
+  // Sort foods by average contribution descending for stable visual stacking
+  const avgScore = {};
+  visibleFoods.forEach(f => {
+    let sum = 0;
+    visFeasible.forEach(r => {
+      const val = sensYMode === 'cost' ? (r.composition[f]?.cost || 0) : (r.composition[f]?.weight || 0) / 1000;
+      sum += val;
+    });
+    avgScore[f] = sum / visFeasible.length;
+  });
+  const sortedFoods = [...visibleFoods].sort((a, b) => avgScore[b] - avgScore[a]);
+
   let yMax = 0;
   visFeasible.forEach(r => {
-    const total = sensYMode === 'cost' ? r.totalCost : r.totalWeight / 1000;
+    const total = getPointTotal(r);
     if (total > yMax) yMax = total;
   });
-  if (yMax === 0) yMax = 1;
+  if (yMax <= 0) yMax = 1;
   if (sensMode === 'norm') yMax = 1;
 
-  const xScale = v => PAD.left + ((v - xFrom) / (xTo - xFrom)) * chartW;
+  const xScale = v => PAD.left + ((v - xFrom) / xSpan) * chartW;
   const yScale = v => PAD.top + chartH - (v / yMax) * chartH;
 
-  // Build SVG inner content (written directly into svgEl)
   let svg = '';
 
-  // Grid
+  // Shaded red bands where constraints were relaxed/violated (honesty overlay)
+  const stepHalf = sensData.results.length > 1
+    ? ((sensData.to - sensData.from) / (sensData.results.length - 1)) * 0.5
+    : 0;
+  visData.forEach(r => {
+    if (!r.feasible || !r.strictFeasible) {
+      const bx1 = Math.max(PAD.left, xScale(r.paramVal - stepHalf));
+      const bx2 = Math.min(PAD.left + chartW, xScale(r.paramVal + stepHalf));
+      if (bx2 > bx1) {
+        svg += `<rect x="${bx1.toFixed(1)}" y="${PAD.top}" width="${(bx2 - bx1).toFixed(1)}" height="${chartH}" fill="rgba(239,68,68,0.16)" pointer-events="none"/>`;
+      }
+    }
+  });
+
+  // Grid & Y-axis ticks
   const yTicks = 5;
-  svg += `<g opacity="0.3">`;
+  svg += `<g opacity="0.4">`;
   for (let i = 0; i <= yTicks; i++) {
     const yv = (yMax * i / yTicks);
     const yp = yScale(yv);
-    const lbl = sensYMode === 'cost' ? `${yv.toFixed(2)}€` : `${yv.toFixed(1)}kg`;
+    const lbl = sensMode === 'norm'
+      ? `${Math.round(yv * 100)}%`
+      : (sensYMode === 'cost' ? `${yv.toFixed(2)}€` : `${yv.toFixed(2)}kg`);
     svg += `<line x1="${PAD.left}" y1="${yp}" x2="${PAD.left+chartW}" y2="${yp}" stroke="#888" stroke-dasharray="4,4"/>`;
-    svg += `<text x="${PAD.left-4}" y="${yp+4}" text-anchor="end" fill="#aaa" font-size="10">${lbl}</text>`;
+    svg += `<text x="${PAD.left-6}" y="${yp+4}" text-anchor="end" fill="#cbd5e1" font-size="10">${lbl}</text>`;
   }
   svg += `</g>`;
 
-  // Stacked areas — values in native units (€ or kg) for abs, or 0-1 for norm
+  // Stacked areas
   const stackedAreas = {};
-  allFoods.forEach(f => stackedAreas[f] = []);
+  sortedFoods.forEach(f => stackedAreas[f] = []);
 
   visFeasible.forEach(r => {
     let cumulative = 0;
-    const stepTotal = sensYMode === 'cost' ? r.totalCost : r.totalWeight / 1000;
-    allFoods.forEach(f => {
+    const stepTotal = getPointTotal(r);
+    sortedFoods.forEach(f => {
       const raw = sensYMode === 'cost'
         ? (r.composition[f]?.cost || 0)
         : (r.composition[f]?.weight || 0) / 1000;
-      // In norm mode: fraction 0-1; in abs mode: native units (yScale handles the mapping)
       const val = (sensMode === 'norm') ? (stepTotal > 0 ? raw / stepTotal : 0) : raw;
       stackedAreas[f].push({ x: r.paramVal, y0: cumulative, y1: cumulative + val });
       cumulative += val;
     });
   });
 
-  // Store stackedAreas for hover detection (closure)
-  const _stackedAreas = stackedAreas;
-  const _allFoods = allFoods;
-  const _visFeasible = visFeasible;
-
-  // Draw from bottom food to top (reverse so top food is drawn last = on top)
-  [...allFoods].reverse().forEach(f => {
-    const pts = stackedAreas[f];
-    if (pts.length < 2) return;
-    const top = pts.map(p => `${xScale(p.x).toFixed(1)},${yScale(p.y1).toFixed(1)}`).join(' ');
-    const bot = [...pts].reverse().map(p => `${xScale(p.x).toFixed(1)},${yScale(p.y0).toFixed(1)}`).join(' ');
-    const color = getFoodColor(f);
-    const safeName = f.replace(/'/g, "\\'").replace(/"/g, '&quot;');
-    svg += `<polygon points="${top} ${bot}" fill="${color}" opacity="0.85" style="cursor:pointer;" onclick="window.sensFocusOn('${safeName}')" />`;
-  });
+  if (visFeasible.length >= 2) {
+    [...sortedFoods].reverse().forEach(f => {
+      const pts = stackedAreas[f];
+      const top = pts.map(p => `${xScale(p.x).toFixed(1)},${yScale(p.y1).toFixed(1)}`).join(' ');
+      const bot = [...pts].reverse().map(p => `${xScale(p.x).toFixed(1)},${yScale(p.y0).toFixed(1)}`).join(' ');
+      const color = getFoodColor(f);
+      svg += `<polygon points="${top} ${bot}" fill="${color}" opacity="0.86" />`;
+    });
+  } else if (visFeasible.length === 1) {
+    const bw = Math.min(40, chartW * 0.25);
+    const xp = xScale(visFeasible[0].paramVal);
+    [...sortedFoods].reverse().forEach(f => {
+      const p = stackedAreas[f][0];
+      const yTop = yScale(p.y1), yBot = yScale(p.y0);
+      svg += `<rect x="${(xp - bw / 2).toFixed(1)}" y="${yTop.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(0, yBot - yTop).toFixed(1)}" fill="${getFoodColor(f)}" opacity="0.86"/>`;
+    });
+  }
 
   // Entry/exit markers
   const stepsBefore = new Set();
@@ -2337,133 +2611,142 @@ function renderSensitivityChart() {
 
   changePoints.forEach(cp => {
     const xp = xScale(cp.paramVal);
-    svg += `<line x1="${xp}" y1="${PAD.top}" x2="${xp}" y2="${PAD.top+chartH}" stroke="rgba(255,255,255,0.5)" stroke-width="1" stroke-dasharray="4,4"/>`;
-    // Clean triangle marker at top instead of cluttered text
-    svg += `<polygon points="${xp},${PAD.top} ${xp-5},${PAD.top-8} ${xp+5},${PAD.top-8}" fill="rgba(255,255,255,0.7)"/>`;
+    svg += `<line x1="${xp}" y1="${PAD.top}" x2="${xp}" y2="${PAD.top+chartH}" stroke="rgba(255,255,255,0.45)" stroke-width="1" stroke-dasharray="4,4"/>`;
+    svg += `<polygon points="${xp},${PAD.top} ${xp-5},${PAD.top-8} ${xp+5},${PAD.top-8}" fill="rgba(255,255,255,0.75)"/>`;
     const count = cp.entered.length + cp.left.length;
-    svg += `<text x="${xp}" y="${PAD.top-10}" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="8" font-weight="700">Δ${count}</text>`;
+    svg += `<text x="${xp}" y="${PAD.top-10}" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-size="9" font-weight="700">Δ${count}</text>`;
   });
 
-  // Cost overlay line (abs mode only)
-  if (sensMode === 'abs' && sensYMode === 'cost') {
-    const pts = visFeasible.map(r => `${xScale(r.paramVal).toFixed(1)},${yScale(r.totalCost).toFixed(1)}`).join(' ');
-    if (pts) svg += `<polyline points="${pts}" fill="none" stroke="#fff" stroke-width="2.5" opacity="0.9"/>`;
+  // Current value reference marker
+  if (sensData.currentTargetVal !== null && sensData.currentTargetVal >= xFrom && sensData.currentTargetVal <= xTo) {
+    const cx = xScale(sensData.currentTargetVal);
+    svg += `<line x1="${cx.toFixed(1)}" y1="${PAD.top}" x2="${cx.toFixed(1)}" y2="${PAD.top+chartH}" stroke="#22d3ee" stroke-width="2" stroke-dasharray="5,3"/>`;
+    svg += `<text x="${cx.toFixed(1)}" y="${PAD.top+11}" text-anchor="middle" fill="#22d3ee" font-size="9" font-weight="700">Aktuell</text>`;
+  }
+
+  // Overlay total line in abs mode
+  if (sensMode === 'abs' && visFeasible.length >= 2) {
+    const pts = visFeasible.map(r => `${xScale(r.paramVal).toFixed(1)},${yScale(getPointTotal(r)).toFixed(1)}`).join(' ');
+    if (pts) svg += `<polyline points="${pts}" fill="none" stroke="#fff" stroke-width="2.2" opacity="0.9"/>`;
   }
 
   // X axis
-  const xTicks = Math.min(6, visFeasible.length);
+  const xTicks = Math.max(1, Math.min(6, visFeasible.length));
   svg += `<line x1="${PAD.left}" y1="${PAD.top+chartH}" x2="${PAD.left+chartW}" y2="${PAD.top+chartH}" stroke="#888"/>`;
   for (let i = 0; i <= xTicks; i++) {
-    const v = xFrom + (xTo - xFrom) * i / xTicks;
+    const v = xFrom + xSpan * i / xTicks;
     const xp = xScale(v);
     svg += `<line x1="${xp}" y1="${PAD.top+chartH}" x2="${xp}" y2="${PAD.top+chartH+4}" stroke="#888"/>`;
-    svg += `<text x="${xp}" y="${PAD.top+chartH+16}" text-anchor="middle" fill="#aaa" font-size="10">${v.toFixed(0)}</text>`;
+    svg += `<text x="${xp}" y="${PAD.top+chartH+16}" text-anchor="middle" fill="#cbd5e1" font-size="10">${formatSensTick(v, xSpan)}</text>`;
   }
 
-  // Inspector cursor (invisible rect to catch mouse)
+  // Inspector cursor & invisible mouse overlay
   svg += `<rect id="sens-mouse-zone" x="${PAD.left}" y="${PAD.top}" width="${chartW}" height="${chartH}" fill="transparent" style="cursor:crosshair;"/>`;
   svg += `<line id="sens-cursor-line" x1="-1" y1="${PAD.top}" x2="-1" y2="${PAD.top+chartH}" stroke="#fff" stroke-width="1.5" opacity="0.7" pointer-events="none"/>`;
 
-  // Write directly into the SVG element
   svgEl.innerHTML = svg;
 
-  // Bind mouse events
   const zone = document.getElementById('sens-mouse-zone');
   const cursor = document.getElementById('sens-cursor-line');
 
-  zone.addEventListener('mousemove', e => {
-    const rect = wrap.getBoundingClientRect();
-    const mx = e.clientX - rect.left;
-    const my = e.clientY - rect.top;
+  const updateHoverAtEvent = (e) => {
+    const rect = svgEl.getBoundingClientRect();
+    const scaleX = W / (rect.width || W);
+    const scaleY = H / (rect.height || H);
+    const mx = (e.clientX - rect.left) * scaleX;
+    const my = (e.clientY - rect.top) * scaleY;
     const relX = (mx - PAD.left) / chartW;
-    const relY = (my - PAD.top);
-    const paramVal = xFrom + relX * (xTo - xFrom);
+    const paramVal = xFrom + relX * xSpan;
 
-    // Snap to nearest data point + find the one just before it
     let nearest = null, nearestIdx = -1, nearestDist = Infinity;
-    _visFeasible.forEach((r, i) => { const d = Math.abs(r.paramVal - paramVal); if (d < nearestDist) { nearest = r; nearestIdx = i; nearestDist = d; } });
-    if (nearest) {
-      const prevNearest = nearestIdx > 0 ? _visFeasible[nearestIdx - 1] : null;
-      const xp = xScale(nearest.paramVal);
-      cursor.setAttribute('x1', xp); cursor.setAttribute('x2', xp);
-      showSensInspector(nearest, changePoints, prevNearest);
+    visFeasible.forEach((r, i) => {
+      const d = Math.abs(r.paramVal - paramVal);
+      if (d < nearestDist) { nearest = r; nearestIdx = i; nearestDist = d; }
+    });
 
-      // Detect which food band the cursor Y is in
-      let hoveredFood = null;
-      _allFoods.forEach(f => {
-        const pts = _stackedAreas[f];
-        if (!pts || pts.length === 0) return;
-        // Find the stacked point for the nearest x
-        const pt = pts.reduce((best, p) => Math.abs(p.x - nearest.paramVal) < Math.abs(best.x - nearest.paramVal) ? p : best, pts[0]);
-        const yTop = yScale(pt.y1);
-        const yBot = yScale(pt.y0);
-        if (relY >= yTop - PAD.top && relY <= yBot - PAD.top) hoveredFood = f;
-      });
+    if (!nearest) return;
+    const prevNearest = nearestIdx > 0 ? visFeasible[nearestIdx - 1] : null;
+    const xp = xScale(nearest.paramVal);
+    cursor.setAttribute('x1', xp); cursor.setAttribute('x2', xp);
+    showSensInspector(nearest, changePoints, prevNearest);
 
-      // Show floating food label inside chart
-      let hoverLabel = document.getElementById('sens-hover-label');
-      if (!hoverLabel) {
-        hoverLabel = document.createElement('div');
-        hoverLabel.id = 'sens-hover-label';
-        hoverLabel.style.cssText = 'position:absolute; top:6px; left:50%; transform:translateX(-50%); background:rgba(0,0,0,0.75); color:#fff; padding:3px 14px; border-radius:20px; font-size:0.85rem; font-weight:700; pointer-events:none; z-index:10; white-space:nowrap; border: 1px solid rgba(255,255,255,0.2);';
-        wrap.appendChild(hoverLabel);
-      }
-      if (hoveredFood) {
-        hoverLabel.style.display = 'block';
-        hoverLabel.style.borderColor = getFoodColor(hoveredFood, 0.7);
-        hoverLabel.textContent = hoveredFood;
-      } else {
-        hoverLabel.style.display = 'none';
-      }
+    let hoveredFood = null;
+    sortedFoods.forEach(f => {
+      const pts = stackedAreas[f];
+      if (!pts || pts.length === 0) return;
+      const pt = pts.reduce((best, p) => Math.abs(p.x - nearest.paramVal) < Math.abs(best.x - nearest.paramVal) ? p : best, pts[0]);
+      const yTop = yScale(pt.y1);
+      const yBot = yScale(pt.y0);
+      if (my >= yTop - 1 && my <= yBot + 1) hoveredFood = f;
+    });
+    sensChartState.hoveredFood = hoveredFood;
+
+    let hoverLabel = document.getElementById('sens-hover-label');
+    if (!hoverLabel) {
+      hoverLabel = document.createElement('div');
+      hoverLabel.id = 'sens-hover-label';
+      hoverLabel.style.cssText = 'position:absolute; top:6px; left:50%; transform:translateX(-50%); background:rgba(0,0,0,0.8); color:#fff; padding:3px 14px; border-radius:20px; font-size:0.85rem; font-weight:700; pointer-events:none; z-index:10; white-space:nowrap; border: 1px solid rgba(255,255,255,0.2);';
+      wrap.appendChild(hoverLabel);
+    }
+    if (hoveredFood) {
+      hoverLabel.style.display = 'block';
+      hoverLabel.style.borderColor = getFoodColor(hoveredFood, 0.8);
+      hoverLabel.textContent = hoveredFood + ' (Klick für Detail-Verlauf)';
+    } else {
+      hoverLabel.style.display = 'none';
+    }
+  };
+
+  zone.addEventListener('mousemove', e => {
+    if (!sensDragging) updateHoverAtEvent(e);
+  });
+
+  zone.addEventListener('click', e => {
+    if (sensDragDist > 6) return;
+    updateHoverAtEvent(e);
+    if (sensChartState.hoveredFood) {
+      window.sensFocusOn(sensChartState.hoveredFood);
+    } else if (sortedFoods.length > 0 && e.detail >= 1 && !sensFocusFood) {
+      // Fallback: if clicked slightly above stacked area, do nothing
     }
   });
 
   zone.addEventListener('mouseleave', () => {
-    // Keep inspector visible with last data; only hide the cursor line
     const hl = document.getElementById('sens-hover-label');
     if (hl) hl.style.display = 'none';
     cursor.setAttribute('x1', -1); cursor.setAttribute('x2', -1);
   });
 
-  // Zoom: mouse wheel
   zone.addEventListener('wheel', e => {
     e.preventDefault();
-    const rect = wrap.getBoundingClientRect();
-    const mx = e.clientX - rect.left;
-    const pivot = (mx - PAD.left) / chartW; // 0..1 in current view
-    const zoomFactor = e.deltaY > 0 ? 1.2 : 0.83;
-    let newMin = sensZoom.xMin + pivot * (sensZoom.xMax - sensZoom.xMin) * (1 - 1/zoomFactor);
-    let newMax = sensZoom.xMax - (1 - pivot) * (sensZoom.xMax - sensZoom.xMin) * (1 - 1/zoomFactor);
-    newMin = Math.max(0, newMin); newMax = Math.min(1, newMax);
-    if (newMax - newMin > 0.02) { sensZoom = { xMin: newMin, xMax: newMax }; }
+    const rect = svgEl.getBoundingClientRect();
+    const scaleX = W / (rect.width || W);
+    const mx = (e.clientX - rect.left) * scaleX;
+    const pivot = Math.max(0, Math.min(1, (mx - PAD.left) / chartW));
+    const span = sensZoom.xMax - sensZoom.xMin;
+    const pivotVal = sensZoom.xMin + pivot * span;
+    // deltaY < 0 (scroll up) zooms IN (shrinks span); deltaY > 0 (scroll down) zooms OUT
+    const scale = e.deltaY < 0 ? 0.8 : 1.25;
+    const newSpan = Math.max(0.02, Math.min(1, span * scale));
+    let newMin = pivotVal - pivot * newSpan;
+    let newMax = pivotVal + (1 - pivot) * newSpan;
+    if (newMin < 0) { newMax = Math.min(1, newMax - newMin); newMin = 0; }
+    if (newMax > 1) { newMin = Math.max(0, newMin - (newMax - 1)); newMax = 1; }
+    sensZoom = { xMin: newMin, xMax: newMax };
     const isZoomed = Math.abs(sensZoom.xMin) > 0.001 || Math.abs(sensZoom.xMax - 1) > 0.001;
     document.getElementById('btn-sens-zoom-reset').style.display = isZoomed ? 'inline-block' : 'none';
     renderSensitivityChart();
   }, { passive: false });
 
-  // Pan: drag
-  zone.addEventListener('mousedown', e => { sensDragging = true; sensDragStart = { x: e.clientX, zoom: { ...sensZoom } }; });
-  document.addEventListener('mousemove', e => {
-    if (!sensDragging || !sensDragStart) return;
-    const rect = wrap.getBoundingClientRect();
-    const dx = (e.clientX - sensDragStart.x) / chartW;
-    const range = sensDragStart.zoom.xMax - sensDragStart.zoom.xMin;
-    let newMin = sensDragStart.zoom.xMin - dx * range;
-    let newMax = sensDragStart.zoom.xMax - dx * range;
-    if (newMin < 0) { newMax -= newMin; newMin = 0; }
-    if (newMax > 1) { newMin -= (newMax - 1); newMax = 1; }
-    sensZoom = { xMin: Math.max(0, newMin), xMax: Math.min(1, newMax) };
-    renderSensitivityChart();
+  zone.addEventListener('mousedown', e => {
+    sensDragging = true;
+    sensDragDist = 0;
+    sensDragStart = { x: e.clientX, zoom: { ...sensZoom } };
   });
-  document.addEventListener('mouseup', () => { sensDragging = false; sensDragStart = null; });
 
-  // Legend
-  renderSensLegend(allFoods);
-
-  // Re-render focus chart if active
+  renderSensLegend(sortedFoods);
   if (sensFocusFood) renderFocusChart(sensFocusFood);
 
-  // Show inspector for first data point immediately (always visible)
   if (visFeasible.length > 0) {
     document.getElementById('sens-inspector').style.display = 'block';
     showSensInspector(visFeasible[0], changePoints, null);
@@ -2474,25 +2757,35 @@ function showSensInspector(r, changePoints, prevR) {
   const panel = document.getElementById('sens-inspector');
   const content = document.getElementById('sens-inspector-content');
   panel.style.display = 'block';
-  const cLabel = appState.constraints[sensData.cKey]?.label || sensData.cKey;
-  let html = `<b style="color:var(--accent2);">${cLabel}: ${r.paramVal.toFixed(1)}</b> &mdash; Preis: <b>${r.totalCost.toFixed(3)} €/Tag</b>`;
+  const isRatio = sensData.cKey.startsWith('ratio:');
+  const rawKey = isRatio ? sensData.cKey.slice(6) : sensData.cKey;
+  const cObj = isRatio ? appState.ratios[rawKey] : appState.constraints[rawKey];
+  const cLabel = cObj ? cObj.label : sensData.cKey;
+  const cUnit = cObj ? cObj.unit : '';
+  const paramStr = formatSensTick(r.paramVal, sensData.to - sensData.from);
+  const weightKg = ((document.getElementById('sens-hide-water')?.checked ? r.totalWeightExWater : r.totalWeight) / 1000).toFixed(2);
+  let html = `<b style="color:var(--accent2);">${cLabel}: ${paramStr} ${cUnit}</b> &mdash; Preis: <b>${r.totalCost.toFixed(3)} €/Tag</b> · Gewicht: <b>${weightKg} kg</b>`;
 
-  // Check for nearby changes (within ~1 step tolerance)
+  if (r.violations && r.violations.length > 0) {
+    const vTxt = r.violations.map(v => `${v.label} (${v.type === 'min' ? '-' : '+'}${v.amount.toFixed(1)} ${v.unit})`).join(', ');
+    html += `<div style="margin-top:4px; padding:4px 8px; border-radius:4px; background:rgba(239,68,68,0.16); color:#fca5a5; font-size:0.8rem;">⚠️ <b>Nicht streng lösbar — gelockert:</b> ${vTxt}</div>`;
+  } else {
+    html += ` &nbsp;<span style="color:#22c55e; font-size:0.8rem; font-weight:700;">✅ Alle Constraints erfüllt</span>`;
+  }
+
   if (changePoints && changePoints.length > 0) {
     const stepSize = (sensData.to - sensData.from) / (sensData.results.length - 1 || 1);
     const nearChange = changePoints.filter(cp => Math.abs(cp.paramVal - r.paramVal) <= stepSize * 1.5);
     if (nearChange.length > 0) {
       const entered = nearChange.flatMap(cp => cp.entered);
       const left = nearChange.flatMap(cp => cp.left);
-      html += ` &nbsp;<span style="font-size:0.78rem; background:rgba(255,255,255,0.1); border-radius:4px; padding:1px 8px;">`;
+      html += `<div style="margin-top:4px; font-size:0.78rem; background:rgba(255,255,255,0.06); border-radius:4px; padding:2px 8px;">`;
       if (entered.length) html += entered.map(f => `<span style="color:#7fff7f;">+${f}</span>`).join(' ');
-      if (left.length) html += left.map(f => `<span style="color:#ff9999;"> −${f}</span>`).join(' ');
-      html += `</span>`;
+      if (left.length) html += ' ' + left.map(f => `<span style="color:#ff9999;">−${f}</span>`).join(' ');
+      html += `</div>`;
     }
   }
-  html += `<br/>`;
 
-  // Which foods are genuinely NEW at this point (weren't in previous step)
   const newlyEntered = new Set();
   if (prevR) {
     Object.entries(r.composition).forEach(([name, d]) => {
@@ -2503,8 +2796,6 @@ function showSensInspector(r, changePoints, prevR) {
   }
 
   html += `<div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:6px;">`;
-  
-  // Show ALL foods from the entire sweep — active ones sorted by cost, absent ones at end (grayed)
   const allSweepFoods = getAllFoods();
   const active = Object.entries(r.composition)
     .filter(([, d]) => d.qty100g >= 0.0001)
@@ -2536,7 +2827,8 @@ function showSensInspector(r, changePoints, prevR) {
 
 function renderSensLegend(foods) {
   const legendEl = document.getElementById('sens-legend');
-  legendEl.innerHTML = foods.map(f => {
+  if (!legendEl) return;
+  legendEl.innerHTML = (foods || []).map(f => {
     const safeF = f.replace(/'/g, "\\'").replace(/"/g, '&quot;');
     const isFocus = sensFocusFood === f;
     return `<span onclick="window.sensFocusOn('${safeF}')" style="cursor:pointer; display:flex; align-items:center; gap:5px; padding:3px 8px; border-radius:5px; font-size:0.78rem; border:1px solid ${getFoodColor(f)}; background:${isFocus ? getFoodColor(f, 0.3) : 'transparent'}; color:var(--text);">
@@ -2553,23 +2845,30 @@ window.sensFocusOn = function(foodName) {
     sensFocusFood = foodName;
     renderFocusChart(foodName);
   }
-  if (sensData) renderSensLegend(getAllFoods());
+  if (sensData) renderSensLegend(getAllFoods().filter(f => !(sensYMode === 'weight' && document.getElementById('sens-hide-water')?.checked && f === 'Dessauer Leitungswasser')));
 };
 
 function renderFocusChart(foodName) {
   const wrap = document.getElementById('sens-focus-wrap');
-  const svgEl = document.getElementById('sens-focus-svg');
-  const title = document.getElementById('sens-focus-title');
+  const mainWrap = document.getElementById('sens-chart-wrap');
   wrap.style.display = 'block';
-  title.textContent = `Detail: ${foodName}`;
 
-  const W = svgEl.clientWidth || 900;
-  const H = 120;
-  const PAD = { top: 10, right: 20, bottom: 28, left: 55 };
-  const chartW = W - PAD.left - PAD.right;
-  const chartH = H - PAD.top - PAD.bottom;
+  const W = (mainWrap && mainWrap.clientWidth) || wrap.clientWidth || 900;
+  const H = 135;
+  const PAD = { top: 14, right: 20, bottom: 28, left: 58 };
+  const chartW = Math.max(100, W - PAD.left - PAD.right);
+  const chartH = Math.max(40, H - PAD.top - PAD.bottom);
 
-  const feasible = sensData.results.filter(r => r.feasible);
+  const xMin = sensData.from + sensZoom.xMin * (sensData.to - sensData.from);
+  const xMax = sensData.from + sensZoom.xMax * (sensData.to - sensData.from);
+  const xSpan = Math.max(1e-6, xMax - xMin);
+  const feasible = sensData.results.filter(r => r.feasible && r.paramVal >= xMin - 1e-6 && r.paramVal <= xMax + 1e-6);
+
+  if (feasible.length === 0) {
+    wrap.innerHTML = `<h5 id="sens-focus-title" style="margin-bottom:6px;">Detail: ${foodName} (keine Daten im Ausschnitt)</h5><svg id="sens-focus-svg" width="100%" height="${H}"></svg>`;
+    return;
+  }
+
   const unit = getFoodUnit(foodName);
   const vals = feasible.map(r => {
     const d = r.composition[foodName];
@@ -2578,33 +2877,37 @@ function renderFocusChart(foodName) {
   });
 
   const yMax = Math.max(...vals.map(v => v.y), 0.0001);
-  const xMin = sensData.from, xMax = sensData.to;
-  const xs = v => PAD.left + ((v - xMin) / (xMax - xMin)) * chartW;
+  const xs = v => PAD.left + ((v - xMin) / xSpan) * chartW;
   const ys = v => PAD.top + chartH - (v / yMax) * chartH;
 
   const color = getFoodColor(foodName);
-  const pts = vals.map(v => `${xs(v.x).toFixed(1)},${ys(v.y).toFixed(1)}`).join(' ');
-  const fillPts = `${xs(vals[0].x)},${ys(0)} ${pts} ${xs(vals[vals.length-1].x)},${ys(0)}`;
-
   let svg = `<svg id="sens-focus-svg" width="100%" height="${H}" viewBox="0 0 ${W} ${H}" style="display:block; border:1px solid var(--border); border-radius:8px;">`;
   svg += `<rect width="${W}" height="${H}" rx="8" fill="var(--bg2)"/>`;
-  svg += `<polygon points="${fillPts}" fill="${color}" opacity="0.25"/>`;
-  svg += `<polyline points="${pts}" fill="none" stroke="${color}" stroke-width="2.5"/>`;
-  // Dots at each point
+  svg += `<line x1="${PAD.left}" y1="${PAD.top}" x2="${PAD.left+chartW}" y2="${PAD.top}" stroke="#444" stroke-dasharray="3,3"/>`;
+  svg += `<line x1="${PAD.left}" y1="${(PAD.top+chartH/2).toFixed(1)}" x2="${PAD.left+chartW}" y2="${(PAD.top+chartH/2).toFixed(1)}" stroke="#333" stroke-dasharray="3,3"/>`;
+
+  if (vals.length >= 2) {
+    const pts = vals.map(v => `${xs(v.x).toFixed(1)},${ys(v.y).toFixed(1)}`).join(' ');
+    const fillPts = `${xs(vals[0].x).toFixed(1)},${ys(0).toFixed(1)} ${pts} ${xs(vals[vals.length - 1].x).toFixed(1)},${ys(0).toFixed(1)}`;
+    svg += `<polygon points="${fillPts}" fill="${color}" opacity="0.25"/>`;
+    svg += `<polyline points="${pts}" fill="none" stroke="${color}" stroke-width="2.5"/>`;
+  }
   vals.forEach(v => {
-    if (v.y > 0.0001) svg += `<circle cx="${xs(v.x).toFixed(1)}" cy="${ys(v.y).toFixed(1)}" r="3" fill="${color}"/>`;
+    if (v.y > 0.0001) svg += `<circle cx="${xs(v.x).toFixed(1)}" cy="${ys(v.y).toFixed(1)}" r="3.5" fill="${color}"/>`;
   });
-  // Y axis label
-  svg += `<text x="${PAD.left-4}" y="${PAD.top+chartH/2+4}" text-anchor="end" fill="#aaa" font-size="9">${yMax.toFixed(1)} ${unit}</text>`;
-  svg += `<text x="${PAD.left-4}" y="${PAD.top+chartH}" text-anchor="end" fill="#aaa" font-size="9">0</text>`;
-  // X ticks
-  [0, 0.5, 1].forEach(p => {
-    const v = xMin + (xMax - xMin) * p;
-    svg += `<text x="${xs(v)}" y="${H-4}" text-anchor="middle" fill="#aaa" font-size="9">${v.toFixed(0)}</text>`;
+
+  const fmtY = yv => unit === 'g' ? (yMax < 5 ? yv.toFixed(1) : yv.toFixed(0)) : yv.toFixed(2);
+  svg += `<text x="${PAD.left-6}" y="${PAD.top+9}" text-anchor="end" fill="#cbd5e1" font-size="9">${fmtY(yMax)} ${unit}</text>`;
+  svg += `<text x="${PAD.left-6}" y="${PAD.top+chartH/2+3}" text-anchor="end" fill="#94a3b8" font-size="9">${fmtY(yMax/2)}</text>`;
+  svg += `<text x="${PAD.left-6}" y="${PAD.top+chartH}" text-anchor="end" fill="#94a3b8" font-size="9">0</text>`;
+
+  [0, 0.25, 0.5, 0.75, 1].forEach(p => {
+    const v = xMin + xSpan * p;
+    svg += `<text x="${xs(v).toFixed(1)}" y="${H-6}" text-anchor="middle" fill="#cbd5e1" font-size="9">${formatSensTick(v, xSpan)}</text>`;
   });
   svg += '</svg>';
 
-  wrap.innerHTML = `<h5 id="sens-focus-title" style="margin-bottom:6px; color:${color};">Detail: ${foodName}</h5>` + svg;
+  wrap.innerHTML = `<h5 id="sens-focus-title" style="margin-bottom:6px; color:${color};">Detail-Verlauf: ${foodName} (${unit}/Tag)</h5>` + svg;
 }
 
 // === STRUCTURED AI & AUTOMATION API (window.NutritionOpt) ===
@@ -2778,6 +3081,28 @@ window.NutritionOpt = {
 
   getLastResult() {
     return window.__lastResult ? JSON.parse(JSON.stringify(window.__lastResult)) : null;
+  },
+
+  runSensitivity(cKey, opts = {}) {
+    const from = opts.from !== undefined ? Number(opts.from) : 0;
+    const to = opts.to !== undefined ? Number(opts.to) : 10;
+    const steps = Math.max(2, Math.min(200, parseInt(opts.steps ?? 20, 10)));
+    const autoPair = opts.autoPair !== false;
+    const sweep = computeSensSweepSync(cKey, from, to, steps, autoPair);
+    if (opts.updateUI) {
+      sensData = sweep;
+      sensZoom = { xMin: 0, xMax: 1 };
+      renderSensitivityChart();
+    }
+    return {
+      cKey: sweep.cKey,
+      from: sweep.from,
+      to: sweep.to,
+      steps: sweep.steps,
+      strictCount: sweep.results.filter(r => r.feasible && r.strictFeasible).length,
+      totalCount: sweep.results.length,
+      results: sweep.results
+    };
   }
 };
 

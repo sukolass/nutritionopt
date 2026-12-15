@@ -56,13 +56,21 @@ assert(diag.some(v => v.key === 'uric_acid' && v.topContributors[0].id === 'vant
 assert.strictEqual(tiersData.tiers.length, 16, 'Expected 16 calorie tiers (1500..3000)');
 const strictConstraints = JSON.parse(JSON.stringify(crDb.constraints));
 strictConstraints.protein_min.value = 115;
-strictConstraints.sugar_max.value = 60;
+strictConstraints.sugar_max.value = 45;
 strictConstraints.vit_d_min.value = 15;
 strictConstraints.epa_dha_min.value = 0.30;
 strictConstraints.selen_min.enabled = true;
 strictConstraints.selen_min.value = 70;
 strictConstraints.zink_min.value = 12000;
 strictConstraints.uric_acid_max.value = 500;
+
+// Verify damped calorie-proportional sugar scaling
+assert.strictEqual(core.getSugarMaxForCalories(1500, 40), 40);
+assert.strictEqual(core.getSugarMaxForCalories(2000, 40), 40);
+assert.strictEqual(core.getSugarMaxForCalories(2500, 40), 47);
+assert.strictEqual(core.getSugarMaxForCalories(3000, 40), 54);
+assert.strictEqual(core.getSugarMaxForCalories(4000, 40), 68);
+assert.strictEqual(core.getSugarMaxForCalories(5000, 40), 80);
 
 const strictRatios = JSON.parse(JSON.stringify(crDb.ratios));
 strictRatios.fat_percent_max.value = 35;

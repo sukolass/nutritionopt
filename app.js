@@ -1929,7 +1929,7 @@ function applyNutritionPreset(presetId, targetKcal) {
     const c = appState.constraints;
     const r = appState.ratios;
     c.protein_min.enabled = true; c.protein_min.value = 115;
-    c.sugar_max.enabled = true; c.sugar_max.value = 60;
+    c.sugar_max.enabled = true; c.sugar_max.value = 45;
     c.vit_d_min.enabled = true; c.vit_d_min.value = 15;
     c.epa_dha_min.enabled = true; c.epa_dha_min.value = 0.30;
     c.selen_min.enabled = true; c.selen_min.value = 70;
