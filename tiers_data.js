@@ -1,15 +1,15 @@
 // Generated from tiers_1500_3000.json and tiers_vegan_1500_3000.json
 window.TIERS_1500_3000 = {
-  "generatedAt": "2026-12-15T04:12:43.476Z",
-  "rotation": "2/3 Minced Soy + 1/3 Brokkoli-Grünkohl-Bohnen",
+  "generatedAt": "2026-12-15T04:41:51.293Z",
+  "rotation": "3-Plan-Rotation (je 1/3): A1 Minced Soy Pasta + A2 Minced Soy Kartoffel-Weißkohl + B Brokkoli-Grünkohl-Bohnen",
   "tiers": [
     {
       "kcal": 1500,
-      "rotation2of3AvgCostEur": 3.3,
-      "rotation6DayCostEur": 19.77,
-      "rotationMonthCostEur": 98.86,
+      "rotation2of3AvgCostEur": 3.42,
+      "rotation6DayCostEur": 20.54,
+      "rotationMonthCostEur": 102.71,
       "rotationAllHardMet": true,
-      "planA_MincedSoy": {
+      "planA1_MincedSoyPasta": {
         "feasible": true,
         "uricLimitUsed": 500,
         "costEur": 3.22,
@@ -207,6 +207,215 @@ window.TIERS_1500_3000 = {
             "grams": 8.41,
             "kcal": 17,
             "costEur": 0.135
+          }
+        ]
+      },
+      "planA2_MincedSoyKartoffel": {
+        "feasible": true,
+        "uricLimitUsed": 500,
+        "costEur": 3.6,
+        "kcal": 1520,
+        "proteinG": 129.4,
+        "carbsG": 112.2,
+        "sugarG": 42.9,
+        "fatG": 56.4,
+        "fatPct": 33.4,
+        "fiberG": 40.2,
+        "uricMg": 500,
+        "selenUg": 123.8,
+        "hardMet": "33/33",
+        "items": [
+          {
+            "id": "haferflocken",
+            "name": "Haferflocken",
+            "qty100g": 0.4056,
+            "grams": 40.56,
+            "kcal": 144,
+            "costEur": 0.054
+          },
+          {
+            "id": "beerenmischung",
+            "name": "Beerenmischung",
+            "qty100g": 1,
+            "grams": 100,
+            "kcal": 44,
+            "costEur": 0.48
+          },
+          {
+            "id": "walnuesse",
+            "name": "Walnüsse",
+            "qty100g": 0.1565,
+            "grams": 15.65,
+            "kcal": 112,
+            "costEur": 0.141
+          },
+          {
+            "id": "huehnerei_vollei",
+            "name": "Hühnerei Vollei",
+            "qty100g": 0.7761,
+            "grams": 77.61,
+            "kcal": 120,
+            "costEur": 0.341
+          },
+          {
+            "id": "karotte_gekocht",
+            "name": "Karotte gekocht",
+            "qty100g": 0.5,
+            "grams": 50,
+            "kcal": 9,
+            "costEur": 0.1
+          },
+          {
+            "id": "zwiebeln_gegart",
+            "name": "Zwiebeln gegart",
+            "qty100g": 0.4,
+            "grams": 40,
+            "kcal": 12,
+            "costEur": 0.032
+          },
+          {
+            "id": "tomatenmark",
+            "name": "Tomatenmark",
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 15,
+            "costEur": 0.104
+          },
+          {
+            "id": "hefeflocken",
+            "name": "Hefeflocken",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 14,
+            "costEur": 0.12
+          },
+          {
+            "id": "zitronensaft",
+            "name": "Zitronensaft",
+            "qty100g": 0.25,
+            "grams": 25,
+            "kcal": 7,
+            "costEur": 0.037
+          },
+          {
+            "id": "dorschleber_roh",
+            "name": "Dorschleber roh",
+            "qty100g": 0.15,
+            "grams": 15,
+            "kcal": 92,
+            "costEur": 0.27
+          },
+          {
+            "id": "olivenoel",
+            "name": "Olivenöl",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 44,
+            "costEur": 0.04
+          },
+          {
+            "id": "eierschalenpulver",
+            "name": "Eierschalenpulver",
+            "qty100g": 0.01,
+            "grams": 1,
+            "kcal": 0,
+            "costEur": 0
+          },
+          {
+            "id": "dessauer_leitungswasser",
+            "name": "Dessauer Leitungswasser",
+            "qty100g": 40,
+            "grams": 4000,
+            "kcal": 0,
+            "costEur": 0
+          },
+          {
+            "id": "jodiertes_salz",
+            "name": "Jodiertes Salz",
+            "qty100g": 0.0325,
+            "grams": 3.25,
+            "kcal": 0,
+            "costEur": 0.001
+          },
+          {
+            "id": "magerquark",
+            "name": "Magerquark",
+            "qty100g": 3.4862,
+            "grams": 348.62,
+            "kcal": 261,
+            "costEur": 0.697
+          },
+          {
+            "id": "sonnenblumenkerne",
+            "name": "Sonnenblumenkerne",
+            "qty100g": 0.15,
+            "grams": 15,
+            "kcal": 88,
+            "costEur": 0.052
+          },
+          {
+            "id": "leinoel",
+            "name": "Leinöl",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 44,
+            "costEur": 0.06
+          },
+          {
+            "id": "kartoffeln_ungeschaelt_gekocht",
+            "name": "Kartoffeln ungeschält gekocht",
+            "qty100g": 1.5,
+            "grams": 150,
+            "kcal": 107,
+            "costEur": 0.225
+          },
+          {
+            "id": "vantastic_minced_soy_sojagranulat",
+            "name": "Vantastic Minced Soy (Sojagranulat)",
+            "qty100g": 1,
+            "grams": 100,
+            "kcal": 332,
+            "costEur": 0.46
+          },
+          {
+            "id": "kikkoman_sojasauce",
+            "name": "Kikkoman Sojasauce",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 4,
+            "costEur": 0.03
+          },
+          {
+            "id": "geraeuchertes_paprikapulver",
+            "name": "Geräuchertes Paprikapulver",
+            "qty100g": 0.02,
+            "grams": 2,
+            "kcal": 6,
+            "costEur": 0.04
+          },
+          {
+            "id": "dmbio_paranuss",
+            "name": "dmBio Paranuss",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 28,
+            "costEur": 0.072
+          },
+          {
+            "id": "neu_weisskohl_roh",
+            "name": "[NEU] Weißkohl roh",
+            "qty100g": 0.6,
+            "grams": 60,
+            "kcal": 19,
+            "costEur": 0.084
+          },
+          {
+            "id": "neu_flohsamenschalen",
+            "name": "[NEU] Flohsamenschalen",
+            "qty100g": 0.1,
+            "grams": 10,
+            "kcal": 20,
+            "costEur": 0.16
           }
         ]
       },
@@ -414,11 +623,11 @@ window.TIERS_1500_3000 = {
     },
     {
       "kcal": 1600,
-      "rotation2of3AvgCostEur": 3.31,
-      "rotation6DayCostEur": 19.85,
-      "rotationMonthCostEur": 99.23,
+      "rotation2of3AvgCostEur": 3.44,
+      "rotation6DayCostEur": 20.64,
+      "rotationMonthCostEur": 103.22,
       "rotationAllHardMet": true,
-      "planA_MincedSoy": {
+      "planA1_MincedSoyPasta": {
         "feasible": true,
         "uricLimitUsed": 500,
         "costEur": 3.23,
@@ -608,6 +817,215 @@ window.TIERS_1500_3000 = {
             "grams": 4,
             "kcal": 28,
             "costEur": 0.072
+          }
+        ]
+      },
+      "planA2_MincedSoyKartoffel": {
+        "feasible": true,
+        "uricLimitUsed": 500,
+        "costEur": 3.63,
+        "kcal": 1600,
+        "proteinG": 134.4,
+        "carbsG": 120,
+        "sugarG": 45,
+        "fatG": 60.6,
+        "fatPct": 34.1,
+        "fiberG": 37,
+        "uricMg": 500,
+        "selenUg": 119,
+        "hardMet": "33/33",
+        "items": [
+          {
+            "id": "haferflocken",
+            "name": "Haferflocken",
+            "qty100g": 0.5258,
+            "grams": 52.58,
+            "kcal": 186,
+            "costEur": 0.07
+          },
+          {
+            "id": "beerenmischung",
+            "name": "Beerenmischung",
+            "qty100g": 1,
+            "grams": 100,
+            "kcal": 44,
+            "costEur": 0.48
+          },
+          {
+            "id": "walnuesse",
+            "name": "Walnüsse",
+            "qty100g": 0.3,
+            "grams": 30,
+            "kcal": 214,
+            "costEur": 0.27
+          },
+          {
+            "id": "huehnerei_vollei",
+            "name": "Hühnerei Vollei",
+            "qty100g": 0.6022,
+            "grams": 60.22,
+            "kcal": 93,
+            "costEur": 0.265
+          },
+          {
+            "id": "karotte_gekocht",
+            "name": "Karotte gekocht",
+            "qty100g": 0.5,
+            "grams": 50,
+            "kcal": 9,
+            "costEur": 0.1
+          },
+          {
+            "id": "zwiebeln_gegart",
+            "name": "Zwiebeln gegart",
+            "qty100g": 0.4,
+            "grams": 40,
+            "kcal": 12,
+            "costEur": 0.032
+          },
+          {
+            "id": "tomatenmark",
+            "name": "Tomatenmark",
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 15,
+            "costEur": 0.104
+          },
+          {
+            "id": "hefeflocken",
+            "name": "Hefeflocken",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 14,
+            "costEur": 0.12
+          },
+          {
+            "id": "zitronensaft",
+            "name": "Zitronensaft",
+            "qty100g": 0.25,
+            "grams": 25,
+            "kcal": 7,
+            "costEur": 0.037
+          },
+          {
+            "id": "dorschleber_roh",
+            "name": "Dorschleber roh",
+            "qty100g": 0.15,
+            "grams": 15,
+            "kcal": 92,
+            "costEur": 0.27
+          },
+          {
+            "id": "olivenoel",
+            "name": "Olivenöl",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 44,
+            "costEur": 0.04
+          },
+          {
+            "id": "eierschalenpulver",
+            "name": "Eierschalenpulver",
+            "qty100g": 0.01,
+            "grams": 1,
+            "kcal": 0,
+            "costEur": 0
+          },
+          {
+            "id": "dessauer_leitungswasser",
+            "name": "Dessauer Leitungswasser",
+            "qty100g": 40,
+            "grams": 4000,
+            "kcal": 0,
+            "costEur": 0
+          },
+          {
+            "id": "jodiertes_salz",
+            "name": "Jodiertes Salz",
+            "qty100g": 0.0314,
+            "grams": 3.14,
+            "kcal": 0,
+            "costEur": 0.001
+          },
+          {
+            "id": "magerquark",
+            "name": "Magerquark",
+            "qty100g": 3.8726,
+            "grams": 387.26,
+            "kcal": 290,
+            "costEur": 0.775
+          },
+          {
+            "id": "sonnenblumenkerne",
+            "name": "Sonnenblumenkerne",
+            "qty100g": 0.0533,
+            "grams": 5.33,
+            "kcal": 31,
+            "costEur": 0.019
+          },
+          {
+            "id": "leinoel",
+            "name": "Leinöl",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 44,
+            "costEur": 0.06
+          },
+          {
+            "id": "kartoffeln_ungeschaelt_gekocht",
+            "name": "Kartoffeln ungeschält gekocht",
+            "qty100g": 1.5,
+            "grams": 150,
+            "kcal": 107,
+            "costEur": 0.225
+          },
+          {
+            "id": "vantastic_minced_soy_sojagranulat",
+            "name": "Vantastic Minced Soy (Sojagranulat)",
+            "qty100g": 1,
+            "grams": 100,
+            "kcal": 332,
+            "costEur": 0.46
+          },
+          {
+            "id": "kikkoman_sojasauce",
+            "name": "Kikkoman Sojasauce",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 4,
+            "costEur": 0.03
+          },
+          {
+            "id": "geraeuchertes_paprikapulver",
+            "name": "Geräuchertes Paprikapulver",
+            "qty100g": 0.02,
+            "grams": 2,
+            "kcal": 6,
+            "costEur": 0.04
+          },
+          {
+            "id": "dmbio_paranuss",
+            "name": "dmBio Paranuss",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 28,
+            "costEur": 0.072
+          },
+          {
+            "id": "neu_weisskohl_roh",
+            "name": "[NEU] Weißkohl roh",
+            "qty100g": 0.6,
+            "grams": 60,
+            "kcal": 19,
+            "costEur": 0.084
+          },
+          {
+            "id": "neu_flohsamenschalen",
+            "name": "[NEU] Flohsamenschalen",
+            "qty100g": 0.0465,
+            "grams": 4.65,
+            "kcal": 9,
+            "costEur": 0.074
           }
         ]
       },
@@ -815,11 +1233,11 @@ window.TIERS_1500_3000 = {
     },
     {
       "kcal": 1700,
-      "rotation2of3AvgCostEur": 3.39,
-      "rotation6DayCostEur": 20.36,
-      "rotationMonthCostEur": 101.78,
+      "rotation2of3AvgCostEur": 3.52,
+      "rotation6DayCostEur": 21.12,
+      "rotationMonthCostEur": 105.58,
       "rotationAllHardMet": true,
-      "planA_MincedSoy": {
+      "planA1_MincedSoyPasta": {
         "feasible": true,
         "uricLimitUsed": 500,
         "costEur": 3.33,
@@ -1009,6 +1427,215 @@ window.TIERS_1500_3000 = {
             "grams": 4,
             "kcal": 28,
             "costEur": 0.072
+          }
+        ]
+      },
+      "planA2_MincedSoyKartoffel": {
+        "feasible": true,
+        "uricLimitUsed": 500,
+        "costEur": 3.71,
+        "kcal": 1700,
+        "proteinG": 135.4,
+        "carbsG": 143.3,
+        "sugarG": 45,
+        "fatG": 61.6,
+        "fatPct": 32.6,
+        "fiberG": 33.3,
+        "uricMg": 500,
+        "selenUg": 122.5,
+        "hardMet": "33/33",
+        "items": [
+          {
+            "id": "haferflocken",
+            "name": "Haferflocken",
+            "qty100g": 0.5252,
+            "grams": 52.52,
+            "kcal": 186,
+            "costEur": 0.07
+          },
+          {
+            "id": "beerenmischung",
+            "name": "Beerenmischung",
+            "qty100g": 1,
+            "grams": 100,
+            "kcal": 44,
+            "costEur": 0.48
+          },
+          {
+            "id": "walnuesse",
+            "name": "Walnüsse",
+            "qty100g": 0.3,
+            "grams": 30,
+            "kcal": 214,
+            "costEur": 0.27
+          },
+          {
+            "id": "huehnerei_vollei",
+            "name": "Hühnerei Vollei",
+            "qty100g": 0.7109,
+            "grams": 71.09,
+            "kcal": 109,
+            "costEur": 0.313
+          },
+          {
+            "id": "karotte_gekocht",
+            "name": "Karotte gekocht",
+            "qty100g": 0.5,
+            "grams": 50,
+            "kcal": 9,
+            "costEur": 0.1
+          },
+          {
+            "id": "zwiebeln_gegart",
+            "name": "Zwiebeln gegart",
+            "qty100g": 0.4,
+            "grams": 40,
+            "kcal": 12,
+            "costEur": 0.032
+          },
+          {
+            "id": "tomatenmark",
+            "name": "Tomatenmark",
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 15,
+            "costEur": 0.104
+          },
+          {
+            "id": "hefeflocken",
+            "name": "Hefeflocken",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 14,
+            "costEur": 0.12
+          },
+          {
+            "id": "zitronensaft",
+            "name": "Zitronensaft",
+            "qty100g": 0.25,
+            "grams": 25,
+            "kcal": 7,
+            "costEur": 0.037
+          },
+          {
+            "id": "dorschleber_roh",
+            "name": "Dorschleber roh",
+            "qty100g": 0.15,
+            "grams": 15,
+            "kcal": 92,
+            "costEur": 0.27
+          },
+          {
+            "id": "olivenoel",
+            "name": "Olivenöl",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 44,
+            "costEur": 0.04
+          },
+          {
+            "id": "eierschalenpulver",
+            "name": "Eierschalenpulver",
+            "qty100g": 0.01,
+            "grams": 1,
+            "kcal": 0,
+            "costEur": 0
+          },
+          {
+            "id": "dessauer_leitungswasser",
+            "name": "Dessauer Leitungswasser",
+            "qty100g": 40,
+            "grams": 4000,
+            "kcal": 0,
+            "costEur": 0
+          },
+          {
+            "id": "jodiertes_salz",
+            "name": "Jodiertes Salz",
+            "qty100g": 0.031,
+            "grams": 3.1,
+            "kcal": 0,
+            "costEur": 0.001
+          },
+          {
+            "id": "magerquark",
+            "name": "Magerquark",
+            "qty100g": 3.8477,
+            "grams": 384.77,
+            "kcal": 289,
+            "costEur": 0.77
+          },
+          {
+            "id": "sonnenblumenkerne",
+            "name": "Sonnenblumenkerne",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 29,
+            "costEur": 0.018
+          },
+          {
+            "id": "leinoel",
+            "name": "Leinöl",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 44,
+            "costEur": 0.06
+          },
+          {
+            "id": "kartoffeln_ungeschaelt_gekocht",
+            "name": "Kartoffeln ungeschält gekocht",
+            "qty100g": 1.5,
+            "grams": 150,
+            "kcal": 107,
+            "costEur": 0.225
+          },
+          {
+            "id": "vantastic_minced_soy_sojagranulat",
+            "name": "Vantastic Minced Soy (Sojagranulat)",
+            "qty100g": 1,
+            "grams": 100,
+            "kcal": 332,
+            "costEur": 0.46
+          },
+          {
+            "id": "kikkoman_sojasauce",
+            "name": "Kikkoman Sojasauce",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 4,
+            "costEur": 0.03
+          },
+          {
+            "id": "geraeuchertes_paprikapulver",
+            "name": "Geräuchertes Paprikapulver",
+            "qty100g": 0.02,
+            "grams": 2,
+            "kcal": 6,
+            "costEur": 0.04
+          },
+          {
+            "id": "glasnudeln_trocken",
+            "name": "Glasnudeln (trocken)",
+            "qty100g": 0.2753,
+            "grams": 27.53,
+            "kcal": 97,
+            "costEur": 0.11
+          },
+          {
+            "id": "dmbio_paranuss",
+            "name": "dmBio Paranuss",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 28,
+            "costEur": 0.072
+          },
+          {
+            "id": "neu_weisskohl_roh",
+            "name": "[NEU] Weißkohl roh",
+            "qty100g": 0.6,
+            "grams": 60,
+            "kcal": 19,
+            "costEur": 0.084
           }
         ]
       },
@@ -1216,11 +1843,11 @@ window.TIERS_1500_3000 = {
     },
     {
       "kcal": 1800,
-      "rotation2of3AvgCostEur": 3.49,
-      "rotation6DayCostEur": 20.93,
-      "rotationMonthCostEur": 104.67,
+      "rotation2of3AvgCostEur": 3.61,
+      "rotation6DayCostEur": 21.66,
+      "rotationMonthCostEur": 108.3,
       "rotationAllHardMet": true,
-      "planA_MincedSoy": {
+      "planA1_MincedSoyPasta": {
         "feasible": true,
         "uricLimitUsed": 500,
         "costEur": 3.42,
@@ -1418,6 +2045,215 @@ window.TIERS_1500_3000 = {
             "grams": 4,
             "kcal": 28,
             "costEur": 0.072
+          }
+        ]
+      },
+      "planA2_MincedSoyKartoffel": {
+        "feasible": true,
+        "uricLimitUsed": 500,
+        "costEur": 3.79,
+        "kcal": 1800,
+        "proteinG": 134.1,
+        "carbsG": 169.6,
+        "sugarG": 44.9,
+        "fatG": 61.4,
+        "fatPct": 30.7,
+        "fiberG": 33.5,
+        "uricMg": 500,
+        "selenUg": 123.1,
+        "hardMet": "33/33",
+        "items": [
+          {
+            "id": "haferflocken",
+            "name": "Haferflocken",
+            "qty100g": 0.5311,
+            "grams": 53.11,
+            "kcal": 188,
+            "costEur": 0.071
+          },
+          {
+            "id": "beerenmischung",
+            "name": "Beerenmischung",
+            "qty100g": 1,
+            "grams": 100,
+            "kcal": 44,
+            "costEur": 0.48
+          },
+          {
+            "id": "walnuesse",
+            "name": "Walnüsse",
+            "qty100g": 0.3,
+            "grams": 30,
+            "kcal": 214,
+            "costEur": 0.27
+          },
+          {
+            "id": "huehnerei_vollei",
+            "name": "Hühnerei Vollei",
+            "qty100g": 0.6,
+            "grams": 60,
+            "kcal": 92,
+            "costEur": 0.264
+          },
+          {
+            "id": "karotte_gekocht",
+            "name": "Karotte gekocht",
+            "qty100g": 0.5,
+            "grams": 50,
+            "kcal": 9,
+            "costEur": 0.1
+          },
+          {
+            "id": "zwiebeln_gegart",
+            "name": "Zwiebeln gegart",
+            "qty100g": 0.4,
+            "grams": 40,
+            "kcal": 12,
+            "costEur": 0.032
+          },
+          {
+            "id": "tomatenmark",
+            "name": "Tomatenmark",
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 15,
+            "costEur": 0.104
+          },
+          {
+            "id": "hefeflocken",
+            "name": "Hefeflocken",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 14,
+            "costEur": 0.12
+          },
+          {
+            "id": "zitronensaft",
+            "name": "Zitronensaft",
+            "qty100g": 0.25,
+            "grams": 25,
+            "kcal": 7,
+            "costEur": 0.037
+          },
+          {
+            "id": "dorschleber_roh",
+            "name": "Dorschleber roh",
+            "qty100g": 0.15,
+            "grams": 15,
+            "kcal": 92,
+            "costEur": 0.27
+          },
+          {
+            "id": "olivenoel",
+            "name": "Olivenöl",
+            "qty100g": 0.0597,
+            "grams": 5.97,
+            "kcal": 53,
+            "costEur": 0.048
+          },
+          {
+            "id": "eierschalenpulver",
+            "name": "Eierschalenpulver",
+            "qty100g": 0.01,
+            "grams": 1,
+            "kcal": 0,
+            "costEur": 0
+          },
+          {
+            "id": "dessauer_leitungswasser",
+            "name": "Dessauer Leitungswasser",
+            "qty100g": 40,
+            "grams": 4000,
+            "kcal": 0,
+            "costEur": 0
+          },
+          {
+            "id": "jodiertes_salz",
+            "name": "Jodiertes Salz",
+            "qty100g": 0.0315,
+            "grams": 3.15,
+            "kcal": 0,
+            "costEur": 0.001
+          },
+          {
+            "id": "magerquark",
+            "name": "Magerquark",
+            "qty100g": 3.8541,
+            "grams": 385.41,
+            "kcal": 289,
+            "costEur": 0.771
+          },
+          {
+            "id": "sonnenblumenkerne",
+            "name": "Sonnenblumenkerne",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 29,
+            "costEur": 0.018
+          },
+          {
+            "id": "leinoel",
+            "name": "Leinöl",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 44,
+            "costEur": 0.06
+          },
+          {
+            "id": "kartoffeln_ungeschaelt_gekocht",
+            "name": "Kartoffeln ungeschält gekocht",
+            "qty100g": 1.5,
+            "grams": 150,
+            "kcal": 107,
+            "costEur": 0.225
+          },
+          {
+            "id": "vantastic_minced_soy_sojagranulat",
+            "name": "Vantastic Minced Soy (Sojagranulat)",
+            "qty100g": 1,
+            "grams": 100,
+            "kcal": 332,
+            "costEur": 0.46
+          },
+          {
+            "id": "kikkoman_sojasauce",
+            "name": "Kikkoman Sojasauce",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 4,
+            "costEur": 0.03
+          },
+          {
+            "id": "geraeuchertes_paprikapulver",
+            "name": "Geräuchertes Paprikapulver",
+            "qty100g": 0.02,
+            "grams": 2,
+            "kcal": 6,
+            "costEur": 0.04
+          },
+          {
+            "id": "glasnudeln_trocken",
+            "name": "Glasnudeln (trocken)",
+            "qty100g": 0.5772,
+            "grams": 57.72,
+            "kcal": 203,
+            "costEur": 0.231
+          },
+          {
+            "id": "dmbio_paranuss",
+            "name": "dmBio Paranuss",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 28,
+            "costEur": 0.072
+          },
+          {
+            "id": "neu_weisskohl_roh",
+            "name": "[NEU] Weißkohl roh",
+            "qty100g": 0.6,
+            "grams": 60,
+            "kcal": 19,
+            "costEur": 0.084
           }
         ]
       },
@@ -1625,11 +2461,11 @@ window.TIERS_1500_3000 = {
     },
     {
       "kcal": 1900,
-      "rotation2of3AvgCostEur": 3.59,
-      "rotation6DayCostEur": 21.54,
-      "rotationMonthCostEur": 107.71,
+      "rotation2of3AvgCostEur": 3.71,
+      "rotation6DayCostEur": 22.24,
+      "rotationMonthCostEur": 111.22,
       "rotationAllHardMet": true,
-      "planA_MincedSoy": {
+      "planA1_MincedSoyPasta": {
         "feasible": true,
         "uricLimitUsed": 500,
         "costEur": 3.52,
@@ -1827,6 +2663,215 @@ window.TIERS_1500_3000 = {
             "grams": 4,
             "kcal": 28,
             "costEur": 0.072
+          }
+        ]
+      },
+      "planA2_MincedSoyKartoffel": {
+        "feasible": true,
+        "uricLimitUsed": 500,
+        "costEur": 3.88,
+        "kcal": 1900,
+        "proteinG": 131,
+        "carbsG": 197.3,
+        "sugarG": 44,
+        "fatG": 61.4,
+        "fatPct": 29.1,
+        "fiberG": 33.7,
+        "uricMg": 500,
+        "selenUg": 125,
+        "hardMet": "33/33",
+        "items": [
+          {
+            "id": "haferflocken",
+            "name": "Haferflocken",
+            "qty100g": 0.5311,
+            "grams": 53.11,
+            "kcal": 188,
+            "costEur": 0.071
+          },
+          {
+            "id": "beerenmischung",
+            "name": "Beerenmischung",
+            "qty100g": 1,
+            "grams": 100,
+            "kcal": 44,
+            "costEur": 0.48
+          },
+          {
+            "id": "walnuesse",
+            "name": "Walnüsse",
+            "qty100g": 0.3,
+            "grams": 30,
+            "kcal": 214,
+            "costEur": 0.27
+          },
+          {
+            "id": "huehnerei_vollei",
+            "name": "Hühnerei Vollei",
+            "qty100g": 0.6,
+            "grams": 60,
+            "kcal": 92,
+            "costEur": 0.264
+          },
+          {
+            "id": "karotte_gekocht",
+            "name": "Karotte gekocht",
+            "qty100g": 0.5,
+            "grams": 50,
+            "kcal": 9,
+            "costEur": 0.1
+          },
+          {
+            "id": "zwiebeln_gegart",
+            "name": "Zwiebeln gegart",
+            "qty100g": 0.4,
+            "grams": 40,
+            "kcal": 12,
+            "costEur": 0.032
+          },
+          {
+            "id": "tomatenmark",
+            "name": "Tomatenmark",
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 15,
+            "costEur": 0.104
+          },
+          {
+            "id": "hefeflocken",
+            "name": "Hefeflocken",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 14,
+            "costEur": 0.12
+          },
+          {
+            "id": "zitronensaft",
+            "name": "Zitronensaft",
+            "qty100g": 0.25,
+            "grams": 25,
+            "kcal": 7,
+            "costEur": 0.037
+          },
+          {
+            "id": "dorschleber_roh",
+            "name": "Dorschleber roh",
+            "qty100g": 0.15,
+            "grams": 15,
+            "kcal": 92,
+            "costEur": 0.27
+          },
+          {
+            "id": "olivenoel",
+            "name": "Olivenöl",
+            "qty100g": 0.0599,
+            "grams": 5.99,
+            "kcal": 53,
+            "costEur": 0.048
+          },
+          {
+            "id": "eierschalenpulver",
+            "name": "Eierschalenpulver",
+            "qty100g": 0.01,
+            "grams": 1,
+            "kcal": 0,
+            "costEur": 0
+          },
+          {
+            "id": "dessauer_leitungswasser",
+            "name": "Dessauer Leitungswasser",
+            "qty100g": 40,
+            "grams": 4000,
+            "kcal": 0,
+            "costEur": 0
+          },
+          {
+            "id": "jodiertes_salz",
+            "name": "Jodiertes Salz",
+            "qty100g": 0.0327,
+            "grams": 3.27,
+            "kcal": 0,
+            "costEur": 0.001
+          },
+          {
+            "id": "magerquark",
+            "name": "Magerquark",
+            "qty100g": 3.6264,
+            "grams": 362.64,
+            "kcal": 272,
+            "costEur": 0.725
+          },
+          {
+            "id": "sonnenblumenkerne",
+            "name": "Sonnenblumenkerne",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 29,
+            "costEur": 0.018
+          },
+          {
+            "id": "leinoel",
+            "name": "Leinöl",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 44,
+            "costEur": 0.06
+          },
+          {
+            "id": "kartoffeln_ungeschaelt_gekocht",
+            "name": "Kartoffeln ungeschält gekocht",
+            "qty100g": 1.5,
+            "grams": 150,
+            "kcal": 107,
+            "costEur": 0.225
+          },
+          {
+            "id": "vantastic_minced_soy_sojagranulat",
+            "name": "Vantastic Minced Soy (Sojagranulat)",
+            "qty100g": 1,
+            "grams": 100,
+            "kcal": 332,
+            "costEur": 0.46
+          },
+          {
+            "id": "kikkoman_sojasauce",
+            "name": "Kikkoman Sojasauce",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 4,
+            "costEur": 0.03
+          },
+          {
+            "id": "geraeuchertes_paprikapulver",
+            "name": "Geräuchertes Paprikapulver",
+            "qty100g": 0.02,
+            "grams": 2,
+            "kcal": 6,
+            "costEur": 0.04
+          },
+          {
+            "id": "glasnudeln_trocken",
+            "name": "Glasnudeln (trocken)",
+            "qty100g": 0.9103,
+            "grams": 91.03,
+            "kcal": 320,
+            "costEur": 0.364
+          },
+          {
+            "id": "dmbio_paranuss",
+            "name": "dmBio Paranuss",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 28,
+            "costEur": 0.072
+          },
+          {
+            "id": "neu_weisskohl_roh",
+            "name": "[NEU] Weißkohl roh",
+            "qty100g": 0.6,
+            "grams": 60,
+            "kcal": 19,
+            "costEur": 0.084
           }
         ]
       },
@@ -2042,11 +3087,11 @@ window.TIERS_1500_3000 = {
     },
     {
       "kcal": 2000,
-      "rotation2of3AvgCostEur": 3.69,
-      "rotation6DayCostEur": 22.15,
-      "rotationMonthCostEur": 110.76,
+      "rotation2of3AvgCostEur": 3.8,
+      "rotation6DayCostEur": 22.83,
+      "rotationMonthCostEur": 114.15,
       "rotationAllHardMet": true,
-      "planA_MincedSoy": {
+      "planA1_MincedSoyPasta": {
         "feasible": true,
         "uricLimitUsed": 500,
         "costEur": 3.63,
@@ -2236,6 +3281,215 @@ window.TIERS_1500_3000 = {
             "grams": 4,
             "kcal": 28,
             "costEur": 0.072
+          }
+        ]
+      },
+      "planA2_MincedSoyKartoffel": {
+        "feasible": true,
+        "uricLimitUsed": 500,
+        "costEur": 3.96,
+        "kcal": 2000,
+        "proteinG": 127.9,
+        "carbsG": 225.1,
+        "sugarG": 43.1,
+        "fatG": 61.5,
+        "fatPct": 27.7,
+        "fiberG": 33.9,
+        "uricMg": 500,
+        "selenUg": 126.8,
+        "hardMet": "33/33",
+        "items": [
+          {
+            "id": "haferflocken",
+            "name": "Haferflocken",
+            "qty100g": 0.5311,
+            "grams": 53.11,
+            "kcal": 188,
+            "costEur": 0.071
+          },
+          {
+            "id": "beerenmischung",
+            "name": "Beerenmischung",
+            "qty100g": 1,
+            "grams": 100,
+            "kcal": 44,
+            "costEur": 0.48
+          },
+          {
+            "id": "walnuesse",
+            "name": "Walnüsse",
+            "qty100g": 0.3,
+            "grams": 30,
+            "kcal": 214,
+            "costEur": 0.27
+          },
+          {
+            "id": "huehnerei_vollei",
+            "name": "Hühnerei Vollei",
+            "qty100g": 0.6,
+            "grams": 60,
+            "kcal": 92,
+            "costEur": 0.264
+          },
+          {
+            "id": "karotte_gekocht",
+            "name": "Karotte gekocht",
+            "qty100g": 0.5,
+            "grams": 50,
+            "kcal": 9,
+            "costEur": 0.1
+          },
+          {
+            "id": "zwiebeln_gegart",
+            "name": "Zwiebeln gegart",
+            "qty100g": 0.4,
+            "grams": 40,
+            "kcal": 12,
+            "costEur": 0.032
+          },
+          {
+            "id": "tomatenmark",
+            "name": "Tomatenmark",
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 15,
+            "costEur": 0.104
+          },
+          {
+            "id": "hefeflocken",
+            "name": "Hefeflocken",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 14,
+            "costEur": 0.12
+          },
+          {
+            "id": "zitronensaft",
+            "name": "Zitronensaft",
+            "qty100g": 0.25,
+            "grams": 25,
+            "kcal": 7,
+            "costEur": 0.037
+          },
+          {
+            "id": "dorschleber_roh",
+            "name": "Dorschleber roh",
+            "qty100g": 0.15,
+            "grams": 15,
+            "kcal": 92,
+            "costEur": 0.27
+          },
+          {
+            "id": "olivenoel",
+            "name": "Olivenöl",
+            "qty100g": 0.0601,
+            "grams": 6.01,
+            "kcal": 53,
+            "costEur": 0.048
+          },
+          {
+            "id": "eierschalenpulver",
+            "name": "Eierschalenpulver",
+            "qty100g": 0.01,
+            "grams": 1,
+            "kcal": 0,
+            "costEur": 0
+          },
+          {
+            "id": "dessauer_leitungswasser",
+            "name": "Dessauer Leitungswasser",
+            "qty100g": 40,
+            "grams": 4000,
+            "kcal": 0,
+            "costEur": 0
+          },
+          {
+            "id": "jodiertes_salz",
+            "name": "Jodiertes Salz",
+            "qty100g": 0.0338,
+            "grams": 3.38,
+            "kcal": 0,
+            "costEur": 0.001
+          },
+          {
+            "id": "magerquark",
+            "name": "Magerquark",
+            "qty100g": 3.3987,
+            "grams": 339.87,
+            "kcal": 255,
+            "costEur": 0.68
+          },
+          {
+            "id": "sonnenblumenkerne",
+            "name": "Sonnenblumenkerne",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 29,
+            "costEur": 0.018
+          },
+          {
+            "id": "leinoel",
+            "name": "Leinöl",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 44,
+            "costEur": 0.06
+          },
+          {
+            "id": "kartoffeln_ungeschaelt_gekocht",
+            "name": "Kartoffeln ungeschält gekocht",
+            "qty100g": 1.5,
+            "grams": 150,
+            "kcal": 107,
+            "costEur": 0.225
+          },
+          {
+            "id": "vantastic_minced_soy_sojagranulat",
+            "name": "Vantastic Minced Soy (Sojagranulat)",
+            "qty100g": 1,
+            "grams": 100,
+            "kcal": 332,
+            "costEur": 0.46
+          },
+          {
+            "id": "kikkoman_sojasauce",
+            "name": "Kikkoman Sojasauce",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 4,
+            "costEur": 0.03
+          },
+          {
+            "id": "geraeuchertes_paprikapulver",
+            "name": "Geräuchertes Paprikapulver",
+            "qty100g": 0.02,
+            "grams": 2,
+            "kcal": 6,
+            "costEur": 0.04
+          },
+          {
+            "id": "glasnudeln_trocken",
+            "name": "Glasnudeln (trocken)",
+            "qty100g": 1.2434,
+            "grams": 124.34,
+            "kcal": 436,
+            "costEur": 0.497
+          },
+          {
+            "id": "dmbio_paranuss",
+            "name": "dmBio Paranuss",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 28,
+            "costEur": 0.072
+          },
+          {
+            "id": "neu_weisskohl_roh",
+            "name": "[NEU] Weißkohl roh",
+            "qty100g": 0.6,
+            "grams": 60,
+            "kcal": 19,
+            "costEur": 0.084
           }
         ]
       },
@@ -2451,11 +3705,11 @@ window.TIERS_1500_3000 = {
     },
     {
       "kcal": 2100,
-      "rotation2of3AvgCostEur": 3.79,
-      "rotation6DayCostEur": 22.76,
-      "rotationMonthCostEur": 113.82,
+      "rotation2of3AvgCostEur": 3.9,
+      "rotation6DayCostEur": 23.42,
+      "rotationMonthCostEur": 117.08,
       "rotationAllHardMet": true,
-      "planA_MincedSoy": {
+      "planA1_MincedSoyPasta": {
         "feasible": true,
         "uricLimitUsed": 500,
         "costEur": 3.73,
@@ -2653,6 +3907,207 @@ window.TIERS_1500_3000 = {
             "grams": 4,
             "kcal": 28,
             "costEur": 0.072
+          }
+        ]
+      },
+      "planA2_MincedSoyKartoffel": {
+        "feasible": true,
+        "uricLimitUsed": 500,
+        "costEur": 4.05,
+        "kcal": 2100,
+        "proteinG": 124.8,
+        "carbsG": 252.9,
+        "sugarG": 42.2,
+        "fatG": 61.5,
+        "fatPct": 26.3,
+        "fiberG": 34,
+        "uricMg": 500,
+        "selenUg": 128.6,
+        "hardMet": "33/33",
+        "items": [
+          {
+            "id": "haferflocken",
+            "name": "Haferflocken",
+            "qty100g": 0.5311,
+            "grams": 53.11,
+            "kcal": 188,
+            "costEur": 0.071
+          },
+          {
+            "id": "beerenmischung",
+            "name": "Beerenmischung",
+            "qty100g": 1,
+            "grams": 100,
+            "kcal": 44,
+            "costEur": 0.48
+          },
+          {
+            "id": "walnuesse",
+            "name": "Walnüsse",
+            "qty100g": 0.3,
+            "grams": 30,
+            "kcal": 214,
+            "costEur": 0.27
+          },
+          {
+            "id": "huehnerei_vollei",
+            "name": "Hühnerei Vollei",
+            "qty100g": 0.6,
+            "grams": 60,
+            "kcal": 92,
+            "costEur": 0.264
+          },
+          {
+            "id": "karotte_gekocht",
+            "name": "Karotte gekocht",
+            "qty100g": 0.5,
+            "grams": 50,
+            "kcal": 9,
+            "costEur": 0.1
+          },
+          {
+            "id": "zwiebeln_gegart",
+            "name": "Zwiebeln gegart",
+            "qty100g": 0.4,
+            "grams": 40,
+            "kcal": 12,
+            "costEur": 0.032
+          },
+          {
+            "id": "tomatenmark",
+            "name": "Tomatenmark",
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 15,
+            "costEur": 0.104
+          },
+          {
+            "id": "hefeflocken",
+            "name": "Hefeflocken",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 14,
+            "costEur": 0.12
+          },
+          {
+            "id": "zitronensaft",
+            "name": "Zitronensaft",
+            "qty100g": 0.25,
+            "grams": 25,
+            "kcal": 7,
+            "costEur": 0.037
+          },
+          {
+            "id": "dorschleber_roh",
+            "name": "Dorschleber roh",
+            "qty100g": 0.15,
+            "grams": 15,
+            "kcal": 92,
+            "costEur": 0.27
+          },
+          {
+            "id": "olivenoel",
+            "name": "Olivenöl",
+            "qty100g": 0.0603,
+            "grams": 6.03,
+            "kcal": 53,
+            "costEur": 0.048
+          },
+          {
+            "id": "dessauer_leitungswasser",
+            "name": "Dessauer Leitungswasser",
+            "qty100g": 25,
+            "grams": 2500,
+            "kcal": 0,
+            "costEur": 0
+          },
+          {
+            "id": "jodiertes_salz",
+            "name": "Jodiertes Salz",
+            "qty100g": 0.0349,
+            "grams": 3.49,
+            "kcal": 0,
+            "costEur": 0.001
+          },
+          {
+            "id": "magerquark",
+            "name": "Magerquark",
+            "qty100g": 3.1709,
+            "grams": 317.09,
+            "kcal": 238,
+            "costEur": 0.634
+          },
+          {
+            "id": "sonnenblumenkerne",
+            "name": "Sonnenblumenkerne",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 29,
+            "costEur": 0.018
+          },
+          {
+            "id": "leinoel",
+            "name": "Leinöl",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 44,
+            "costEur": 0.06
+          },
+          {
+            "id": "kartoffeln_ungeschaelt_gekocht",
+            "name": "Kartoffeln ungeschält gekocht",
+            "qty100g": 1.5,
+            "grams": 150,
+            "kcal": 107,
+            "costEur": 0.225
+          },
+          {
+            "id": "vantastic_minced_soy_sojagranulat",
+            "name": "Vantastic Minced Soy (Sojagranulat)",
+            "qty100g": 1,
+            "grams": 100,
+            "kcal": 332,
+            "costEur": 0.46
+          },
+          {
+            "id": "kikkoman_sojasauce",
+            "name": "Kikkoman Sojasauce",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 4,
+            "costEur": 0.03
+          },
+          {
+            "id": "geraeuchertes_paprikapulver",
+            "name": "Geräuchertes Paprikapulver",
+            "qty100g": 0.02,
+            "grams": 2,
+            "kcal": 6,
+            "costEur": 0.04
+          },
+          {
+            "id": "glasnudeln_trocken",
+            "name": "Glasnudeln (trocken)",
+            "qty100g": 1.5765,
+            "grams": 157.65,
+            "kcal": 553,
+            "costEur": 0.631
+          },
+          {
+            "id": "dmbio_paranuss",
+            "name": "dmBio Paranuss",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 28,
+            "costEur": 0.072
+          },
+          {
+            "id": "neu_weisskohl_roh",
+            "name": "[NEU] Weißkohl roh",
+            "qty100g": 0.6,
+            "grams": 60,
+            "kcal": 19,
+            "costEur": 0.084
           }
         ]
       },
@@ -2868,11 +4323,11 @@ window.TIERS_1500_3000 = {
     },
     {
       "kcal": 2200,
-      "rotation2of3AvgCostEur": 3.9,
-      "rotation6DayCostEur": 23.38,
-      "rotationMonthCostEur": 116.88,
+      "rotation2of3AvgCostEur": 4,
+      "rotation6DayCostEur": 24,
+      "rotationMonthCostEur": 120.01,
       "rotationAllHardMet": true,
-      "planA_MincedSoy": {
+      "planA1_MincedSoyPasta": {
         "feasible": true,
         "uricLimitUsed": 500,
         "costEur": 3.83,
@@ -3070,6 +4525,215 @@ window.TIERS_1500_3000 = {
             "grams": 4,
             "kcal": 28,
             "costEur": 0.072
+          }
+        ]
+      },
+      "planA2_MincedSoyKartoffel": {
+        "feasible": true,
+        "uricLimitUsed": 500,
+        "costEur": 4.14,
+        "kcal": 2200,
+        "proteinG": 121.7,
+        "carbsG": 280.6,
+        "sugarG": 41.3,
+        "fatG": 61.5,
+        "fatPct": 25.1,
+        "fiberG": 34.2,
+        "uricMg": 500,
+        "selenUg": 130.4,
+        "hardMet": "33/33",
+        "items": [
+          {
+            "id": "haferflocken",
+            "name": "Haferflocken",
+            "qty100g": 0.5311,
+            "grams": 53.11,
+            "kcal": 188,
+            "costEur": 0.071
+          },
+          {
+            "id": "beerenmischung",
+            "name": "Beerenmischung",
+            "qty100g": 1,
+            "grams": 100,
+            "kcal": 44,
+            "costEur": 0.48
+          },
+          {
+            "id": "walnuesse",
+            "name": "Walnüsse",
+            "qty100g": 0.3,
+            "grams": 30,
+            "kcal": 214,
+            "costEur": 0.27
+          },
+          {
+            "id": "huehnerei_vollei",
+            "name": "Hühnerei Vollei",
+            "qty100g": 0.6,
+            "grams": 60,
+            "kcal": 92,
+            "costEur": 0.264
+          },
+          {
+            "id": "karotte_gekocht",
+            "name": "Karotte gekocht",
+            "qty100g": 0.5,
+            "grams": 50,
+            "kcal": 9,
+            "costEur": 0.1
+          },
+          {
+            "id": "zwiebeln_gegart",
+            "name": "Zwiebeln gegart",
+            "qty100g": 0.4,
+            "grams": 40,
+            "kcal": 12,
+            "costEur": 0.032
+          },
+          {
+            "id": "tomatenmark",
+            "name": "Tomatenmark",
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 15,
+            "costEur": 0.104
+          },
+          {
+            "id": "hefeflocken",
+            "name": "Hefeflocken",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 14,
+            "costEur": 0.12
+          },
+          {
+            "id": "zitronensaft",
+            "name": "Zitronensaft",
+            "qty100g": 0.25,
+            "grams": 25,
+            "kcal": 7,
+            "costEur": 0.037
+          },
+          {
+            "id": "dorschleber_roh",
+            "name": "Dorschleber roh",
+            "qty100g": 0.15,
+            "grams": 15,
+            "kcal": 92,
+            "costEur": 0.27
+          },
+          {
+            "id": "olivenoel",
+            "name": "Olivenöl",
+            "qty100g": 0.0605,
+            "grams": 6.05,
+            "kcal": 53,
+            "costEur": 0.048
+          },
+          {
+            "id": "eierschalenpulver",
+            "name": "Eierschalenpulver",
+            "qty100g": 0.01,
+            "grams": 1,
+            "kcal": 0,
+            "costEur": 0
+          },
+          {
+            "id": "dessauer_leitungswasser",
+            "name": "Dessauer Leitungswasser",
+            "qty100g": 25,
+            "grams": 2500,
+            "kcal": 0,
+            "costEur": 0
+          },
+          {
+            "id": "jodiertes_salz",
+            "name": "Jodiertes Salz",
+            "qty100g": 0.0361,
+            "grams": 3.61,
+            "kcal": 0,
+            "costEur": 0.001
+          },
+          {
+            "id": "magerquark",
+            "name": "Magerquark",
+            "qty100g": 2.9432,
+            "grams": 294.32,
+            "kcal": 221,
+            "costEur": 0.589
+          },
+          {
+            "id": "sonnenblumenkerne",
+            "name": "Sonnenblumenkerne",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 29,
+            "costEur": 0.018
+          },
+          {
+            "id": "leinoel",
+            "name": "Leinöl",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 44,
+            "costEur": 0.06
+          },
+          {
+            "id": "kartoffeln_ungeschaelt_gekocht",
+            "name": "Kartoffeln ungeschält gekocht",
+            "qty100g": 1.5,
+            "grams": 150,
+            "kcal": 107,
+            "costEur": 0.225
+          },
+          {
+            "id": "vantastic_minced_soy_sojagranulat",
+            "name": "Vantastic Minced Soy (Sojagranulat)",
+            "qty100g": 1,
+            "grams": 100,
+            "kcal": 332,
+            "costEur": 0.46
+          },
+          {
+            "id": "kikkoman_sojasauce",
+            "name": "Kikkoman Sojasauce",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 4,
+            "costEur": 0.03
+          },
+          {
+            "id": "geraeuchertes_paprikapulver",
+            "name": "Geräuchertes Paprikapulver",
+            "qty100g": 0.02,
+            "grams": 2,
+            "kcal": 6,
+            "costEur": 0.04
+          },
+          {
+            "id": "glasnudeln_trocken",
+            "name": "Glasnudeln (trocken)",
+            "qty100g": 1.9096,
+            "grams": 190.96,
+            "kcal": 670,
+            "costEur": 0.764
+          },
+          {
+            "id": "dmbio_paranuss",
+            "name": "dmBio Paranuss",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 28,
+            "costEur": 0.072
+          },
+          {
+            "id": "neu_weisskohl_roh",
+            "name": "[NEU] Weißkohl roh",
+            "qty100g": 0.6,
+            "grams": 60,
+            "kcal": 19,
+            "costEur": 0.084
           }
         ]
       },
@@ -3285,11 +4949,11 @@ window.TIERS_1500_3000 = {
     },
     {
       "kcal": 2300,
-      "rotation2of3AvgCostEur": 4,
-      "rotation6DayCostEur": 23.99,
-      "rotationMonthCostEur": 119.93,
+      "rotation2of3AvgCostEur": 4.1,
+      "rotation6DayCostEur": 24.59,
+      "rotationMonthCostEur": 122.94,
       "rotationAllHardMet": true,
-      "planA_MincedSoy": {
+      "planA1_MincedSoyPasta": {
         "feasible": true,
         "uricLimitUsed": 500,
         "costEur": 3.93,
@@ -3487,6 +5151,215 @@ window.TIERS_1500_3000 = {
             "grams": 4,
             "kcal": 28,
             "costEur": 0.072
+          }
+        ]
+      },
+      "planA2_MincedSoyKartoffel": {
+        "feasible": true,
+        "uricLimitUsed": 500,
+        "costEur": 4.23,
+        "kcal": 2300,
+        "proteinG": 118.5,
+        "carbsG": 308.4,
+        "sugarG": 40.4,
+        "fatG": 61.5,
+        "fatPct": 24.1,
+        "fiberG": 34.4,
+        "uricMg": 500,
+        "selenUg": 132.2,
+        "hardMet": "33/33",
+        "items": [
+          {
+            "id": "haferflocken",
+            "name": "Haferflocken",
+            "qty100g": 0.5311,
+            "grams": 53.11,
+            "kcal": 188,
+            "costEur": 0.071
+          },
+          {
+            "id": "beerenmischung",
+            "name": "Beerenmischung",
+            "qty100g": 1,
+            "grams": 100,
+            "kcal": 44,
+            "costEur": 0.48
+          },
+          {
+            "id": "walnuesse",
+            "name": "Walnüsse",
+            "qty100g": 0.3,
+            "grams": 30,
+            "kcal": 214,
+            "costEur": 0.27
+          },
+          {
+            "id": "huehnerei_vollei",
+            "name": "Hühnerei Vollei",
+            "qty100g": 0.6,
+            "grams": 60,
+            "kcal": 92,
+            "costEur": 0.264
+          },
+          {
+            "id": "karotte_gekocht",
+            "name": "Karotte gekocht",
+            "qty100g": 0.5,
+            "grams": 50,
+            "kcal": 9,
+            "costEur": 0.1
+          },
+          {
+            "id": "zwiebeln_gegart",
+            "name": "Zwiebeln gegart",
+            "qty100g": 0.4,
+            "grams": 40,
+            "kcal": 12,
+            "costEur": 0.032
+          },
+          {
+            "id": "tomatenmark",
+            "name": "Tomatenmark",
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 15,
+            "costEur": 0.104
+          },
+          {
+            "id": "hefeflocken",
+            "name": "Hefeflocken",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 14,
+            "costEur": 0.12
+          },
+          {
+            "id": "zitronensaft",
+            "name": "Zitronensaft",
+            "qty100g": 0.25,
+            "grams": 25,
+            "kcal": 7,
+            "costEur": 0.037
+          },
+          {
+            "id": "dorschleber_roh",
+            "name": "Dorschleber roh",
+            "qty100g": 0.15,
+            "grams": 15,
+            "kcal": 92,
+            "costEur": 0.27
+          },
+          {
+            "id": "olivenoel",
+            "name": "Olivenöl",
+            "qty100g": 0.0606,
+            "grams": 6.06,
+            "kcal": 53,
+            "costEur": 0.049
+          },
+          {
+            "id": "eierschalenpulver",
+            "name": "Eierschalenpulver",
+            "qty100g": 0.01,
+            "grams": 1,
+            "kcal": 0,
+            "costEur": 0
+          },
+          {
+            "id": "dessauer_leitungswasser",
+            "name": "Dessauer Leitungswasser",
+            "qty100g": 25,
+            "grams": 2500,
+            "kcal": 0,
+            "costEur": 0
+          },
+          {
+            "id": "jodiertes_salz",
+            "name": "Jodiertes Salz",
+            "qty100g": 0.0372,
+            "grams": 3.72,
+            "kcal": 0,
+            "costEur": 0.001
+          },
+          {
+            "id": "magerquark",
+            "name": "Magerquark",
+            "qty100g": 2.7155,
+            "grams": 271.55,
+            "kcal": 204,
+            "costEur": 0.543
+          },
+          {
+            "id": "sonnenblumenkerne",
+            "name": "Sonnenblumenkerne",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 29,
+            "costEur": 0.018
+          },
+          {
+            "id": "leinoel",
+            "name": "Leinöl",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 44,
+            "costEur": 0.06
+          },
+          {
+            "id": "kartoffeln_ungeschaelt_gekocht",
+            "name": "Kartoffeln ungeschält gekocht",
+            "qty100g": 1.5,
+            "grams": 150,
+            "kcal": 107,
+            "costEur": 0.225
+          },
+          {
+            "id": "vantastic_minced_soy_sojagranulat",
+            "name": "Vantastic Minced Soy (Sojagranulat)",
+            "qty100g": 1,
+            "grams": 100,
+            "kcal": 332,
+            "costEur": 0.46
+          },
+          {
+            "id": "kikkoman_sojasauce",
+            "name": "Kikkoman Sojasauce",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 4,
+            "costEur": 0.03
+          },
+          {
+            "id": "geraeuchertes_paprikapulver",
+            "name": "Geräuchertes Paprikapulver",
+            "qty100g": 0.02,
+            "grams": 2,
+            "kcal": 6,
+            "costEur": 0.04
+          },
+          {
+            "id": "glasnudeln_trocken",
+            "name": "Glasnudeln (trocken)",
+            "qty100g": 2.2427,
+            "grams": 224.27,
+            "kcal": 787,
+            "costEur": 0.897
+          },
+          {
+            "id": "dmbio_paranuss",
+            "name": "dmBio Paranuss",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 28,
+            "costEur": 0.072
+          },
+          {
+            "id": "neu_weisskohl_roh",
+            "name": "[NEU] Weißkohl roh",
+            "qty100g": 0.6,
+            "grams": 60,
+            "kcal": 19,
+            "costEur": 0.084
           }
         ]
       },
@@ -3702,11 +5575,11 @@ window.TIERS_1500_3000 = {
     },
     {
       "kcal": 2400,
-      "rotation2of3AvgCostEur": 4.1,
-      "rotation6DayCostEur": 24.6,
-      "rotationMonthCostEur": 122.99,
+      "rotation2of3AvgCostEur": 4.2,
+      "rotation6DayCostEur": 25.17,
+      "rotationMonthCostEur": 125.87,
       "rotationAllHardMet": true,
-      "planA_MincedSoy": {
+      "planA1_MincedSoyPasta": {
         "feasible": true,
         "uricLimitUsed": 500,
         "costEur": 4.03,
@@ -3896,6 +5769,215 @@ window.TIERS_1500_3000 = {
             "grams": 4,
             "kcal": 28,
             "costEur": 0.072
+          }
+        ]
+      },
+      "planA2_MincedSoyKartoffel": {
+        "feasible": true,
+        "uricLimitUsed": 500,
+        "costEur": 4.32,
+        "kcal": 2400,
+        "proteinG": 115.6,
+        "carbsG": 334.6,
+        "sugarG": 39.5,
+        "fatG": 62.1,
+        "fatPct": 23.3,
+        "fiberG": 34.5,
+        "uricMg": 500,
+        "selenUg": 133.9,
+        "hardMet": "33/33",
+        "items": [
+          {
+            "id": "haferflocken",
+            "name": "Haferflocken",
+            "qty100g": 0.5311,
+            "grams": 53.11,
+            "kcal": 188,
+            "costEur": 0.071
+          },
+          {
+            "id": "beerenmischung",
+            "name": "Beerenmischung",
+            "qty100g": 1,
+            "grams": 100,
+            "kcal": 44,
+            "costEur": 0.48
+          },
+          {
+            "id": "walnuesse",
+            "name": "Walnüsse",
+            "qty100g": 0.3,
+            "grams": 30,
+            "kcal": 214,
+            "costEur": 0.27
+          },
+          {
+            "id": "huehnerei_vollei",
+            "name": "Hühnerei Vollei",
+            "qty100g": 0.6,
+            "grams": 60,
+            "kcal": 92,
+            "costEur": 0.264
+          },
+          {
+            "id": "karotte_gekocht",
+            "name": "Karotte gekocht",
+            "qty100g": 0.5,
+            "grams": 50,
+            "kcal": 9,
+            "costEur": 0.1
+          },
+          {
+            "id": "zwiebeln_gegart",
+            "name": "Zwiebeln gegart",
+            "qty100g": 0.4,
+            "grams": 40,
+            "kcal": 12,
+            "costEur": 0.032
+          },
+          {
+            "id": "tomatenmark",
+            "name": "Tomatenmark",
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 15,
+            "costEur": 0.104
+          },
+          {
+            "id": "hefeflocken",
+            "name": "Hefeflocken",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 14,
+            "costEur": 0.12
+          },
+          {
+            "id": "zitronensaft",
+            "name": "Zitronensaft",
+            "qty100g": 0.25,
+            "grams": 25,
+            "kcal": 7,
+            "costEur": 0.037
+          },
+          {
+            "id": "dorschleber_roh",
+            "name": "Dorschleber roh",
+            "qty100g": 0.15,
+            "grams": 15,
+            "kcal": 92,
+            "costEur": 0.27
+          },
+          {
+            "id": "olivenoel",
+            "name": "Olivenöl",
+            "qty100g": 0.0673,
+            "grams": 6.73,
+            "kcal": 59,
+            "costEur": 0.054
+          },
+          {
+            "id": "eierschalenpulver",
+            "name": "Eierschalenpulver",
+            "qty100g": 0.01,
+            "grams": 1,
+            "kcal": 0,
+            "costEur": 0
+          },
+          {
+            "id": "dessauer_leitungswasser",
+            "name": "Dessauer Leitungswasser",
+            "qty100g": 25,
+            "grams": 2500,
+            "kcal": 0,
+            "costEur": 0
+          },
+          {
+            "id": "jodiertes_salz",
+            "name": "Jodiertes Salz",
+            "qty100g": 0.0383,
+            "grams": 3.83,
+            "kcal": 0,
+            "costEur": 0.002
+          },
+          {
+            "id": "magerquark",
+            "name": "Magerquark",
+            "qty100g": 2.5,
+            "grams": 250,
+            "kcal": 188,
+            "costEur": 0.5
+          },
+          {
+            "id": "sonnenblumenkerne",
+            "name": "Sonnenblumenkerne",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 29,
+            "costEur": 0.018
+          },
+          {
+            "id": "leinoel",
+            "name": "Leinöl",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 44,
+            "costEur": 0.06
+          },
+          {
+            "id": "kartoffeln_ungeschaelt_gekocht",
+            "name": "Kartoffeln ungeschält gekocht",
+            "qty100g": 1.5,
+            "grams": 150,
+            "kcal": 107,
+            "costEur": 0.225
+          },
+          {
+            "id": "vantastic_minced_soy_sojagranulat",
+            "name": "Vantastic Minced Soy (Sojagranulat)",
+            "qty100g": 1,
+            "grams": 100,
+            "kcal": 332,
+            "costEur": 0.46
+          },
+          {
+            "id": "kikkoman_sojasauce",
+            "name": "Kikkoman Sojasauce",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 4,
+            "costEur": 0.03
+          },
+          {
+            "id": "geraeuchertes_paprikapulver",
+            "name": "Geräuchertes Paprikapulver",
+            "qty100g": 0.02,
+            "grams": 2,
+            "kcal": 6,
+            "costEur": 0.04
+          },
+          {
+            "id": "glasnudeln_trocken",
+            "name": "Glasnudeln (trocken)",
+            "qty100g": 2.5569,
+            "grams": 255.69,
+            "kcal": 897,
+            "costEur": 1.023
+          },
+          {
+            "id": "dmbio_paranuss",
+            "name": "dmBio Paranuss",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 28,
+            "costEur": 0.072
+          },
+          {
+            "id": "neu_weisskohl_roh",
+            "name": "[NEU] Weißkohl roh",
+            "qty100g": 0.6,
+            "grams": 60,
+            "kcal": 19,
+            "costEur": 0.084
           }
         ]
       },
@@ -4111,11 +6193,11 @@ window.TIERS_1500_3000 = {
     },
     {
       "kcal": 2500,
-      "rotation2of3AvgCostEur": 4.2,
-      "rotation6DayCostEur": 25.21,
-      "rotationMonthCostEur": 126.06,
+      "rotation2of3AvgCostEur": 4.29,
+      "rotation6DayCostEur": 25.76,
+      "rotationMonthCostEur": 128.82,
       "rotationAllHardMet": true,
-      "planA_MincedSoy": {
+      "planA1_MincedSoyPasta": {
         "feasible": true,
         "uricLimitUsed": 500,
         "costEur": 4.13,
@@ -4305,6 +6387,215 @@ window.TIERS_1500_3000 = {
             "grams": 4,
             "kcal": 28,
             "costEur": 0.072
+          }
+        ]
+      },
+      "planA2_MincedSoyKartoffel": {
+        "feasible": true,
+        "uricLimitUsed": 500,
+        "costEur": 4.4,
+        "kcal": 2500,
+        "proteinG": 115.6,
+        "carbsG": 333.1,
+        "sugarG": 39.5,
+        "fatG": 74.2,
+        "fatPct": 26.7,
+        "fiberG": 34.5,
+        "uricMg": 500,
+        "selenUg": 133.8,
+        "hardMet": "33/33",
+        "items": [
+          {
+            "id": "haferflocken",
+            "name": "Haferflocken",
+            "qty100g": 0.5311,
+            "grams": 53.11,
+            "kcal": 188,
+            "costEur": 0.071
+          },
+          {
+            "id": "beerenmischung",
+            "name": "Beerenmischung",
+            "qty100g": 1,
+            "grams": 100,
+            "kcal": 44,
+            "costEur": 0.48
+          },
+          {
+            "id": "walnuesse",
+            "name": "Walnüsse",
+            "qty100g": 0.3,
+            "grams": 30,
+            "kcal": 214,
+            "costEur": 0.27
+          },
+          {
+            "id": "huehnerei_vollei",
+            "name": "Hühnerei Vollei",
+            "qty100g": 0.6,
+            "grams": 60,
+            "kcal": 92,
+            "costEur": 0.264
+          },
+          {
+            "id": "karotte_gekocht",
+            "name": "Karotte gekocht",
+            "qty100g": 0.5,
+            "grams": 50,
+            "kcal": 9,
+            "costEur": 0.1
+          },
+          {
+            "id": "zwiebeln_gegart",
+            "name": "Zwiebeln gegart",
+            "qty100g": 0.4,
+            "grams": 40,
+            "kcal": 12,
+            "costEur": 0.032
+          },
+          {
+            "id": "tomatenmark",
+            "name": "Tomatenmark",
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 15,
+            "costEur": 0.104
+          },
+          {
+            "id": "hefeflocken",
+            "name": "Hefeflocken",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 14,
+            "costEur": 0.12
+          },
+          {
+            "id": "zitronensaft",
+            "name": "Zitronensaft",
+            "qty100g": 0.25,
+            "grams": 25,
+            "kcal": 7,
+            "costEur": 0.037
+          },
+          {
+            "id": "dorschleber_roh",
+            "name": "Dorschleber roh",
+            "qty100g": 0.15,
+            "grams": 15,
+            "kcal": 92,
+            "costEur": 0.27
+          },
+          {
+            "id": "olivenoel",
+            "name": "Olivenöl",
+            "qty100g": 0.1878,
+            "grams": 18.78,
+            "kcal": 165,
+            "costEur": 0.15
+          },
+          {
+            "id": "eierschalenpulver",
+            "name": "Eierschalenpulver",
+            "qty100g": 0.01,
+            "grams": 1,
+            "kcal": 0,
+            "costEur": 0
+          },
+          {
+            "id": "dessauer_leitungswasser",
+            "name": "Dessauer Leitungswasser",
+            "qty100g": 25,
+            "grams": 2500,
+            "kcal": 0,
+            "costEur": 0
+          },
+          {
+            "id": "jodiertes_salz",
+            "name": "Jodiertes Salz",
+            "qty100g": 0.038,
+            "grams": 3.8,
+            "kcal": 0,
+            "costEur": 0.002
+          },
+          {
+            "id": "magerquark",
+            "name": "Magerquark",
+            "qty100g": 2.5,
+            "grams": 250,
+            "kcal": 188,
+            "costEur": 0.5
+          },
+          {
+            "id": "sonnenblumenkerne",
+            "name": "Sonnenblumenkerne",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 29,
+            "costEur": 0.018
+          },
+          {
+            "id": "leinoel",
+            "name": "Leinöl",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 44,
+            "costEur": 0.06
+          },
+          {
+            "id": "kartoffeln_ungeschaelt_gekocht",
+            "name": "Kartoffeln ungeschält gekocht",
+            "qty100g": 1.5,
+            "grams": 150,
+            "kcal": 107,
+            "costEur": 0.225
+          },
+          {
+            "id": "vantastic_minced_soy_sojagranulat",
+            "name": "Vantastic Minced Soy (Sojagranulat)",
+            "qty100g": 1,
+            "grams": 100,
+            "kcal": 332,
+            "costEur": 0.46
+          },
+          {
+            "id": "kikkoman_sojasauce",
+            "name": "Kikkoman Sojasauce",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 4,
+            "costEur": 0.03
+          },
+          {
+            "id": "geraeuchertes_paprikapulver",
+            "name": "Geräuchertes Paprikapulver",
+            "qty100g": 0.02,
+            "grams": 2,
+            "kcal": 6,
+            "costEur": 0.04
+          },
+          {
+            "id": "glasnudeln_trocken",
+            "name": "Glasnudeln (trocken)",
+            "qty100g": 2.5393,
+            "grams": 253.93,
+            "kcal": 891,
+            "costEur": 1.016
+          },
+          {
+            "id": "dmbio_paranuss",
+            "name": "dmBio Paranuss",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 28,
+            "costEur": 0.072
+          },
+          {
+            "id": "neu_weisskohl_roh",
+            "name": "[NEU] Weißkohl roh",
+            "qty100g": 0.6,
+            "grams": 60,
+            "kcal": 19,
+            "costEur": 0.084
           }
         ]
       },
@@ -4520,11 +6811,11 @@ window.TIERS_1500_3000 = {
     },
     {
       "kcal": 2600,
-      "rotation2of3AvgCostEur": 4.3,
-      "rotation6DayCostEur": 25.83,
-      "rotationMonthCostEur": 129.13,
+      "rotation2of3AvgCostEur": 4.39,
+      "rotation6DayCostEur": 26.35,
+      "rotationMonthCostEur": 131.77,
       "rotationAllHardMet": true,
-      "planA_MincedSoy": {
+      "planA1_MincedSoyPasta": {
         "feasible": true,
         "uricLimitUsed": 500,
         "costEur": 4.23,
@@ -4706,6 +6997,215 @@ window.TIERS_1500_3000 = {
             "grams": 4,
             "kcal": 28,
             "costEur": 0.072
+          }
+        ]
+      },
+      "planA2_MincedSoyKartoffel": {
+        "feasible": true,
+        "uricLimitUsed": 500,
+        "costEur": 4.49,
+        "kcal": 2600,
+        "proteinG": 115.6,
+        "carbsG": 331.6,
+        "sugarG": 39.5,
+        "fatG": 86.2,
+        "fatPct": 29.8,
+        "fiberG": 34.5,
+        "uricMg": 500,
+        "selenUg": 133.7,
+        "hardMet": "33/33",
+        "items": [
+          {
+            "id": "haferflocken",
+            "name": "Haferflocken",
+            "qty100g": 0.5311,
+            "grams": 53.11,
+            "kcal": 188,
+            "costEur": 0.071
+          },
+          {
+            "id": "beerenmischung",
+            "name": "Beerenmischung",
+            "qty100g": 1,
+            "grams": 100,
+            "kcal": 44,
+            "costEur": 0.48
+          },
+          {
+            "id": "walnuesse",
+            "name": "Walnüsse",
+            "qty100g": 0.3,
+            "grams": 30,
+            "kcal": 214,
+            "costEur": 0.27
+          },
+          {
+            "id": "huehnerei_vollei",
+            "name": "Hühnerei Vollei",
+            "qty100g": 0.6,
+            "grams": 60,
+            "kcal": 92,
+            "costEur": 0.264
+          },
+          {
+            "id": "karotte_gekocht",
+            "name": "Karotte gekocht",
+            "qty100g": 0.5,
+            "grams": 50,
+            "kcal": 9,
+            "costEur": 0.1
+          },
+          {
+            "id": "zwiebeln_gegart",
+            "name": "Zwiebeln gegart",
+            "qty100g": 0.4,
+            "grams": 40,
+            "kcal": 12,
+            "costEur": 0.032
+          },
+          {
+            "id": "tomatenmark",
+            "name": "Tomatenmark",
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 15,
+            "costEur": 0.104
+          },
+          {
+            "id": "hefeflocken",
+            "name": "Hefeflocken",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 14,
+            "costEur": 0.12
+          },
+          {
+            "id": "zitronensaft",
+            "name": "Zitronensaft",
+            "qty100g": 0.25,
+            "grams": 25,
+            "kcal": 7,
+            "costEur": 0.037
+          },
+          {
+            "id": "dorschleber_roh",
+            "name": "Dorschleber roh",
+            "qty100g": 0.15,
+            "grams": 15,
+            "kcal": 92,
+            "costEur": 0.27
+          },
+          {
+            "id": "olivenoel",
+            "name": "Olivenöl",
+            "qty100g": 0.3083,
+            "grams": 30.83,
+            "kcal": 272,
+            "costEur": 0.247
+          },
+          {
+            "id": "eierschalenpulver",
+            "name": "Eierschalenpulver",
+            "qty100g": 0.01,
+            "grams": 1,
+            "kcal": 0,
+            "costEur": 0
+          },
+          {
+            "id": "dessauer_leitungswasser",
+            "name": "Dessauer Leitungswasser",
+            "qty100g": 40,
+            "grams": 4000,
+            "kcal": 0,
+            "costEur": 0
+          },
+          {
+            "id": "jodiertes_salz",
+            "name": "Jodiertes Salz",
+            "qty100g": 0.0377,
+            "grams": 3.77,
+            "kcal": 0,
+            "costEur": 0.002
+          },
+          {
+            "id": "magerquark",
+            "name": "Magerquark",
+            "qty100g": 2.5,
+            "grams": 250,
+            "kcal": 188,
+            "costEur": 0.5
+          },
+          {
+            "id": "sonnenblumenkerne",
+            "name": "Sonnenblumenkerne",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 29,
+            "costEur": 0.018
+          },
+          {
+            "id": "leinoel",
+            "name": "Leinöl",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 44,
+            "costEur": 0.06
+          },
+          {
+            "id": "kartoffeln_ungeschaelt_gekocht",
+            "name": "Kartoffeln ungeschält gekocht",
+            "qty100g": 1.5,
+            "grams": 150,
+            "kcal": 107,
+            "costEur": 0.225
+          },
+          {
+            "id": "vantastic_minced_soy_sojagranulat",
+            "name": "Vantastic Minced Soy (Sojagranulat)",
+            "qty100g": 1,
+            "grams": 100,
+            "kcal": 332,
+            "costEur": 0.46
+          },
+          {
+            "id": "kikkoman_sojasauce",
+            "name": "Kikkoman Sojasauce",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 4,
+            "costEur": 0.03
+          },
+          {
+            "id": "geraeuchertes_paprikapulver",
+            "name": "Geräuchertes Paprikapulver",
+            "qty100g": 0.02,
+            "grams": 2,
+            "kcal": 6,
+            "costEur": 0.04
+          },
+          {
+            "id": "glasnudeln_trocken",
+            "name": "Glasnudeln (trocken)",
+            "qty100g": 2.5217,
+            "grams": 252.17,
+            "kcal": 885,
+            "costEur": 1.009
+          },
+          {
+            "id": "dmbio_paranuss",
+            "name": "dmBio Paranuss",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 28,
+            "costEur": 0.072
+          },
+          {
+            "id": "neu_weisskohl_roh",
+            "name": "[NEU] Weißkohl roh",
+            "qty100g": 0.6,
+            "grams": 60,
+            "kcal": 19,
+            "costEur": 0.084
           }
         ]
       },
@@ -4913,11 +7413,11 @@ window.TIERS_1500_3000 = {
     },
     {
       "kcal": 2700,
-      "rotation2of3AvgCostEur": 4.41,
-      "rotation6DayCostEur": 26.45,
-      "rotationMonthCostEur": 132.25,
+      "rotation2of3AvgCostEur": 4.49,
+      "rotation6DayCostEur": 26.95,
+      "rotationMonthCostEur": 134.75,
       "rotationAllHardMet": true,
-      "planA_MincedSoy": {
+      "planA1_MincedSoyPasta": {
         "feasible": true,
         "uricLimitUsed": 500,
         "costEur": 4.33,
@@ -5091,6 +7591,215 @@ window.TIERS_1500_3000 = {
             "grams": 4,
             "kcal": 28,
             "costEur": 0.072
+          }
+        ]
+      },
+      "planA2_MincedSoyKartoffel": {
+        "feasible": true,
+        "uricLimitUsed": 500,
+        "costEur": 4.58,
+        "kcal": 2700,
+        "proteinG": 115.6,
+        "carbsG": 330.1,
+        "sugarG": 39.5,
+        "fatG": 98.3,
+        "fatPct": 32.8,
+        "fiberG": 34.5,
+        "uricMg": 500,
+        "selenUg": 133.5,
+        "hardMet": "33/33",
+        "items": [
+          {
+            "id": "haferflocken",
+            "name": "Haferflocken",
+            "qty100g": 0.5311,
+            "grams": 53.11,
+            "kcal": 188,
+            "costEur": 0.071
+          },
+          {
+            "id": "beerenmischung",
+            "name": "Beerenmischung",
+            "qty100g": 1,
+            "grams": 100,
+            "kcal": 44,
+            "costEur": 0.48
+          },
+          {
+            "id": "walnuesse",
+            "name": "Walnüsse",
+            "qty100g": 0.3,
+            "grams": 30,
+            "kcal": 214,
+            "costEur": 0.27
+          },
+          {
+            "id": "huehnerei_vollei",
+            "name": "Hühnerei Vollei",
+            "qty100g": 0.6,
+            "grams": 60,
+            "kcal": 92,
+            "costEur": 0.264
+          },
+          {
+            "id": "karotte_gekocht",
+            "name": "Karotte gekocht",
+            "qty100g": 0.5,
+            "grams": 50,
+            "kcal": 9,
+            "costEur": 0.1
+          },
+          {
+            "id": "zwiebeln_gegart",
+            "name": "Zwiebeln gegart",
+            "qty100g": 0.4,
+            "grams": 40,
+            "kcal": 12,
+            "costEur": 0.032
+          },
+          {
+            "id": "tomatenmark",
+            "name": "Tomatenmark",
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 15,
+            "costEur": 0.104
+          },
+          {
+            "id": "hefeflocken",
+            "name": "Hefeflocken",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 14,
+            "costEur": 0.12
+          },
+          {
+            "id": "zitronensaft",
+            "name": "Zitronensaft",
+            "qty100g": 0.25,
+            "grams": 25,
+            "kcal": 7,
+            "costEur": 0.037
+          },
+          {
+            "id": "dorschleber_roh",
+            "name": "Dorschleber roh",
+            "qty100g": 0.15,
+            "grams": 15,
+            "kcal": 92,
+            "costEur": 0.27
+          },
+          {
+            "id": "olivenoel",
+            "name": "Olivenöl",
+            "qty100g": 0.4289,
+            "grams": 42.89,
+            "kcal": 378,
+            "costEur": 0.343
+          },
+          {
+            "id": "eierschalenpulver",
+            "name": "Eierschalenpulver",
+            "qty100g": 0.01,
+            "grams": 1,
+            "kcal": 0,
+            "costEur": 0
+          },
+          {
+            "id": "dessauer_leitungswasser",
+            "name": "Dessauer Leitungswasser",
+            "qty100g": 40,
+            "grams": 4000,
+            "kcal": 0,
+            "costEur": 0
+          },
+          {
+            "id": "jodiertes_salz",
+            "name": "Jodiertes Salz",
+            "qty100g": 0.0374,
+            "grams": 3.74,
+            "kcal": 0,
+            "costEur": 0.001
+          },
+          {
+            "id": "magerquark",
+            "name": "Magerquark",
+            "qty100g": 2.5,
+            "grams": 250,
+            "kcal": 188,
+            "costEur": 0.5
+          },
+          {
+            "id": "sonnenblumenkerne",
+            "name": "Sonnenblumenkerne",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 29,
+            "costEur": 0.018
+          },
+          {
+            "id": "leinoel",
+            "name": "Leinöl",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 44,
+            "costEur": 0.06
+          },
+          {
+            "id": "kartoffeln_ungeschaelt_gekocht",
+            "name": "Kartoffeln ungeschält gekocht",
+            "qty100g": 1.5,
+            "grams": 150,
+            "kcal": 107,
+            "costEur": 0.225
+          },
+          {
+            "id": "vantastic_minced_soy_sojagranulat",
+            "name": "Vantastic Minced Soy (Sojagranulat)",
+            "qty100g": 1,
+            "grams": 100,
+            "kcal": 332,
+            "costEur": 0.46
+          },
+          {
+            "id": "kikkoman_sojasauce",
+            "name": "Kikkoman Sojasauce",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 4,
+            "costEur": 0.03
+          },
+          {
+            "id": "geraeuchertes_paprikapulver",
+            "name": "Geräuchertes Paprikapulver",
+            "qty100g": 0.02,
+            "grams": 2,
+            "kcal": 6,
+            "costEur": 0.04
+          },
+          {
+            "id": "glasnudeln_trocken",
+            "name": "Glasnudeln (trocken)",
+            "qty100g": 2.5041,
+            "grams": 250.41,
+            "kcal": 879,
+            "costEur": 1.002
+          },
+          {
+            "id": "dmbio_paranuss",
+            "name": "dmBio Paranuss",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 28,
+            "costEur": 0.072
+          },
+          {
+            "id": "neu_weisskohl_roh",
+            "name": "[NEU] Weißkohl roh",
+            "qty100g": 0.6,
+            "grams": 60,
+            "kcal": 19,
+            "costEur": 0.084
           }
         ]
       },
@@ -5298,11 +8007,11 @@ window.TIERS_1500_3000 = {
     },
     {
       "kcal": 2800,
-      "rotation2of3AvgCostEur": 4.51,
-      "rotation6DayCostEur": 27.08,
-      "rotationMonthCostEur": 135.39,
+      "rotation2of3AvgCostEur": 4.59,
+      "rotation6DayCostEur": 27.55,
+      "rotationMonthCostEur": 137.76,
       "rotationAllHardMet": true,
-      "planA_MincedSoy": {
+      "planA1_MincedSoyPasta": {
         "feasible": true,
         "uricLimitUsed": 500,
         "costEur": 4.44,
@@ -5476,6 +8185,215 @@ window.TIERS_1500_3000 = {
             "grams": 4,
             "kcal": 28,
             "costEur": 0.072
+          }
+        ]
+      },
+      "planA2_MincedSoyKartoffel": {
+        "feasible": true,
+        "uricLimitUsed": 500,
+        "costEur": 4.67,
+        "kcal": 2800,
+        "proteinG": 116.2,
+        "carbsG": 331.2,
+        "sugarG": 39.6,
+        "fatG": 108.9,
+        "fatPct": 35,
+        "fiberG": 34.4,
+        "uricMg": 500,
+        "selenUg": 133.7,
+        "hardMet": "33/33",
+        "items": [
+          {
+            "id": "haferflocken",
+            "name": "Haferflocken",
+            "qty100g": 0.5391,
+            "grams": 53.91,
+            "kcal": 191,
+            "costEur": 0.072
+          },
+          {
+            "id": "beerenmischung",
+            "name": "Beerenmischung",
+            "qty100g": 1,
+            "grams": 100,
+            "kcal": 44,
+            "costEur": 0.48
+          },
+          {
+            "id": "walnuesse",
+            "name": "Walnüsse",
+            "qty100g": 0.2696,
+            "grams": 26.96,
+            "kcal": 193,
+            "costEur": 0.243
+          },
+          {
+            "id": "huehnerei_vollei",
+            "name": "Hühnerei Vollei",
+            "qty100g": 0.6,
+            "grams": 60,
+            "kcal": 92,
+            "costEur": 0.264
+          },
+          {
+            "id": "karotte_gekocht",
+            "name": "Karotte gekocht",
+            "qty100g": 0.5,
+            "grams": 50,
+            "kcal": 9,
+            "costEur": 0.1
+          },
+          {
+            "id": "zwiebeln_gegart",
+            "name": "Zwiebeln gegart",
+            "qty100g": 0.4,
+            "grams": 40,
+            "kcal": 12,
+            "costEur": 0.032
+          },
+          {
+            "id": "tomatenmark",
+            "name": "Tomatenmark",
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 15,
+            "costEur": 0.104
+          },
+          {
+            "id": "hefeflocken",
+            "name": "Hefeflocken",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 14,
+            "costEur": 0.12
+          },
+          {
+            "id": "zitronensaft",
+            "name": "Zitronensaft",
+            "qty100g": 0.25,
+            "grams": 25,
+            "kcal": 7,
+            "costEur": 0.037
+          },
+          {
+            "id": "dorschleber_roh",
+            "name": "Dorschleber roh",
+            "qty100g": 0.15,
+            "grams": 15,
+            "kcal": 92,
+            "costEur": 0.27
+          },
+          {
+            "id": "olivenoel",
+            "name": "Olivenöl",
+            "qty100g": 0.5559,
+            "grams": 55.59,
+            "kcal": 490,
+            "costEur": 0.445
+          },
+          {
+            "id": "eierschalenpulver",
+            "name": "Eierschalenpulver",
+            "qty100g": 0.01,
+            "grams": 1,
+            "kcal": 0,
+            "costEur": 0
+          },
+          {
+            "id": "dessauer_leitungswasser",
+            "name": "Dessauer Leitungswasser",
+            "qty100g": 40,
+            "grams": 4000,
+            "kcal": 0,
+            "costEur": 0
+          },
+          {
+            "id": "jodiertes_salz",
+            "name": "Jodiertes Salz",
+            "qty100g": 0.0368,
+            "grams": 3.68,
+            "kcal": 0,
+            "costEur": 0.001
+          },
+          {
+            "id": "magerquark",
+            "name": "Magerquark",
+            "qty100g": 2.5684,
+            "grams": 256.84,
+            "kcal": 193,
+            "costEur": 0.514
+          },
+          {
+            "id": "sonnenblumenkerne",
+            "name": "Sonnenblumenkerne",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 29,
+            "costEur": 0.018
+          },
+          {
+            "id": "leinoel",
+            "name": "Leinöl",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 44,
+            "costEur": 0.06
+          },
+          {
+            "id": "kartoffeln_ungeschaelt_gekocht",
+            "name": "Kartoffeln ungeschält gekocht",
+            "qty100g": 1.5,
+            "grams": 150,
+            "kcal": 107,
+            "costEur": 0.225
+          },
+          {
+            "id": "vantastic_minced_soy_sojagranulat",
+            "name": "Vantastic Minced Soy (Sojagranulat)",
+            "qty100g": 1,
+            "grams": 100,
+            "kcal": 332,
+            "costEur": 0.46
+          },
+          {
+            "id": "kikkoman_sojasauce",
+            "name": "Kikkoman Sojasauce",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 4,
+            "costEur": 0.03
+          },
+          {
+            "id": "geraeuchertes_paprikapulver",
+            "name": "Geräuchertes Paprikapulver",
+            "qty100g": 0.02,
+            "grams": 2,
+            "kcal": 6,
+            "costEur": 0.04
+          },
+          {
+            "id": "glasnudeln_trocken",
+            "name": "Glasnudeln (trocken)",
+            "qty100g": 2.5092,
+            "grams": 250.92,
+            "kcal": 881,
+            "costEur": 1.004
+          },
+          {
+            "id": "dmbio_paranuss",
+            "name": "dmBio Paranuss",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 28,
+            "costEur": 0.072
+          },
+          {
+            "id": "neu_weisskohl_roh",
+            "name": "[NEU] Weißkohl roh",
+            "qty100g": 0.6,
+            "grams": 60,
+            "kcal": 19,
+            "costEur": 0.084
           }
         ]
       },
@@ -5683,11 +8601,11 @@ window.TIERS_1500_3000 = {
     },
     {
       "kcal": 2900,
-      "rotation2of3AvgCostEur": 4.62,
-      "rotation6DayCostEur": 27.7,
-      "rotationMonthCostEur": 138.52,
+      "rotation2of3AvgCostEur": 4.69,
+      "rotation6DayCostEur": 28.16,
+      "rotationMonthCostEur": 140.81,
       "rotationAllHardMet": true,
-      "planA_MincedSoy": {
+      "planA1_MincedSoyPasta": {
         "feasible": true,
         "uricLimitUsed": 500,
         "costEur": 4.54,
@@ -5861,6 +8779,215 @@ window.TIERS_1500_3000 = {
             "grams": 4,
             "kcal": 28,
             "costEur": 0.072
+          }
+        ]
+      },
+      "planA2_MincedSoyKartoffel": {
+        "feasible": true,
+        "uricLimitUsed": 500,
+        "costEur": 4.77,
+        "kcal": 2900,
+        "proteinG": 118.1,
+        "carbsG": 345.5,
+        "sugarG": 39.9,
+        "fatG": 112.8,
+        "fatPct": 35,
+        "fiberG": 34.2,
+        "uricMg": 500,
+        "selenUg": 135.2,
+        "hardMet": "33/33",
+        "items": [
+          {
+            "id": "haferflocken",
+            "name": "Haferflocken",
+            "qty100g": 0.5735,
+            "grams": 57.35,
+            "kcal": 203,
+            "costEur": 0.077
+          },
+          {
+            "id": "beerenmischung",
+            "name": "Beerenmischung",
+            "qty100g": 1,
+            "grams": 100,
+            "kcal": 44,
+            "costEur": 0.48
+          },
+          {
+            "id": "walnuesse",
+            "name": "Walnüsse",
+            "qty100g": 0.1403,
+            "grams": 14.03,
+            "kcal": 100,
+            "costEur": 0.126
+          },
+          {
+            "id": "huehnerei_vollei",
+            "name": "Hühnerei Vollei",
+            "qty100g": 0.6,
+            "grams": 60,
+            "kcal": 92,
+            "costEur": 0.264
+          },
+          {
+            "id": "karotte_gekocht",
+            "name": "Karotte gekocht",
+            "qty100g": 0.5,
+            "grams": 50,
+            "kcal": 9,
+            "costEur": 0.1
+          },
+          {
+            "id": "zwiebeln_gegart",
+            "name": "Zwiebeln gegart",
+            "qty100g": 0.4,
+            "grams": 40,
+            "kcal": 12,
+            "costEur": 0.032
+          },
+          {
+            "id": "tomatenmark",
+            "name": "Tomatenmark",
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 15,
+            "costEur": 0.104
+          },
+          {
+            "id": "hefeflocken",
+            "name": "Hefeflocken",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 14,
+            "costEur": 0.12
+          },
+          {
+            "id": "zitronensaft",
+            "name": "Zitronensaft",
+            "qty100g": 0.25,
+            "grams": 25,
+            "kcal": 7,
+            "costEur": 0.037
+          },
+          {
+            "id": "dorschleber_roh",
+            "name": "Dorschleber roh",
+            "qty100g": 0.15,
+            "grams": 15,
+            "kcal": 92,
+            "costEur": 0.27
+          },
+          {
+            "id": "olivenoel",
+            "name": "Olivenöl",
+            "qty100g": 0.6835,
+            "grams": 68.35,
+            "kcal": 602,
+            "costEur": 0.547
+          },
+          {
+            "id": "eierschalenpulver",
+            "name": "Eierschalenpulver",
+            "qty100g": 0.01,
+            "grams": 1,
+            "kcal": 0,
+            "costEur": 0
+          },
+          {
+            "id": "dessauer_leitungswasser",
+            "name": "Dessauer Leitungswasser",
+            "qty100g": 40,
+            "grams": 4000,
+            "kcal": 0,
+            "costEur": 0
+          },
+          {
+            "id": "jodiertes_salz",
+            "name": "Jodiertes Salz",
+            "qty100g": 0.0354,
+            "grams": 3.54,
+            "kcal": 0,
+            "costEur": 0.001
+          },
+          {
+            "id": "magerquark",
+            "name": "Magerquark",
+            "qty100g": 2.8213,
+            "grams": 282.13,
+            "kcal": 212,
+            "costEur": 0.564
+          },
+          {
+            "id": "sonnenblumenkerne",
+            "name": "Sonnenblumenkerne",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 29,
+            "costEur": 0.018
+          },
+          {
+            "id": "leinoel",
+            "name": "Leinöl",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 44,
+            "costEur": 0.06
+          },
+          {
+            "id": "kartoffeln_ungeschaelt_gekocht",
+            "name": "Kartoffeln ungeschält gekocht",
+            "qty100g": 1.5,
+            "grams": 150,
+            "kcal": 107,
+            "costEur": 0.225
+          },
+          {
+            "id": "vantastic_minced_soy_sojagranulat",
+            "name": "Vantastic Minced Soy (Sojagranulat)",
+            "qty100g": 1,
+            "grams": 100,
+            "kcal": 332,
+            "costEur": 0.46
+          },
+          {
+            "id": "kikkoman_sojasauce",
+            "name": "Kikkoman Sojasauce",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 4,
+            "costEur": 0.03
+          },
+          {
+            "id": "geraeuchertes_paprikapulver",
+            "name": "Geräuchertes Paprikapulver",
+            "qty100g": 0.02,
+            "grams": 2,
+            "kcal": 6,
+            "costEur": 0.04
+          },
+          {
+            "id": "glasnudeln_trocken",
+            "name": "Glasnudeln (trocken)",
+            "qty100g": 2.6481,
+            "grams": 264.81,
+            "kcal": 929,
+            "costEur": 1.059
+          },
+          {
+            "id": "dmbio_paranuss",
+            "name": "dmBio Paranuss",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 28,
+            "costEur": 0.072
+          },
+          {
+            "id": "neu_weisskohl_roh",
+            "name": "[NEU] Weißkohl roh",
+            "qty100g": 0.6,
+            "grams": 60,
+            "kcal": 19,
+            "costEur": 0.084
           }
         ]
       },
@@ -6068,11 +9195,11 @@ window.TIERS_1500_3000 = {
     },
     {
       "kcal": 3000,
-      "rotation2of3AvgCostEur": 4.72,
-      "rotation6DayCostEur": 28.33,
-      "rotationMonthCostEur": 141.66,
+      "rotation2of3AvgCostEur": 4.8,
+      "rotation6DayCostEur": 28.77,
+      "rotationMonthCostEur": 143.87,
       "rotationAllHardMet": true,
-      "planA_MincedSoy": {
+      "planA1_MincedSoyPasta": {
         "feasible": true,
         "uricLimitUsed": 500,
         "costEur": 4.65,
@@ -6254,6 +9381,207 @@ window.TIERS_1500_3000 = {
             "grams": 4,
             "kcal": 28,
             "costEur": 0.072
+          }
+        ]
+      },
+      "planA2_MincedSoyKartoffel": {
+        "feasible": true,
+        "uricLimitUsed": 500,
+        "costEur": 4.87,
+        "kcal": 3000,
+        "proteinG": 120,
+        "carbsG": 359.8,
+        "sugarG": 40.1,
+        "fatG": 116.7,
+        "fatPct": 35,
+        "fiberG": 33.9,
+        "uricMg": 500,
+        "selenUg": 136.9,
+        "hardMet": "33/33",
+        "items": [
+          {
+            "id": "haferflocken",
+            "name": "Haferflocken",
+            "qty100g": 0.6,
+            "grams": 60,
+            "kcal": 212,
+            "costEur": 0.08
+          },
+          {
+            "id": "beerenmischung",
+            "name": "Beerenmischung",
+            "qty100g": 1,
+            "grams": 100,
+            "kcal": 44,
+            "costEur": 0.48
+          },
+          {
+            "id": "walnuesse",
+            "name": "Walnüsse",
+            "qty100g": 0.0104,
+            "grams": 1.04,
+            "kcal": 7,
+            "costEur": 0.009
+          },
+          {
+            "id": "huehnerei_vollei",
+            "name": "Hühnerei Vollei",
+            "qty100g": 0.6,
+            "grams": 60,
+            "kcal": 92,
+            "costEur": 0.264
+          },
+          {
+            "id": "karotte_gekocht",
+            "name": "Karotte gekocht",
+            "qty100g": 0.5,
+            "grams": 50,
+            "kcal": 9,
+            "costEur": 0.1
+          },
+          {
+            "id": "zwiebeln_gegart",
+            "name": "Zwiebeln gegart",
+            "qty100g": 0.4,
+            "grams": 40,
+            "kcal": 12,
+            "costEur": 0.032
+          },
+          {
+            "id": "tomatenmark",
+            "name": "Tomatenmark",
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 15,
+            "costEur": 0.104
+          },
+          {
+            "id": "hefeflocken",
+            "name": "Hefeflocken",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 14,
+            "costEur": 0.12
+          },
+          {
+            "id": "zitronensaft",
+            "name": "Zitronensaft",
+            "qty100g": 0.25,
+            "grams": 25,
+            "kcal": 7,
+            "costEur": 0.037
+          },
+          {
+            "id": "dorschleber_roh",
+            "name": "Dorschleber roh",
+            "qty100g": 0.15,
+            "grams": 15,
+            "kcal": 92,
+            "costEur": 0.27
+          },
+          {
+            "id": "olivenoel",
+            "name": "Olivenöl",
+            "qty100g": 0.8094,
+            "grams": 80.94,
+            "kcal": 713,
+            "costEur": 0.648
+          },
+          {
+            "id": "dessauer_leitungswasser",
+            "name": "Dessauer Leitungswasser",
+            "qty100g": 25,
+            "grams": 2500,
+            "kcal": 0,
+            "costEur": 0
+          },
+          {
+            "id": "jodiertes_salz",
+            "name": "Jodiertes Salz",
+            "qty100g": 0.034,
+            "grams": 3.4,
+            "kcal": 0,
+            "costEur": 0.001
+          },
+          {
+            "id": "magerquark",
+            "name": "Magerquark",
+            "qty100g": 3.0705,
+            "grams": 307.05,
+            "kcal": 230,
+            "costEur": 0.614
+          },
+          {
+            "id": "sonnenblumenkerne",
+            "name": "Sonnenblumenkerne",
+            "qty100g": 0.0552,
+            "grams": 5.52,
+            "kcal": 32,
+            "costEur": 0.019
+          },
+          {
+            "id": "leinoel",
+            "name": "Leinöl",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 44,
+            "costEur": 0.06
+          },
+          {
+            "id": "kartoffeln_ungeschaelt_gekocht",
+            "name": "Kartoffeln ungeschält gekocht",
+            "qty100g": 1.5,
+            "grams": 150,
+            "kcal": 107,
+            "costEur": 0.225
+          },
+          {
+            "id": "vantastic_minced_soy_sojagranulat",
+            "name": "Vantastic Minced Soy (Sojagranulat)",
+            "qty100g": 1,
+            "grams": 100,
+            "kcal": 332,
+            "costEur": 0.46
+          },
+          {
+            "id": "kikkoman_sojasauce",
+            "name": "Kikkoman Sojasauce",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 4,
+            "costEur": 0.03
+          },
+          {
+            "id": "geraeuchertes_paprikapulver",
+            "name": "Geräuchertes Paprikapulver",
+            "qty100g": 0.02,
+            "grams": 2,
+            "kcal": 6,
+            "costEur": 0.04
+          },
+          {
+            "id": "glasnudeln_trocken",
+            "name": "Glasnudeln (trocken)",
+            "qty100g": 2.7925,
+            "grams": 279.25,
+            "kcal": 980,
+            "costEur": 1.117
+          },
+          {
+            "id": "dmbio_paranuss",
+            "name": "dmBio Paranuss",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 28,
+            "costEur": 0.072
+          },
+          {
+            "id": "neu_weisskohl_roh",
+            "name": "[NEU] Weißkohl roh",
+            "qty100g": 0.6,
+            "grams": 60,
+            "kcal": 19,
+            "costEur": 0.084
           }
         ]
       },
@@ -6462,28 +9790,253 @@ window.TIERS_1500_3000 = {
   ]
 };
 window.TIERS_VEGAN_1500_3000 = {
-  "generatedAt": "2026-12-15T04:12:43.963Z",
-  "rotation": "100% Vegan: 2/3 Schoko-Porridge + Minced-Soy-Seitan & 1/3 Schoko-Porridge + Brokkoli-Bohnen-Tofu",
+  "generatedAt": "2026-12-15T04:41:51.593Z",
+  "rotation": "100% Vegan 3-Plan-Rotation (je 1/3): V-A1 Minced-Soy-Seitan Pasta-Spinat + V-A2 Minced-Soy-Seitan Kartoffel-Weißkohl + V-B Brokkoli-Bohnen-Tofu",
   "tiers": [
     {
       "kcal": 1500,
-      "rotation2of3AvgCostEur": 3.36,
-      "rotation6DayCostEur": 20.16,
-      "rotationMonthCostEur": 100.8,
+      "rotation2of3AvgCostEur": 3.51,
+      "rotation6DayCostEur": 21.05,
+      "rotationMonthCostEur": 105.25,
       "rotationAllHardMet": true,
-      "planA_VeganSoySeitan": {
+      "planA1_VeganSoyPasta": {
         "feasible": true,
         "uricLimitUsed": 500,
-        "costEur": 3.2,
+        "costEur": 3.62,
         "kcal": 1500,
         "proteinG": 115,
-        "carbsG": 149,
-        "sugarG": 24.9,
-        "fatG": 45.8,
-        "fatPct": 27.5,
-        "fiberG": 40.2,
+        "carbsG": 117.9,
+        "sugarG": 26.5,
+        "fatG": 58.3,
+        "fatPct": 35,
+        "fiberG": 45.8,
         "uricMg": 500,
-        "selenUg": 113.5,
+        "selenUg": 108.7,
+        "hardMet": "33/33",
+        "items": [
+          {
+            "id": "haferflocken",
+            "name": "Haferflocken",
+            "qty100g": 0.667,
+            "grams": 66.7,
+            "kcal": 236,
+            "costEur": 0.089
+          },
+          {
+            "id": "beerenmischung",
+            "name": "Beerenmischung",
+            "qty100g": 1,
+            "grams": 100,
+            "kcal": 44,
+            "costEur": 0.48
+          },
+          {
+            "id": "walnuesse",
+            "name": "Walnüsse",
+            "qty100g": 0.2291,
+            "grams": 22.91,
+            "kcal": 164,
+            "costEur": 0.206
+          },
+          {
+            "id": "karotte_gekocht",
+            "name": "Karotte gekocht",
+            "qty100g": 0.5,
+            "grams": 50,
+            "kcal": 9,
+            "costEur": 0.1
+          },
+          {
+            "id": "paprikaschoten_tk",
+            "name": "Paprikaschoten TK",
+            "qty100g": 0.5,
+            "grams": 50,
+            "kcal": 11,
+            "costEur": 0.15
+          },
+          {
+            "id": "zwiebeln_gegart",
+            "name": "Zwiebeln gegart",
+            "qty100g": 0.5,
+            "grams": 50,
+            "kcal": 15,
+            "costEur": 0.04
+          },
+          {
+            "id": "tomatenmark",
+            "name": "Tomatenmark",
+            "qty100g": 0.3,
+            "grams": 30,
+            "kcal": 22,
+            "costEur": 0.156
+          },
+          {
+            "id": "hefeflocken",
+            "name": "Hefeflocken",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 14,
+            "costEur": 0.12
+          },
+          {
+            "id": "zitronensaft",
+            "name": "Zitronensaft",
+            "qty100g": 0.15,
+            "grams": 15,
+            "kcal": 4,
+            "costEur": 0.022
+          },
+          {
+            "id": "dessauer_leitungswasser",
+            "name": "Dessauer Leitungswasser",
+            "qty100g": 40,
+            "grams": 4000,
+            "kcal": 0,
+            "costEur": 0
+          },
+          {
+            "id": "jodiertes_salz",
+            "name": "Jodiertes Salz",
+            "qty100g": 0.0405,
+            "grams": 4.05,
+            "kcal": 0,
+            "costEur": 0.002
+          },
+          {
+            "id": "sonnenblumenkerne",
+            "name": "Sonnenblumenkerne",
+            "qty100g": 0.0904,
+            "grams": 9.04,
+            "kcal": 53,
+            "costEur": 0.032
+          },
+          {
+            "id": "spinat_tiefgefroren",
+            "name": "Spinat tiefgefroren",
+            "qty100g": 0.6379,
+            "grams": 63.79,
+            "kcal": 11,
+            "costEur": 0.153
+          },
+          {
+            "id": "leinoel",
+            "name": "Leinöl",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 44,
+            "costEur": 0.06
+          },
+          {
+            "id": "vantastic_minced_soy_sojagranulat",
+            "name": "Vantastic Minced Soy (Sojagranulat)",
+            "qty100g": 0.8023,
+            "grams": 80.23,
+            "kcal": 266,
+            "costEur": 0.369
+          },
+          {
+            "id": "kikkoman_sojasauce",
+            "name": "Kikkoman Sojasauce",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 4,
+            "costEur": 0.03
+          },
+          {
+            "id": "geraeuchertes_paprikapulver",
+            "name": "Geräuchertes Paprikapulver",
+            "qty100g": 0.02,
+            "grams": 2,
+            "kcal": 6,
+            "costEur": 0.04
+          },
+          {
+            "id": "glasnudeln_trocken",
+            "name": "Glasnudeln (trocken)",
+            "qty100g": 0.3121,
+            "grams": 31.21,
+            "kcal": 110,
+            "costEur": 0.125
+          },
+          {
+            "id": "dmbio_paranuss",
+            "name": "dmBio Paranuss",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 28,
+            "costEur": 0.072
+          },
+          {
+            "id": "weizengluten_seitan_fix",
+            "name": "Weizengluten (Seitan-Fix)",
+            "qty100g": 0.25,
+            "grams": 25,
+            "kcal": 95,
+            "costEur": 0.188
+          },
+          {
+            "id": "reisprotein_isolat_80",
+            "name": "Reisprotein-Isolat (80%)",
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 78,
+            "costEur": 0.38
+          },
+          {
+            "id": "algenoel_omega_3_epa_dha_vegan",
+            "name": "Algenöl Omega-3 (EPA+DHA, vegan)",
+            "qty100g": 0.005,
+            "grams": 0.5,
+            "kcal": 5,
+            "costEur": 0.113
+          },
+          {
+            "id": "vegan_basis_kombi_b12_d3_jod_b2_b5_1_stueck",
+            "name": "Vegan-Basis-Kombi (B12/D3/Jod/B2/B5, 1 Stück)",
+            "qty100g": 1,
+            "grams": 1,
+            "kcal": 0,
+            "costEur": 0.15
+          },
+          {
+            "id": "neu_kuerbiskerne",
+            "name": "[NEU] Kürbiskerne",
+            "qty100g": 0.4315,
+            "grams": 43.15,
+            "kcal": 244,
+            "costEur": 0.345
+          },
+          {
+            "id": "neu_kakaopulver_schwach_entoelt",
+            "name": "[NEU] Kakaopulver schwach entölt",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 18,
+            "costEur": 0.043
+          },
+          {
+            "id": "neu_flohsamenschalen",
+            "name": "[NEU] Flohsamenschalen",
+            "qty100g": 0.1,
+            "grams": 10,
+            "kcal": 20,
+            "costEur": 0.16
+          }
+        ]
+      },
+      "planA2_VeganSoyKartoffel": {
+        "feasible": true,
+        "uricLimitUsed": 500,
+        "costEur": 3.23,
+        "kcal": 1500,
+        "proteinG": 115,
+        "carbsG": 121.1,
+        "sugarG": 26,
+        "fatG": 58.3,
+        "fatPct": 35,
+        "fiberG": 38.9,
+        "uricMg": 500,
+        "selenUg": 112.4,
         "hardMet": "33/33",
         "items": [
           {
@@ -6503,20 +10056,20 @@ window.TIERS_VEGAN_1500_3000 = {
             "costEur": 0.48
           },
           {
+            "id": "walnuesse",
+            "name": "Walnüsse",
+            "qty100g": 0.0348,
+            "grams": 3.48,
+            "kcal": 25,
+            "costEur": 0.031
+          },
+          {
             "id": "karotte_gekocht",
             "name": "Karotte gekocht",
             "qty100g": 0.5,
             "grams": 50,
             "kcal": 9,
             "costEur": 0.1
-          },
-          {
-            "id": "paprikaschoten_tk",
-            "name": "Paprikaschoten TK",
-            "qty100g": 0.5,
-            "grams": 50,
-            "kcal": 11,
-            "costEur": 0.15
           },
           {
             "id": "zwiebeln_gegart",
@@ -6551,6 +10104,14 @@ window.TIERS_VEGAN_1500_3000 = {
             "costEur": 0.022
           },
           {
+            "id": "olivenoel",
+            "name": "Olivenöl",
+            "qty100g": 0.074,
+            "grams": 7.4,
+            "kcal": 65,
+            "costEur": 0.059
+          },
+          {
             "id": "dessauer_leitungswasser",
             "name": "Dessauer Leitungswasser",
             "qty100g": 40,
@@ -6561,8 +10122,8 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "jodiertes_salz",
             "name": "Jodiertes Salz",
-            "qty100g": 0.0404,
-            "grams": 4.04,
+            "qty100g": 0.0407,
+            "grams": 4.07,
             "kcal": 0,
             "costEur": 0.002
           },
@@ -6577,42 +10138,34 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "leinoel",
             "name": "Leinöl",
-            "qty100g": 0.05,
-            "grams": 5,
-            "kcal": 44,
-            "costEur": 0.06
+            "qty100g": 0.0526,
+            "grams": 5.26,
+            "kcal": 47,
+            "costEur": 0.063
           },
           {
             "id": "vitamin_e_tropfen",
             "name": "Vitamin E Tropfen",
-            "qty100g": 0.1022,
-            "grams": 0.1,
+            "qty100g": 0.0391,
+            "grams": 0.04,
             "kcal": 0,
-            "costEur": 0.001
-          },
-          {
-            "id": "teigwaren_spaghetti_allgemein_trocken",
-            "name": "Teigwaren / Spaghetti (allgemein, trocken)",
-            "qty100g": 0.432,
-            "grams": 43.2,
-            "kcal": 152,
-            "costEur": 0.056
+            "costEur": 0
           },
           {
             "id": "kartoffeln_ungeschaelt_gekocht",
             "name": "Kartoffeln ungeschält gekocht",
-            "qty100g": 1.7604,
-            "grams": 176.04,
-            "kcal": 125,
-            "costEur": 0.264
+            "qty100g": 1.5,
+            "grams": 150,
+            "kcal": 107,
+            "costEur": 0.225
           },
           {
             "id": "vantastic_minced_soy_sojagranulat",
             "name": "Vantastic Minced Soy (Sojagranulat)",
-            "qty100g": 0.716,
-            "grams": 71.6,
-            "kcal": 238,
-            "costEur": 0.329
+            "qty100g": 0.7707,
+            "grams": 77.07,
+            "kcal": 256,
+            "costEur": 0.354
           },
           {
             "id": "kikkoman_sojasauce",
@@ -6631,6 +10184,14 @@ window.TIERS_VEGAN_1500_3000 = {
             "costEur": 0.04
           },
           {
+            "id": "glasnudeln_trocken",
+            "name": "Glasnudeln (trocken)",
+            "qty100g": 0.0233,
+            "grams": 2.33,
+            "kcal": 8,
+            "costEur": 0.009
+          },
+          {
             "id": "dmbio_paranuss",
             "name": "dmBio Paranuss",
             "qty100g": 0.04,
@@ -6641,10 +10202,10 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "weizengluten_seitan_fix",
             "name": "Weizengluten (Seitan-Fix)",
-            "qty100g": 0.2612,
-            "grams": 26.12,
-            "kcal": 99,
-            "costEur": 0.196
+            "qty100g": 0.255,
+            "grams": 25.5,
+            "kcal": 96,
+            "costEur": 0.191
           },
           {
             "id": "reisprotein_isolat_80",
@@ -6665,10 +10226,10 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "calciumcitrat_pulver_vegan_21_ca",
             "name": "Calciumcitrat Pulver (vegan, 21% Ca)",
-            "qty100g": 0.0036,
-            "grams": 0.36,
+            "qty100g": 0.0025,
+            "grams": 0.25,
             "kcal": 0,
-            "costEur": 0.006
+            "costEur": 0.004
           },
           {
             "id": "vegan_basis_kombi_b12_d3_jod_b2_b5_1_stueck",
@@ -6681,10 +10242,18 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "neu_kuerbiskerne",
             "name": "[NEU] Kürbiskerne",
-            "qty100g": 0.3452,
-            "grams": 34.52,
-            "kcal": 195,
-            "costEur": 0.276
+            "qty100g": 0.4267,
+            "grams": 42.67,
+            "kcal": 241,
+            "costEur": 0.341
+          },
+          {
+            "id": "neu_weisskohl_roh",
+            "name": "[NEU] Weißkohl roh",
+            "qty100g": 0.6,
+            "grams": 60,
+            "kcal": 19,
+            "costEur": 0.084
           },
           {
             "id": "neu_kakaopulver_schwach_entoelt",
@@ -6924,32 +10493,32 @@ window.TIERS_VEGAN_1500_3000 = {
     },
     {
       "kcal": 1600,
-      "rotation2of3AvgCostEur": 3.44,
-      "rotation6DayCostEur": 20.63,
-      "rotationMonthCostEur": 103.15,
+      "rotation2of3AvgCostEur": 3.6,
+      "rotation6DayCostEur": 21.61,
+      "rotationMonthCostEur": 108.04,
       "rotationAllHardMet": true,
-      "planA_VeganSoySeitan": {
+      "planA1_VeganSoyPasta": {
         "feasible": true,
         "uricLimitUsed": 500,
-        "costEur": 3.28,
+        "costEur": 3.71,
         "kcal": 1600,
         "proteinG": 115,
-        "carbsG": 163,
-        "sugarG": 25.5,
-        "fatG": 50.7,
-        "fatPct": 28.5,
-        "fiberG": 40.8,
+        "carbsG": 136,
+        "sugarG": 26.7,
+        "fatG": 62.2,
+        "fatPct": 35,
+        "fiberG": 42.9,
         "uricMg": 500,
-        "selenUg": 111.7,
+        "selenUg": 109.3,
         "hardMet": "33/33",
         "items": [
           {
             "id": "haferflocken",
             "name": "Haferflocken",
-            "qty100g": 0.8,
-            "grams": 80,
-            "kcal": 283,
-            "costEur": 0.107
+            "qty100g": 0.7044,
+            "grams": 70.44,
+            "kcal": 249,
+            "costEur": 0.094
           },
           {
             "id": "beerenmischung",
@@ -6962,10 +10531,10 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "walnuesse",
             "name": "Walnüsse",
-            "qty100g": 0.1335,
-            "grams": 13.35,
-            "kcal": 95,
-            "costEur": 0.12
+            "qty100g": 0.3,
+            "grams": 30,
+            "kcal": 214,
+            "costEur": 0.27
           },
           {
             "id": "karotte_gekocht",
@@ -6986,18 +10555,18 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "zwiebeln_gegart",
             "name": "Zwiebeln gegart",
-            "qty100g": 0.4,
-            "grams": 40,
-            "kcal": 12,
-            "costEur": 0.032
+            "qty100g": 0.5,
+            "grams": 50,
+            "kcal": 15,
+            "costEur": 0.04
           },
           {
             "id": "tomatenmark",
             "name": "Tomatenmark",
-            "qty100g": 0.2,
-            "grams": 20,
-            "kcal": 15,
-            "costEur": 0.104
+            "qty100g": 0.3,
+            "grams": 30,
+            "kcal": 22,
+            "costEur": 0.156
           },
           {
             "id": "hefeflocken",
@@ -7026,18 +10595,26 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "jodiertes_salz",
             "name": "Jodiertes Salz",
-            "qty100g": 0.0402,
-            "grams": 4.02,
+            "qty100g": 0.0398,
+            "grams": 3.98,
             "kcal": 0,
             "costEur": 0.002
           },
           {
             "id": "sonnenblumenkerne",
             "name": "Sonnenblumenkerne",
-            "qty100g": 0.1527,
-            "grams": 15.27,
-            "kcal": 89,
-            "costEur": 0.053
+            "qty100g": 0.0634,
+            "grams": 6.34,
+            "kcal": 37,
+            "costEur": 0.022
+          },
+          {
+            "id": "spinat_tiefgefroren",
+            "name": "Spinat tiefgefroren",
+            "qty100g": 0.7552,
+            "grams": 75.52,
+            "kcal": 14,
+            "costEur": 0.181
           },
           {
             "id": "leinoel",
@@ -7048,28 +10625,12 @@ window.TIERS_VEGAN_1500_3000 = {
             "costEur": 0.06
           },
           {
-            "id": "teigwaren_spaghetti_allgemein_trocken",
-            "name": "Teigwaren / Spaghetti (allgemein, trocken)",
-            "qty100g": 0.6377,
-            "grams": 63.77,
-            "kcal": 224,
-            "costEur": 0.083
-          },
-          {
-            "id": "kartoffeln_ungeschaelt_gekocht",
-            "name": "Kartoffeln ungeschält gekocht",
-            "qty100g": 1.7886,
-            "grams": 178.86,
-            "kcal": 127,
-            "costEur": 0.268
-          },
-          {
             "id": "vantastic_minced_soy_sojagranulat",
             "name": "Vantastic Minced Soy (Sojagranulat)",
-            "qty100g": 0.7,
-            "grams": 70,
-            "kcal": 232,
-            "costEur": 0.322
+            "qty100g": 0.774,
+            "grams": 77.4,
+            "kcal": 257,
+            "costEur": 0.356
           },
           {
             "id": "kikkoman_sojasauce",
@@ -7086,6 +10647,14 @@ window.TIERS_VEGAN_1500_3000 = {
             "grams": 2,
             "kcal": 6,
             "costEur": 0.04
+          },
+          {
+            "id": "glasnudeln_trocken",
+            "name": "Glasnudeln (trocken)",
+            "qty100g": 0.5067,
+            "grams": 50.67,
+            "kcal": 178,
+            "costEur": 0.203
           },
           {
             "id": "dmbio_paranuss",
@@ -7120,12 +10689,245 @@ window.TIERS_VEGAN_1500_3000 = {
             "costEur": 0.113
           },
           {
+            "id": "vegan_basis_kombi_b12_d3_jod_b2_b5_1_stueck",
+            "name": "Vegan-Basis-Kombi (B12/D3/Jod/B2/B5, 1 Stück)",
+            "qty100g": 1,
+            "grams": 1,
+            "kcal": 0,
+            "costEur": 0.15
+          },
+          {
+            "id": "neu_kuerbiskerne",
+            "name": "[NEU] Kürbiskerne",
+            "qty100g": 0.4309,
+            "grams": 43.09,
+            "kcal": 243,
+            "costEur": 0.345
+          },
+          {
+            "id": "neu_kakaopulver_schwach_entoelt",
+            "name": "[NEU] Kakaopulver schwach entölt",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 18,
+            "costEur": 0.043
+          },
+          {
+            "id": "neu_flohsamenschalen",
+            "name": "[NEU] Flohsamenschalen",
+            "qty100g": 0.0563,
+            "grams": 5.63,
+            "kcal": 11,
+            "costEur": 0.09
+          }
+        ]
+      },
+      "planA2_VeganSoyKartoffel": {
+        "feasible": true,
+        "uricLimitUsed": 500,
+        "costEur": 3.33,
+        "kcal": 1600,
+        "proteinG": 115,
+        "carbsG": 137.4,
+        "sugarG": 26,
+        "fatG": 62.2,
+        "fatPct": 35,
+        "fiberG": 38.9,
+        "uricMg": 500,
+        "selenUg": 113.8,
+        "hardMet": "33/33",
+        "items": [
+          {
+            "id": "haferflocken",
+            "name": "Haferflocken",
+            "qty100g": 0.8,
+            "grams": 80,
+            "kcal": 283,
+            "costEur": 0.107
+          },
+          {
+            "id": "beerenmischung",
+            "name": "Beerenmischung",
+            "qty100g": 1,
+            "grams": 100,
+            "kcal": 44,
+            "costEur": 0.48
+          },
+          {
+            "id": "walnuesse",
+            "name": "Walnüsse",
+            "qty100g": 0.0339,
+            "grams": 3.39,
+            "kcal": 24,
+            "costEur": 0.03
+          },
+          {
+            "id": "karotte_gekocht",
+            "name": "Karotte gekocht",
+            "qty100g": 0.5,
+            "grams": 50,
+            "kcal": 9,
+            "costEur": 0.1
+          },
+          {
+            "id": "zwiebeln_gegart",
+            "name": "Zwiebeln gegart",
+            "qty100g": 0.4,
+            "grams": 40,
+            "kcal": 12,
+            "costEur": 0.032
+          },
+          {
+            "id": "tomatenmark",
+            "name": "Tomatenmark",
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 15,
+            "costEur": 0.104
+          },
+          {
+            "id": "hefeflocken",
+            "name": "Hefeflocken",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 14,
+            "costEur": 0.12
+          },
+          {
+            "id": "zitronensaft",
+            "name": "Zitronensaft",
+            "qty100g": 0.15,
+            "grams": 15,
+            "kcal": 4,
+            "costEur": 0.022
+          },
+          {
+            "id": "olivenoel",
+            "name": "Olivenöl",
+            "qty100g": 0.1204,
+            "grams": 12.04,
+            "kcal": 106,
+            "costEur": 0.096
+          },
+          {
+            "id": "dessauer_leitungswasser",
+            "name": "Dessauer Leitungswasser",
+            "qty100g": 40,
+            "grams": 4000,
+            "kcal": 0,
+            "costEur": 0
+          },
+          {
+            "id": "jodiertes_salz",
+            "name": "Jodiertes Salz",
+            "qty100g": 0.0406,
+            "grams": 4.06,
+            "kcal": 0,
+            "costEur": 0.002
+          },
+          {
+            "id": "sonnenblumenkerne",
+            "name": "Sonnenblumenkerne",
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 117,
+            "costEur": 0.07
+          },
+          {
+            "id": "leinoel",
+            "name": "Leinöl",
+            "qty100g": 0.0524,
+            "grams": 5.24,
+            "kcal": 46,
+            "costEur": 0.063
+          },
+          {
+            "id": "vitamin_e_tropfen",
+            "name": "Vitamin E Tropfen",
+            "qty100g": 0.0038,
+            "grams": 0,
+            "kcal": 0,
+            "costEur": 0
+          },
+          {
+            "id": "kartoffeln_ungeschaelt_gekocht",
+            "name": "Kartoffeln ungeschält gekocht",
+            "qty100g": 1.5,
+            "grams": 150,
+            "kcal": 107,
+            "costEur": 0.225
+          },
+          {
+            "id": "vantastic_minced_soy_sojagranulat",
+            "name": "Vantastic Minced Soy (Sojagranulat)",
+            "qty100g": 0.7741,
+            "grams": 77.41,
+            "kcal": 257,
+            "costEur": 0.356
+          },
+          {
+            "id": "kikkoman_sojasauce",
+            "name": "Kikkoman Sojasauce",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 4,
+            "costEur": 0.03
+          },
+          {
+            "id": "geraeuchertes_paprikapulver",
+            "name": "Geräuchertes Paprikapulver",
+            "qty100g": 0.02,
+            "grams": 2,
+            "kcal": 6,
+            "costEur": 0.04
+          },
+          {
+            "id": "glasnudeln_trocken",
+            "name": "Glasnudeln (trocken)",
+            "qty100g": 0.2105,
+            "grams": 21.05,
+            "kcal": 74,
+            "costEur": 0.084
+          },
+          {
+            "id": "dmbio_paranuss",
+            "name": "dmBio Paranuss",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 28,
+            "costEur": 0.072
+          },
+          {
+            "id": "weizengluten_seitan_fix",
+            "name": "Weizengluten (Seitan-Fix)",
+            "qty100g": 0.2593,
+            "grams": 25.93,
+            "kcal": 98,
+            "costEur": 0.194
+          },
+          {
+            "id": "reisprotein_isolat_80",
+            "name": "Reisprotein-Isolat (80%)",
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 78,
+            "costEur": 0.38
+          },
+          {
+            "id": "algenoel_omega_3_epa_dha_vegan",
+            "name": "Algenöl Omega-3 (EPA+DHA, vegan)",
+            "qty100g": 0.005,
+            "grams": 0.5,
+            "kcal": 5,
+            "costEur": 0.113
+          },
+          {
             "id": "calciumcitrat_pulver_vegan_21_ca",
             "name": "Calciumcitrat Pulver (vegan, 21% Ca)",
-            "qty100g": 0.0032,
-            "grams": 0.32,
+            "qty100g": 0.0022,
+            "grams": 0.22,
             "kcal": 0,
-            "costEur": 0.006
+            "costEur": 0.004
           },
           {
             "id": "vegan_basis_kombi_b12_d3_jod_b2_b5_1_stueck",
@@ -7138,10 +10940,18 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "neu_kuerbiskerne",
             "name": "[NEU] Kürbiskerne",
-            "qty100g": 0.2876,
-            "grams": 28.76,
-            "kcal": 162,
-            "costEur": 0.23
+            "qty100g": 0.4116,
+            "grams": 41.16,
+            "kcal": 233,
+            "costEur": 0.329
+          },
+          {
+            "id": "neu_weisskohl_roh",
+            "name": "[NEU] Weißkohl roh",
+            "qty100g": 0.6,
+            "grams": 60,
+            "kcal": 19,
+            "costEur": 0.084
           },
           {
             "id": "neu_kakaopulver_schwach_entoelt",
@@ -7397,32 +11207,32 @@ window.TIERS_VEGAN_1500_3000 = {
     },
     {
       "kcal": 1700,
-      "rotation2of3AvgCostEur": 3.53,
-      "rotation6DayCostEur": 21.19,
-      "rotationMonthCostEur": 105.94,
+      "rotation2of3AvgCostEur": 3.7,
+      "rotation6DayCostEur": 22.19,
+      "rotationMonthCostEur": 110.94,
       "rotationAllHardMet": true,
-      "planA_VeganSoySeitan": {
+      "planA1_VeganSoyPasta": {
         "feasible": true,
         "uricLimitUsed": 500,
-        "costEur": 3.36,
+        "costEur": 3.79,
         "kcal": 1700,
         "proteinG": 115,
-        "carbsG": 164,
+        "carbsG": 154.5,
         "sugarG": 26.5,
-        "fatG": 61.7,
-        "fatPct": 32.7,
-        "fiberG": 40.9,
+        "fatG": 66.1,
+        "fatPct": 35,
+        "fiberG": 38.3,
         "uricMg": 500,
-        "selenUg": 112.8,
+        "selenUg": 113.6,
         "hardMet": "33/33",
         "items": [
           {
             "id": "haferflocken",
             "name": "Haferflocken",
-            "qty100g": 0.8,
-            "grams": 80,
-            "kcal": 283,
-            "costEur": 0.107
+            "qty100g": 0.6036,
+            "grams": 60.36,
+            "kcal": 214,
+            "costEur": 0.081
           },
           {
             "id": "beerenmischung",
@@ -7459,18 +11269,18 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "zwiebeln_gegart",
             "name": "Zwiebeln gegart",
-            "qty100g": 0.4,
-            "grams": 40,
-            "kcal": 12,
-            "costEur": 0.032
+            "qty100g": 0.5,
+            "grams": 50,
+            "kcal": 15,
+            "costEur": 0.04
           },
           {
             "id": "tomatenmark",
             "name": "Tomatenmark",
-            "qty100g": 0.2,
-            "grams": 20,
-            "kcal": 15,
-            "costEur": 0.104
+            "qty100g": 0.3,
+            "grams": 30,
+            "kcal": 22,
+            "costEur": 0.156
           },
           {
             "id": "hefeflocken",
@@ -7489,14 +11299,6 @@ window.TIERS_VEGAN_1500_3000 = {
             "costEur": 0.022
           },
           {
-            "id": "olivenoel",
-            "name": "Olivenöl",
-            "qty100g": 0.0218,
-            "grams": 2.18,
-            "kcal": 19,
-            "costEur": 0.017
-          },
-          {
             "id": "dessauer_leitungswasser",
             "name": "Dessauer Leitungswasser",
             "qty100g": 40,
@@ -7507,18 +11309,26 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "jodiertes_salz",
             "name": "Jodiertes Salz",
-            "qty100g": 0.0402,
-            "grams": 4.02,
+            "qty100g": 0.0388,
+            "grams": 3.88,
             "kcal": 0,
             "costEur": 0.002
           },
           {
             "id": "sonnenblumenkerne",
             "name": "Sonnenblumenkerne",
-            "qty100g": 0.1729,
-            "grams": 17.29,
-            "kcal": 101,
-            "costEur": 0.061
+            "qty100g": 0.1141,
+            "grams": 11.41,
+            "kcal": 67,
+            "costEur": 0.04
+          },
+          {
+            "id": "spinat_tiefgefroren",
+            "name": "Spinat tiefgefroren",
+            "qty100g": 0.9094,
+            "grams": 90.94,
+            "kcal": 16,
+            "costEur": 0.218
           },
           {
             "id": "leinoel",
@@ -7529,28 +11339,12 @@ window.TIERS_VEGAN_1500_3000 = {
             "costEur": 0.06
           },
           {
-            "id": "teigwaren_spaghetti_allgemein_trocken",
-            "name": "Teigwaren / Spaghetti (allgemein, trocken)",
-            "qty100g": 0.662,
-            "grams": 66.2,
-            "kcal": 233,
-            "costEur": 0.086
-          },
-          {
-            "id": "kartoffeln_ungeschaelt_gekocht",
-            "name": "Kartoffeln ungeschält gekocht",
-            "qty100g": 1.6859,
-            "grams": 168.59,
-            "kcal": 120,
-            "costEur": 0.253
-          },
-          {
             "id": "vantastic_minced_soy_sojagranulat",
             "name": "Vantastic Minced Soy (Sojagranulat)",
-            "qty100g": 0.7,
-            "grams": 70,
-            "kcal": 232,
-            "costEur": 0.322
+            "qty100g": 0.7393,
+            "grams": 73.93,
+            "kcal": 245,
+            "costEur": 0.34
           },
           {
             "id": "kikkoman_sojasauce",
@@ -7567,6 +11361,14 @@ window.TIERS_VEGAN_1500_3000 = {
             "grams": 2,
             "kcal": 6,
             "costEur": 0.04
+          },
+          {
+            "id": "glasnudeln_trocken",
+            "name": "Glasnudeln (trocken)",
+            "qty100g": 0.7973,
+            "grams": 79.73,
+            "kcal": 280,
+            "costEur": 0.319
           },
           {
             "id": "dmbio_paranuss",
@@ -7601,12 +11403,229 @@ window.TIERS_VEGAN_1500_3000 = {
             "costEur": 0.113
           },
           {
+            "id": "vegan_basis_kombi_b12_d3_jod_b2_b5_1_stueck",
+            "name": "Vegan-Basis-Kombi (B12/D3/Jod/B2/B5, 1 Stück)",
+            "qty100g": 1,
+            "grams": 1,
+            "kcal": 0,
+            "costEur": 0.15
+          },
+          {
+            "id": "neu_kuerbiskerne",
+            "name": "[NEU] Kürbiskerne",
+            "qty100g": 0.4736,
+            "grams": 47.36,
+            "kcal": 268,
+            "costEur": 0.379
+          },
+          {
+            "id": "neu_kakaopulver_schwach_entoelt",
+            "name": "[NEU] Kakaopulver schwach entölt",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 18,
+            "costEur": 0.043
+          }
+        ]
+      },
+      "planA2_VeganSoyKartoffel": {
+        "feasible": true,
+        "uricLimitUsed": 500,
+        "costEur": 3.44,
+        "kcal": 1700,
+        "proteinG": 115,
+        "carbsG": 153.6,
+        "sugarG": 26,
+        "fatG": 66.1,
+        "fatPct": 35,
+        "fiberG": 38.9,
+        "uricMg": 500,
+        "selenUg": 115.3,
+        "hardMet": "33/33",
+        "items": [
+          {
+            "id": "haferflocken",
+            "name": "Haferflocken",
+            "qty100g": 0.8,
+            "grams": 80,
+            "kcal": 283,
+            "costEur": 0.107
+          },
+          {
+            "id": "beerenmischung",
+            "name": "Beerenmischung",
+            "qty100g": 1,
+            "grams": 100,
+            "kcal": 44,
+            "costEur": 0.48
+          },
+          {
+            "id": "walnuesse",
+            "name": "Walnüsse",
+            "qty100g": 0.0329,
+            "grams": 3.29,
+            "kcal": 24,
+            "costEur": 0.03
+          },
+          {
+            "id": "karotte_gekocht",
+            "name": "Karotte gekocht",
+            "qty100g": 0.5,
+            "grams": 50,
+            "kcal": 9,
+            "costEur": 0.1
+          },
+          {
+            "id": "zwiebeln_gegart",
+            "name": "Zwiebeln gegart",
+            "qty100g": 0.4,
+            "grams": 40,
+            "kcal": 12,
+            "costEur": 0.032
+          },
+          {
+            "id": "tomatenmark",
+            "name": "Tomatenmark",
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 15,
+            "costEur": 0.104
+          },
+          {
+            "id": "hefeflocken",
+            "name": "Hefeflocken",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 14,
+            "costEur": 0.12
+          },
+          {
+            "id": "zitronensaft",
+            "name": "Zitronensaft",
+            "qty100g": 0.15,
+            "grams": 15,
+            "kcal": 4,
+            "costEur": 0.022
+          },
+          {
+            "id": "olivenoel",
+            "name": "Olivenöl",
+            "qty100g": 0.1668,
+            "grams": 16.68,
+            "kcal": 147,
+            "costEur": 0.133
+          },
+          {
+            "id": "dessauer_leitungswasser",
+            "name": "Dessauer Leitungswasser",
+            "qty100g": 40,
+            "grams": 4000,
+            "kcal": 0,
+            "costEur": 0
+          },
+          {
+            "id": "jodiertes_salz",
+            "name": "Jodiertes Salz",
+            "qty100g": 0.0405,
+            "grams": 4.05,
+            "kcal": 0,
+            "costEur": 0.002
+          },
+          {
+            "id": "sonnenblumenkerne",
+            "name": "Sonnenblumenkerne",
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 117,
+            "costEur": 0.07
+          },
+          {
+            "id": "leinoel",
+            "name": "Leinöl",
+            "qty100g": 0.0522,
+            "grams": 5.22,
+            "kcal": 46,
+            "costEur": 0.063
+          },
+          {
+            "id": "kartoffeln_ungeschaelt_gekocht",
+            "name": "Kartoffeln ungeschält gekocht",
+            "qty100g": 1.5,
+            "grams": 150,
+            "kcal": 107,
+            "costEur": 0.225
+          },
+          {
+            "id": "vantastic_minced_soy_sojagranulat",
+            "name": "Vantastic Minced Soy (Sojagranulat)",
+            "qty100g": 0.7775,
+            "grams": 77.75,
+            "kcal": 258,
+            "costEur": 0.358
+          },
+          {
+            "id": "kikkoman_sojasauce",
+            "name": "Kikkoman Sojasauce",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 4,
+            "costEur": 0.03
+          },
+          {
+            "id": "geraeuchertes_paprikapulver",
+            "name": "Geräuchertes Paprikapulver",
+            "qty100g": 0.02,
+            "grams": 2,
+            "kcal": 6,
+            "costEur": 0.04
+          },
+          {
+            "id": "glasnudeln_trocken",
+            "name": "Glasnudeln (trocken)",
+            "qty100g": 0.3978,
+            "grams": 39.78,
+            "kcal": 140,
+            "costEur": 0.159
+          },
+          {
+            "id": "dmbio_paranuss",
+            "name": "dmBio Paranuss",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 28,
+            "costEur": 0.072
+          },
+          {
+            "id": "weizengluten_seitan_fix",
+            "name": "Weizengluten (Seitan-Fix)",
+            "qty100g": 0.2636,
+            "grams": 26.36,
+            "kcal": 100,
+            "costEur": 0.198
+          },
+          {
+            "id": "reisprotein_isolat_80",
+            "name": "Reisprotein-Isolat (80%)",
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 78,
+            "costEur": 0.38
+          },
+          {
+            "id": "algenoel_omega_3_epa_dha_vegan",
+            "name": "Algenöl Omega-3 (EPA+DHA, vegan)",
+            "qty100g": 0.005,
+            "grams": 0.5,
+            "kcal": 5,
+            "costEur": 0.113
+          },
+          {
             "id": "calciumcitrat_pulver_vegan_21_ca",
             "name": "Calciumcitrat Pulver (vegan, 21% Ca)",
-            "qty100g": 0.0025,
-            "grams": 0.25,
+            "qty100g": 0.002,
+            "grams": 0.2,
             "kcal": 0,
-            "costEur": 0.004
+            "costEur": 0.003
           },
           {
             "id": "vegan_basis_kombi_b12_d3_jod_b2_b5_1_stueck",
@@ -7619,10 +11638,18 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "neu_kuerbiskerne",
             "name": "[NEU] Kürbiskerne",
-            "qty100g": 0.197,
-            "grams": 19.7,
-            "kcal": 111,
-            "costEur": 0.158
+            "qty100g": 0.3966,
+            "grams": 39.66,
+            "kcal": 224,
+            "costEur": 0.317
+          },
+          {
+            "id": "neu_weisskohl_roh",
+            "name": "[NEU] Weißkohl roh",
+            "qty100g": 0.6,
+            "grams": 60,
+            "kcal": 19,
+            "costEur": 0.084
           },
           {
             "id": "neu_kakaopulver_schwach_entoelt",
@@ -7878,32 +11905,32 @@ window.TIERS_VEGAN_1500_3000 = {
     },
     {
       "kcal": 1800,
-      "rotation2of3AvgCostEur": 3.63,
-      "rotation6DayCostEur": 21.76,
-      "rotationMonthCostEur": 108.81,
+      "rotation2of3AvgCostEur": 3.8,
+      "rotation6DayCostEur": 22.79,
+      "rotationMonthCostEur": 113.93,
       "rotationAllHardMet": true,
-      "planA_VeganSoySeitan": {
+      "planA1_VeganSoyPasta": {
         "feasible": true,
         "uricLimitUsed": 500,
-        "costEur": 3.46,
+        "costEur": 3.89,
         "kcal": 1800,
-        "proteinG": 115.8,
-        "carbsG": 169.7,
-        "sugarG": 26.4,
+        "proteinG": 115,
+        "carbsG": 170.6,
+        "sugarG": 26.8,
         "fatG": 70,
         "fatPct": 35,
-        "fiberG": 41.1,
+        "fiberG": 37.7,
         "uricMg": 500,
-        "selenUg": 110.8,
+        "selenUg": 118.7,
         "hardMet": "33/33",
         "items": [
           {
             "id": "haferflocken",
             "name": "Haferflocken",
-            "qty100g": 0.8,
-            "grams": 80,
-            "kcal": 283,
-            "costEur": 0.107
+            "qty100g": 0.4819,
+            "grams": 48.19,
+            "kcal": 171,
+            "costEur": 0.065
           },
           {
             "id": "beerenmischung",
@@ -7940,18 +11967,18 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "zwiebeln_gegart",
             "name": "Zwiebeln gegart",
-            "qty100g": 0.4,
-            "grams": 40,
-            "kcal": 12,
-            "costEur": 0.032
+            "qty100g": 0.5,
+            "grams": 50,
+            "kcal": 15,
+            "costEur": 0.04
           },
           {
             "id": "tomatenmark",
             "name": "Tomatenmark",
-            "qty100g": 0.2,
-            "grams": 20,
-            "kcal": 15,
-            "costEur": 0.104
+            "qty100g": 0.3,
+            "grams": 30,
+            "kcal": 22,
+            "costEur": 0.156
           },
           {
             "id": "hefeflocken",
@@ -7972,10 +11999,10 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "olivenoel",
             "name": "Olivenöl",
-            "qty100g": 0.1181,
-            "grams": 11.81,
-            "kcal": 104,
-            "costEur": 0.094
+            "qty100g": 0.0168,
+            "grams": 1.68,
+            "kcal": 15,
+            "costEur": 0.013
           },
           {
             "id": "dessauer_leitungswasser",
@@ -7988,18 +12015,26 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "jodiertes_salz",
             "name": "Jodiertes Salz",
-            "qty100g": 0.0399,
-            "grams": 3.99,
+            "qty100g": 0.0392,
+            "grams": 3.92,
             "kcal": 0,
             "costEur": 0.002
           },
           {
             "id": "sonnenblumenkerne",
             "name": "Sonnenblumenkerne",
-            "qty100g": 0.1227,
-            "grams": 12.27,
-            "kcal": 72,
-            "costEur": 0.043
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 117,
+            "costEur": 0.07
+          },
+          {
+            "id": "spinat_tiefgefroren",
+            "name": "Spinat tiefgefroren",
+            "qty100g": 0.8233,
+            "grams": 82.33,
+            "kcal": 15,
+            "costEur": 0.198
           },
           {
             "id": "leinoel",
@@ -8010,28 +12045,12 @@ window.TIERS_VEGAN_1500_3000 = {
             "costEur": 0.06
           },
           {
-            "id": "teigwaren_spaghetti_allgemein_trocken",
-            "name": "Teigwaren / Spaghetti (allgemein, trocken)",
-            "qty100g": 0.7466,
-            "grams": 74.66,
-            "kcal": 263,
-            "costEur": 0.097
-          },
-          {
-            "id": "kartoffeln_ungeschaelt_gekocht",
-            "name": "Kartoffeln ungeschält gekocht",
-            "qty100g": 1.7173,
-            "grams": 171.73,
-            "kcal": 122,
-            "costEur": 0.258
-          },
-          {
             "id": "vantastic_minced_soy_sojagranulat",
             "name": "Vantastic Minced Soy (Sojagranulat)",
-            "qty100g": 0.7,
-            "grams": 70,
-            "kcal": 232,
-            "costEur": 0.322
+            "qty100g": 0.7608,
+            "grams": 76.08,
+            "kcal": 253,
+            "costEur": 0.35
           },
           {
             "id": "kikkoman_sojasauce",
@@ -8048,6 +12067,14 @@ window.TIERS_VEGAN_1500_3000 = {
             "grams": 2,
             "kcal": 6,
             "costEur": 0.04
+          },
+          {
+            "id": "glasnudeln_trocken",
+            "name": "Glasnudeln (trocken)",
+            "qty100g": 1.0524,
+            "grams": 105.24,
+            "kcal": 369,
+            "costEur": 0.421
           },
           {
             "id": "dmbio_paranuss",
@@ -8082,12 +12109,229 @@ window.TIERS_VEGAN_1500_3000 = {
             "costEur": 0.113
           },
           {
+            "id": "vegan_basis_kombi_b12_d3_jod_b2_b5_1_stueck",
+            "name": "Vegan-Basis-Kombi (B12/D3/Jod/B2/B5, 1 Stück)",
+            "qty100g": 1,
+            "grams": 1,
+            "kcal": 0,
+            "costEur": 0.15
+          },
+          {
+            "id": "neu_kuerbiskerne",
+            "name": "[NEU] Kürbiskerne",
+            "qty100g": 0.4435,
+            "grams": 44.35,
+            "kcal": 251,
+            "costEur": 0.355
+          },
+          {
+            "id": "neu_kakaopulver_schwach_entoelt",
+            "name": "[NEU] Kakaopulver schwach entölt",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 18,
+            "costEur": 0.043
+          }
+        ]
+      },
+      "planA2_VeganSoyKartoffel": {
+        "feasible": true,
+        "uricLimitUsed": 500,
+        "costEur": 3.54,
+        "kcal": 1800,
+        "proteinG": 115,
+        "carbsG": 169.8,
+        "sugarG": 26.1,
+        "fatG": 70,
+        "fatPct": 35,
+        "fiberG": 38.9,
+        "uricMg": 500,
+        "selenUg": 116.7,
+        "hardMet": "33/33",
+        "items": [
+          {
+            "id": "haferflocken",
+            "name": "Haferflocken",
+            "qty100g": 0.8,
+            "grams": 80,
+            "kcal": 283,
+            "costEur": 0.107
+          },
+          {
+            "id": "beerenmischung",
+            "name": "Beerenmischung",
+            "qty100g": 1,
+            "grams": 100,
+            "kcal": 44,
+            "costEur": 0.48
+          },
+          {
+            "id": "walnuesse",
+            "name": "Walnüsse",
+            "qty100g": 0.032,
+            "grams": 3.2,
+            "kcal": 23,
+            "costEur": 0.029
+          },
+          {
+            "id": "karotte_gekocht",
+            "name": "Karotte gekocht",
+            "qty100g": 0.5,
+            "grams": 50,
+            "kcal": 9,
+            "costEur": 0.1
+          },
+          {
+            "id": "zwiebeln_gegart",
+            "name": "Zwiebeln gegart",
+            "qty100g": 0.4,
+            "grams": 40,
+            "kcal": 12,
+            "costEur": 0.032
+          },
+          {
+            "id": "tomatenmark",
+            "name": "Tomatenmark",
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 15,
+            "costEur": 0.104
+          },
+          {
+            "id": "hefeflocken",
+            "name": "Hefeflocken",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 14,
+            "costEur": 0.12
+          },
+          {
+            "id": "zitronensaft",
+            "name": "Zitronensaft",
+            "qty100g": 0.15,
+            "grams": 15,
+            "kcal": 4,
+            "costEur": 0.022
+          },
+          {
+            "id": "olivenoel",
+            "name": "Olivenöl",
+            "qty100g": 0.2131,
+            "grams": 21.31,
+            "kcal": 188,
+            "costEur": 0.171
+          },
+          {
+            "id": "dessauer_leitungswasser",
+            "name": "Dessauer Leitungswasser",
+            "qty100g": 40,
+            "grams": 4000,
+            "kcal": 0,
+            "costEur": 0
+          },
+          {
+            "id": "jodiertes_salz",
+            "name": "Jodiertes Salz",
+            "qty100g": 0.0404,
+            "grams": 4.04,
+            "kcal": 0,
+            "costEur": 0.002
+          },
+          {
+            "id": "sonnenblumenkerne",
+            "name": "Sonnenblumenkerne",
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 117,
+            "costEur": 0.07
+          },
+          {
+            "id": "leinoel",
+            "name": "Leinöl",
+            "qty100g": 0.052,
+            "grams": 5.2,
+            "kcal": 46,
+            "costEur": 0.062
+          },
+          {
+            "id": "kartoffeln_ungeschaelt_gekocht",
+            "name": "Kartoffeln ungeschält gekocht",
+            "qty100g": 1.5,
+            "grams": 150,
+            "kcal": 107,
+            "costEur": 0.225
+          },
+          {
+            "id": "vantastic_minced_soy_sojagranulat",
+            "name": "Vantastic Minced Soy (Sojagranulat)",
+            "qty100g": 0.7809,
+            "grams": 78.09,
+            "kcal": 259,
+            "costEur": 0.359
+          },
+          {
+            "id": "kikkoman_sojasauce",
+            "name": "Kikkoman Sojasauce",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 4,
+            "costEur": 0.03
+          },
+          {
+            "id": "geraeuchertes_paprikapulver",
+            "name": "Geräuchertes Paprikapulver",
+            "qty100g": 0.02,
+            "grams": 2,
+            "kcal": 6,
+            "costEur": 0.04
+          },
+          {
+            "id": "glasnudeln_trocken",
+            "name": "Glasnudeln (trocken)",
+            "qty100g": 0.5851,
+            "grams": 58.51,
+            "kcal": 205,
+            "costEur": 0.234
+          },
+          {
+            "id": "dmbio_paranuss",
+            "name": "dmBio Paranuss",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 28,
+            "costEur": 0.072
+          },
+          {
+            "id": "weizengluten_seitan_fix",
+            "name": "Weizengluten (Seitan-Fix)",
+            "qty100g": 0.268,
+            "grams": 26.8,
+            "kcal": 101,
+            "costEur": 0.201
+          },
+          {
+            "id": "reisprotein_isolat_80",
+            "name": "Reisprotein-Isolat (80%)",
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 78,
+            "costEur": 0.38
+          },
+          {
+            "id": "algenoel_omega_3_epa_dha_vegan",
+            "name": "Algenöl Omega-3 (EPA+DHA, vegan)",
+            "qty100g": 0.005,
+            "grams": 0.5,
+            "kcal": 5,
+            "costEur": 0.113
+          },
+          {
             "id": "calciumcitrat_pulver_vegan_21_ca",
             "name": "Calciumcitrat Pulver (vegan, 21% Ca)",
-            "qty100g": 0.0025,
-            "grams": 0.25,
+            "qty100g": 0.0017,
+            "grams": 0.17,
             "kcal": 0,
-            "costEur": 0.004
+            "costEur": 0.003
           },
           {
             "id": "vegan_basis_kombi_b12_d3_jod_b2_b5_1_stueck",
@@ -8100,10 +12344,18 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "neu_kuerbiskerne",
             "name": "[NEU] Kürbiskerne",
-            "qty100g": 0.2191,
-            "grams": 21.91,
-            "kcal": 124,
-            "costEur": 0.175
+            "qty100g": 0.3815,
+            "grams": 38.15,
+            "kcal": 216,
+            "costEur": 0.305
+          },
+          {
+            "id": "neu_weisskohl_roh",
+            "name": "[NEU] Weißkohl roh",
+            "qty100g": 0.6,
+            "grams": 60,
+            "kcal": 19,
+            "costEur": 0.084
           },
           {
             "id": "neu_kakaopulver_schwach_entoelt",
@@ -8359,32 +12611,32 @@ window.TIERS_VEGAN_1500_3000 = {
     },
     {
       "kcal": 1900,
-      "rotation2of3AvgCostEur": 3.73,
-      "rotation6DayCostEur": 22.35,
-      "rotationMonthCostEur": 111.77,
+      "rotation2of3AvgCostEur": 3.9,
+      "rotation6DayCostEur": 23.4,
+      "rotationMonthCostEur": 116.99,
       "rotationAllHardMet": true,
-      "planA_VeganSoySeitan": {
+      "planA1_VeganSoyPasta": {
         "feasible": true,
         "uricLimitUsed": 500,
-        "costEur": 3.55,
+        "costEur": 3.99,
         "kcal": 1900,
-        "proteinG": 116.9,
-        "carbsG": 184.8,
-        "sugarG": 26.3,
+        "proteinG": 115,
+        "carbsG": 186.8,
+        "sugarG": 26.8,
         "fatG": 73.9,
         "fatPct": 35,
-        "fiberG": 41.5,
+        "fiberG": 37.6,
         "uricMg": 500,
-        "selenUg": 108.4,
+        "selenUg": 120,
         "hardMet": "33/33",
         "items": [
           {
             "id": "haferflocken",
             "name": "Haferflocken",
-            "qty100g": 0.8,
-            "grams": 80,
-            "kcal": 283,
-            "costEur": 0.107
+            "qty100g": 0.4709,
+            "grams": 47.09,
+            "kcal": 167,
+            "costEur": 0.063
           },
           {
             "id": "beerenmischung",
@@ -8421,18 +12673,18 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "zwiebeln_gegart",
             "name": "Zwiebeln gegart",
-            "qty100g": 0.4,
-            "grams": 40,
-            "kcal": 12,
-            "costEur": 0.032
+            "qty100g": 0.5,
+            "grams": 50,
+            "kcal": 15,
+            "costEur": 0.04
           },
           {
             "id": "tomatenmark",
             "name": "Tomatenmark",
-            "qty100g": 0.2,
-            "grams": 20,
-            "kcal": 15,
-            "costEur": 0.104
+            "qty100g": 0.3,
+            "grams": 30,
+            "kcal": 22,
+            "costEur": 0.156
           },
           {
             "id": "hefeflocken",
@@ -8453,10 +12705,10 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "olivenoel",
             "name": "Olivenöl",
-            "qty100g": 0.1784,
-            "grams": 17.84,
-            "kcal": 157,
-            "costEur": 0.143
+            "qty100g": 0.0612,
+            "grams": 6.12,
+            "kcal": 54,
+            "costEur": 0.049
           },
           {
             "id": "dessauer_leitungswasser",
@@ -8469,18 +12721,26 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "jodiertes_salz",
             "name": "Jodiertes Salz",
-            "qty100g": 0.0397,
-            "grams": 3.97,
+            "qty100g": 0.0393,
+            "grams": 3.93,
             "kcal": 0,
             "costEur": 0.002
           },
           {
             "id": "sonnenblumenkerne",
             "name": "Sonnenblumenkerne",
-            "qty100g": 0.05,
-            "grams": 5,
-            "kcal": 29,
-            "costEur": 0.018
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 117,
+            "costEur": 0.07
+          },
+          {
+            "id": "spinat_tiefgefroren",
+            "name": "Spinat tiefgefroren",
+            "qty100g": 0.7968,
+            "grams": 79.68,
+            "kcal": 14,
+            "costEur": 0.191
           },
           {
             "id": "leinoel",
@@ -8491,28 +12751,12 @@ window.TIERS_VEGAN_1500_3000 = {
             "costEur": 0.06
           },
           {
-            "id": "teigwaren_spaghetti_allgemein_trocken",
-            "name": "Teigwaren / Spaghetti (allgemein, trocken)",
-            "qty100g": 0.8753,
-            "grams": 87.53,
-            "kcal": 308,
-            "costEur": 0.114
-          },
-          {
-            "id": "kartoffeln_ungeschaelt_gekocht",
-            "name": "Kartoffeln ungeschält gekocht",
-            "qty100g": 1.7668,
-            "grams": 176.68,
-            "kcal": 125,
-            "costEur": 0.265
-          },
-          {
             "id": "vantastic_minced_soy_sojagranulat",
             "name": "Vantastic Minced Soy (Sojagranulat)",
-            "qty100g": 0.7,
-            "grams": 70,
-            "kcal": 232,
-            "costEur": 0.322
+            "qty100g": 0.7724,
+            "grams": 77.24,
+            "kcal": 256,
+            "costEur": 0.355
           },
           {
             "id": "kikkoman_sojasauce",
@@ -8533,10 +12777,10 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "glasnudeln_trocken",
             "name": "Glasnudeln (trocken)",
-            "qty100g": 0.0733,
-            "grams": 7.33,
-            "kcal": 26,
-            "costEur": 0.029
+            "qty100g": 1.2449,
+            "grams": 124.49,
+            "kcal": 437,
+            "costEur": 0.498
           },
           {
             "id": "dmbio_paranuss",
@@ -8571,12 +12815,229 @@ window.TIERS_VEGAN_1500_3000 = {
             "costEur": 0.113
           },
           {
+            "id": "vegan_basis_kombi_b12_d3_jod_b2_b5_1_stueck",
+            "name": "Vegan-Basis-Kombi (B12/D3/Jod/B2/B5, 1 Stück)",
+            "qty100g": 1,
+            "grams": 1,
+            "kcal": 0,
+            "costEur": 0.15
+          },
+          {
+            "id": "neu_kuerbiskerne",
+            "name": "[NEU] Kürbiskerne",
+            "qty100g": 0.4325,
+            "grams": 43.25,
+            "kcal": 244,
+            "costEur": 0.346
+          },
+          {
+            "id": "neu_kakaopulver_schwach_entoelt",
+            "name": "[NEU] Kakaopulver schwach entölt",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 18,
+            "costEur": 0.043
+          }
+        ]
+      },
+      "planA2_VeganSoyKartoffel": {
+        "feasible": true,
+        "uricLimitUsed": 500,
+        "costEur": 3.64,
+        "kcal": 1900,
+        "proteinG": 115,
+        "carbsG": 186,
+        "sugarG": 26.1,
+        "fatG": 73.9,
+        "fatPct": 35,
+        "fiberG": 38.9,
+        "uricMg": 500,
+        "selenUg": 118.1,
+        "hardMet": "33/33",
+        "items": [
+          {
+            "id": "haferflocken",
+            "name": "Haferflocken",
+            "qty100g": 0.8,
+            "grams": 80,
+            "kcal": 283,
+            "costEur": 0.107
+          },
+          {
+            "id": "beerenmischung",
+            "name": "Beerenmischung",
+            "qty100g": 1,
+            "grams": 100,
+            "kcal": 44,
+            "costEur": 0.48
+          },
+          {
+            "id": "walnuesse",
+            "name": "Walnüsse",
+            "qty100g": 0.0311,
+            "grams": 3.11,
+            "kcal": 22,
+            "costEur": 0.028
+          },
+          {
+            "id": "karotte_gekocht",
+            "name": "Karotte gekocht",
+            "qty100g": 0.5,
+            "grams": 50,
+            "kcal": 9,
+            "costEur": 0.1
+          },
+          {
+            "id": "zwiebeln_gegart",
+            "name": "Zwiebeln gegart",
+            "qty100g": 0.4,
+            "grams": 40,
+            "kcal": 12,
+            "costEur": 0.032
+          },
+          {
+            "id": "tomatenmark",
+            "name": "Tomatenmark",
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 15,
+            "costEur": 0.104
+          },
+          {
+            "id": "hefeflocken",
+            "name": "Hefeflocken",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 14,
+            "costEur": 0.12
+          },
+          {
+            "id": "zitronensaft",
+            "name": "Zitronensaft",
+            "qty100g": 0.15,
+            "grams": 15,
+            "kcal": 4,
+            "costEur": 0.022
+          },
+          {
+            "id": "olivenoel",
+            "name": "Olivenöl",
+            "qty100g": 0.2595,
+            "grams": 25.95,
+            "kcal": 229,
+            "costEur": 0.208
+          },
+          {
+            "id": "dessauer_leitungswasser",
+            "name": "Dessauer Leitungswasser",
+            "qty100g": 40,
+            "grams": 4000,
+            "kcal": 0,
+            "costEur": 0
+          },
+          {
+            "id": "jodiertes_salz",
+            "name": "Jodiertes Salz",
+            "qty100g": 0.0403,
+            "grams": 4.03,
+            "kcal": 0,
+            "costEur": 0.002
+          },
+          {
+            "id": "sonnenblumenkerne",
+            "name": "Sonnenblumenkerne",
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 117,
+            "costEur": 0.07
+          },
+          {
+            "id": "leinoel",
+            "name": "Leinöl",
+            "qty100g": 0.0518,
+            "grams": 5.18,
+            "kcal": 46,
+            "costEur": 0.062
+          },
+          {
+            "id": "kartoffeln_ungeschaelt_gekocht",
+            "name": "Kartoffeln ungeschält gekocht",
+            "qty100g": 1.5,
+            "grams": 150,
+            "kcal": 107,
+            "costEur": 0.225
+          },
+          {
+            "id": "vantastic_minced_soy_sojagranulat",
+            "name": "Vantastic Minced Soy (Sojagranulat)",
+            "qty100g": 0.7843,
+            "grams": 78.43,
+            "kcal": 260,
+            "costEur": 0.361
+          },
+          {
+            "id": "kikkoman_sojasauce",
+            "name": "Kikkoman Sojasauce",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 4,
+            "costEur": 0.03
+          },
+          {
+            "id": "geraeuchertes_paprikapulver",
+            "name": "Geräuchertes Paprikapulver",
+            "qty100g": 0.02,
+            "grams": 2,
+            "kcal": 6,
+            "costEur": 0.04
+          },
+          {
+            "id": "glasnudeln_trocken",
+            "name": "Glasnudeln (trocken)",
+            "qty100g": 0.7723,
+            "grams": 77.23,
+            "kcal": 271,
+            "costEur": 0.309
+          },
+          {
+            "id": "dmbio_paranuss",
+            "name": "dmBio Paranuss",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 28,
+            "costEur": 0.072
+          },
+          {
+            "id": "weizengluten_seitan_fix",
+            "name": "Weizengluten (Seitan-Fix)",
+            "qty100g": 0.2723,
+            "grams": 27.23,
+            "kcal": 103,
+            "costEur": 0.204
+          },
+          {
+            "id": "reisprotein_isolat_80",
+            "name": "Reisprotein-Isolat (80%)",
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 78,
+            "costEur": 0.38
+          },
+          {
+            "id": "algenoel_omega_3_epa_dha_vegan",
+            "name": "Algenöl Omega-3 (EPA+DHA, vegan)",
+            "qty100g": 0.005,
+            "grams": 0.5,
+            "kcal": 5,
+            "costEur": 0.113
+          },
+          {
             "id": "calciumcitrat_pulver_vegan_21_ca",
             "name": "Calciumcitrat Pulver (vegan, 21% Ca)",
-            "qty100g": 0.0025,
-            "grams": 0.25,
+            "qty100g": 0.0014,
+            "grams": 0.14,
             "kcal": 0,
-            "costEur": 0.004
+            "costEur": 0.003
           },
           {
             "id": "vegan_basis_kombi_b12_d3_jod_b2_b5_1_stueck",
@@ -8589,10 +13050,18 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "neu_kuerbiskerne",
             "name": "[NEU] Kürbiskerne",
-            "qty100g": 0.2452,
-            "grams": 24.52,
-            "kcal": 139,
-            "costEur": 0.196
+            "qty100g": 0.3664,
+            "grams": 36.64,
+            "kcal": 207,
+            "costEur": 0.293
+          },
+          {
+            "id": "neu_weisskohl_roh",
+            "name": "[NEU] Weißkohl roh",
+            "qty100g": 0.6,
+            "grams": 60,
+            "kcal": 19,
+            "costEur": 0.084
           },
           {
             "id": "neu_kakaopulver_schwach_entoelt",
@@ -8848,32 +13317,32 @@ window.TIERS_VEGAN_1500_3000 = {
     },
     {
       "kcal": 2000,
-      "rotation2of3AvgCostEur": 3.82,
-      "rotation6DayCostEur": 22.95,
-      "rotationMonthCostEur": 114.74,
+      "rotation2of3AvgCostEur": 4,
+      "rotation6DayCostEur": 24.01,
+      "rotationMonthCostEur": 120.06,
       "rotationAllHardMet": true,
-      "planA_VeganSoySeitan": {
+      "planA1_VeganSoyPasta": {
         "feasible": true,
         "uricLimitUsed": 500,
-        "costEur": 3.65,
+        "costEur": 4.09,
         "kcal": 2000,
-        "proteinG": 116.5,
-        "carbsG": 201.3,
-        "sugarG": 26.3,
+        "proteinG": 115,
+        "carbsG": 202.9,
+        "sugarG": 26.9,
         "fatG": 77.8,
         "fatPct": 35,
-        "fiberG": 41.6,
+        "fiberG": 37.6,
         "uricMg": 500,
-        "selenUg": 109.6,
+        "selenUg": 121.3,
         "hardMet": "33/33",
         "items": [
           {
             "id": "haferflocken",
             "name": "Haferflocken",
-            "qty100g": 0.8,
-            "grams": 80,
-            "kcal": 283,
-            "costEur": 0.107
+            "qty100g": 0.46,
+            "grams": 46,
+            "kcal": 163,
+            "costEur": 0.062
           },
           {
             "id": "beerenmischung",
@@ -8910,18 +13379,18 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "zwiebeln_gegart",
             "name": "Zwiebeln gegart",
-            "qty100g": 0.4,
-            "grams": 40,
-            "kcal": 12,
-            "costEur": 0.032
+            "qty100g": 0.5,
+            "grams": 50,
+            "kcal": 15,
+            "costEur": 0.04
           },
           {
             "id": "tomatenmark",
             "name": "Tomatenmark",
-            "qty100g": 0.2,
-            "grams": 20,
-            "kcal": 15,
-            "costEur": 0.104
+            "qty100g": 0.3,
+            "grams": 30,
+            "kcal": 22,
+            "costEur": 0.156
           },
           {
             "id": "hefeflocken",
@@ -8942,10 +13411,10 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "olivenoel",
             "name": "Olivenöl",
-            "qty100g": 0.2247,
-            "grams": 22.47,
-            "kcal": 198,
-            "costEur": 0.18
+            "qty100g": 0.1057,
+            "grams": 10.57,
+            "kcal": 93,
+            "costEur": 0.085
           },
           {
             "id": "dessauer_leitungswasser",
@@ -8958,18 +13427,26 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "jodiertes_salz",
             "name": "Jodiertes Salz",
-            "qty100g": 0.0396,
-            "grams": 3.96,
+            "qty100g": 0.0393,
+            "grams": 3.93,
             "kcal": 0,
             "costEur": 0.002
           },
           {
             "id": "sonnenblumenkerne",
             "name": "Sonnenblumenkerne",
-            "qty100g": 0.05,
-            "grams": 5,
-            "kcal": 29,
-            "costEur": 0.018
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 117,
+            "costEur": 0.07
+          },
+          {
+            "id": "spinat_tiefgefroren",
+            "name": "Spinat tiefgefroren",
+            "qty100g": 0.7704,
+            "grams": 77.04,
+            "kcal": 14,
+            "costEur": 0.185
           },
           {
             "id": "leinoel",
@@ -8980,28 +13457,12 @@ window.TIERS_VEGAN_1500_3000 = {
             "costEur": 0.06
           },
           {
-            "id": "teigwaren_spaghetti_allgemein_trocken",
-            "name": "Teigwaren / Spaghetti (allgemein, trocken)",
-            "qty100g": 0.8932,
-            "grams": 89.32,
-            "kcal": 314,
-            "costEur": 0.116
-          },
-          {
-            "id": "kartoffeln_ungeschaelt_gekocht",
-            "name": "Kartoffeln ungeschält gekocht",
-            "qty100g": 1.7799,
-            "grams": 177.99,
-            "kcal": 126,
-            "costEur": 0.267
-          },
-          {
             "id": "vantastic_minced_soy_sojagranulat",
             "name": "Vantastic Minced Soy (Sojagranulat)",
-            "qty100g": 0.7,
-            "grams": 70,
-            "kcal": 232,
-            "costEur": 0.322
+            "qty100g": 0.784,
+            "grams": 78.4,
+            "kcal": 260,
+            "costEur": 0.361
           },
           {
             "id": "kikkoman_sojasauce",
@@ -9022,10 +13483,10 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "glasnudeln_trocken",
             "name": "Glasnudeln (trocken)",
-            "qty100g": 0.2499,
-            "grams": 24.99,
-            "kcal": 88,
-            "costEur": 0.1
+            "qty100g": 1.4373,
+            "grams": 143.73,
+            "kcal": 505,
+            "costEur": 0.575
           },
           {
             "id": "dmbio_paranuss",
@@ -9060,12 +13521,229 @@ window.TIERS_VEGAN_1500_3000 = {
             "costEur": 0.113
           },
           {
+            "id": "vegan_basis_kombi_b12_d3_jod_b2_b5_1_stueck",
+            "name": "Vegan-Basis-Kombi (B12/D3/Jod/B2/B5, 1 Stück)",
+            "qty100g": 1,
+            "grams": 1,
+            "kcal": 0,
+            "costEur": 0.15
+          },
+          {
+            "id": "neu_kuerbiskerne",
+            "name": "[NEU] Kürbiskerne",
+            "qty100g": 0.4215,
+            "grams": 42.15,
+            "kcal": 238,
+            "costEur": 0.337
+          },
+          {
+            "id": "neu_kakaopulver_schwach_entoelt",
+            "name": "[NEU] Kakaopulver schwach entölt",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 18,
+            "costEur": 0.043
+          }
+        ]
+      },
+      "planA2_VeganSoyKartoffel": {
+        "feasible": true,
+        "uricLimitUsed": 500,
+        "costEur": 3.74,
+        "kcal": 2000,
+        "proteinG": 115,
+        "carbsG": 202.2,
+        "sugarG": 26.1,
+        "fatG": 77.8,
+        "fatPct": 35,
+        "fiberG": 38.9,
+        "uricMg": 500,
+        "selenUg": 119.5,
+        "hardMet": "33/33",
+        "items": [
+          {
+            "id": "haferflocken",
+            "name": "Haferflocken",
+            "qty100g": 0.8,
+            "grams": 80,
+            "kcal": 283,
+            "costEur": 0.107
+          },
+          {
+            "id": "beerenmischung",
+            "name": "Beerenmischung",
+            "qty100g": 1,
+            "grams": 100,
+            "kcal": 44,
+            "costEur": 0.48
+          },
+          {
+            "id": "walnuesse",
+            "name": "Walnüsse",
+            "qty100g": 0.0302,
+            "grams": 3.02,
+            "kcal": 22,
+            "costEur": 0.027
+          },
+          {
+            "id": "karotte_gekocht",
+            "name": "Karotte gekocht",
+            "qty100g": 0.5,
+            "grams": 50,
+            "kcal": 9,
+            "costEur": 0.1
+          },
+          {
+            "id": "zwiebeln_gegart",
+            "name": "Zwiebeln gegart",
+            "qty100g": 0.4,
+            "grams": 40,
+            "kcal": 12,
+            "costEur": 0.032
+          },
+          {
+            "id": "tomatenmark",
+            "name": "Tomatenmark",
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 15,
+            "costEur": 0.104
+          },
+          {
+            "id": "hefeflocken",
+            "name": "Hefeflocken",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 14,
+            "costEur": 0.12
+          },
+          {
+            "id": "zitronensaft",
+            "name": "Zitronensaft",
+            "qty100g": 0.15,
+            "grams": 15,
+            "kcal": 4,
+            "costEur": 0.022
+          },
+          {
+            "id": "olivenoel",
+            "name": "Olivenöl",
+            "qty100g": 0.3059,
+            "grams": 30.59,
+            "kcal": 269,
+            "costEur": 0.245
+          },
+          {
+            "id": "dessauer_leitungswasser",
+            "name": "Dessauer Leitungswasser",
+            "qty100g": 40,
+            "grams": 4000,
+            "kcal": 0,
+            "costEur": 0
+          },
+          {
+            "id": "jodiertes_salz",
+            "name": "Jodiertes Salz",
+            "qty100g": 0.0402,
+            "grams": 4.02,
+            "kcal": 0,
+            "costEur": 0.002
+          },
+          {
+            "id": "sonnenblumenkerne",
+            "name": "Sonnenblumenkerne",
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 117,
+            "costEur": 0.07
+          },
+          {
+            "id": "leinoel",
+            "name": "Leinöl",
+            "qty100g": 0.0516,
+            "grams": 5.16,
+            "kcal": 46,
+            "costEur": 0.062
+          },
+          {
+            "id": "kartoffeln_ungeschaelt_gekocht",
+            "name": "Kartoffeln ungeschält gekocht",
+            "qty100g": 1.5,
+            "grams": 150,
+            "kcal": 107,
+            "costEur": 0.225
+          },
+          {
+            "id": "vantastic_minced_soy_sojagranulat",
+            "name": "Vantastic Minced Soy (Sojagranulat)",
+            "qty100g": 0.7877,
+            "grams": 78.77,
+            "kcal": 262,
+            "costEur": 0.362
+          },
+          {
+            "id": "kikkoman_sojasauce",
+            "name": "Kikkoman Sojasauce",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 4,
+            "costEur": 0.03
+          },
+          {
+            "id": "geraeuchertes_paprikapulver",
+            "name": "Geräuchertes Paprikapulver",
+            "qty100g": 0.02,
+            "grams": 2,
+            "kcal": 6,
+            "costEur": 0.04
+          },
+          {
+            "id": "glasnudeln_trocken",
+            "name": "Glasnudeln (trocken)",
+            "qty100g": 0.9596,
+            "grams": 95.96,
+            "kcal": 337,
+            "costEur": 0.384
+          },
+          {
+            "id": "dmbio_paranuss",
+            "name": "dmBio Paranuss",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 28,
+            "costEur": 0.072
+          },
+          {
+            "id": "weizengluten_seitan_fix",
+            "name": "Weizengluten (Seitan-Fix)",
+            "qty100g": 0.2766,
+            "grams": 27.66,
+            "kcal": 105,
+            "costEur": 0.207
+          },
+          {
+            "id": "reisprotein_isolat_80",
+            "name": "Reisprotein-Isolat (80%)",
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 78,
+            "costEur": 0.38
+          },
+          {
+            "id": "algenoel_omega_3_epa_dha_vegan",
+            "name": "Algenöl Omega-3 (EPA+DHA, vegan)",
+            "qty100g": 0.005,
+            "grams": 0.5,
+            "kcal": 5,
+            "costEur": 0.113
+          },
+          {
             "id": "calciumcitrat_pulver_vegan_21_ca",
             "name": "Calciumcitrat Pulver (vegan, 21% Ca)",
-            "qty100g": 0.0023,
-            "grams": 0.23,
+            "qty100g": 0.0012,
+            "grams": 0.12,
             "kcal": 0,
-            "costEur": 0.004
+            "costEur": 0.002
           },
           {
             "id": "vegan_basis_kombi_b12_d3_jod_b2_b5_1_stueck",
@@ -9078,10 +13756,18 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "neu_kuerbiskerne",
             "name": "[NEU] Kürbiskerne",
-            "qty100g": 0.2275,
-            "grams": 22.75,
-            "kcal": 129,
-            "costEur": 0.182
+            "qty100g": 0.3513,
+            "grams": 35.13,
+            "kcal": 199,
+            "costEur": 0.281
+          },
+          {
+            "id": "neu_weisskohl_roh",
+            "name": "[NEU] Weißkohl roh",
+            "qty100g": 0.6,
+            "grams": 60,
+            "kcal": 19,
+            "costEur": 0.084
           },
           {
             "id": "neu_kakaopulver_schwach_entoelt",
@@ -9337,32 +14023,32 @@ window.TIERS_VEGAN_1500_3000 = {
     },
     {
       "kcal": 2100,
-      "rotation2of3AvgCostEur": 3.92,
-      "rotation6DayCostEur": 23.54,
-      "rotationMonthCostEur": 117.7,
+      "rotation2of3AvgCostEur": 4.1,
+      "rotation6DayCostEur": 24.62,
+      "rotationMonthCostEur": 123.12,
       "rotationAllHardMet": true,
-      "planA_VeganSoySeitan": {
+      "planA1_VeganSoyPasta": {
         "feasible": true,
         "uricLimitUsed": 500,
-        "costEur": 3.75,
+        "costEur": 4.19,
         "kcal": 2100,
-        "proteinG": 116.2,
-        "carbsG": 217.9,
-        "sugarG": 26.4,
+        "proteinG": 115,
+        "carbsG": 219.1,
+        "sugarG": 27,
         "fatG": 81.7,
         "fatPct": 35,
-        "fiberG": 41.6,
+        "fiberG": 37.5,
         "uricMg": 500,
-        "selenUg": 110.9,
+        "selenUg": 122.5,
         "hardMet": "33/33",
         "items": [
           {
             "id": "haferflocken",
             "name": "Haferflocken",
-            "qty100g": 0.8,
-            "grams": 80,
-            "kcal": 283,
-            "costEur": 0.107
+            "qty100g": 0.449,
+            "grams": 44.9,
+            "kcal": 159,
+            "costEur": 0.06
           },
           {
             "id": "beerenmischung",
@@ -9399,18 +14085,18 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "zwiebeln_gegart",
             "name": "Zwiebeln gegart",
-            "qty100g": 0.4,
-            "grams": 40,
-            "kcal": 12,
-            "costEur": 0.032
+            "qty100g": 0.5,
+            "grams": 50,
+            "kcal": 15,
+            "costEur": 0.04
           },
           {
             "id": "tomatenmark",
             "name": "Tomatenmark",
-            "qty100g": 0.2,
-            "grams": 20,
-            "kcal": 15,
-            "costEur": 0.104
+            "qty100g": 0.3,
+            "grams": 30,
+            "kcal": 22,
+            "costEur": 0.156
           },
           {
             "id": "hefeflocken",
@@ -9431,10 +14117,10 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "olivenoel",
             "name": "Olivenöl",
-            "qty100g": 0.271,
-            "grams": 27.1,
-            "kcal": 239,
-            "costEur": 0.217
+            "qty100g": 0.1502,
+            "grams": 15.02,
+            "kcal": 132,
+            "costEur": 0.12
           },
           {
             "id": "dessauer_leitungswasser",
@@ -9455,10 +14141,18 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "sonnenblumenkerne",
             "name": "Sonnenblumenkerne",
-            "qty100g": 0.05,
-            "grams": 5,
-            "kcal": 29,
-            "costEur": 0.018
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 117,
+            "costEur": 0.07
+          },
+          {
+            "id": "spinat_tiefgefroren",
+            "name": "Spinat tiefgefroren",
+            "qty100g": 0.7439,
+            "grams": 74.39,
+            "kcal": 13,
+            "costEur": 0.179
           },
           {
             "id": "leinoel",
@@ -9469,28 +14163,12 @@ window.TIERS_VEGAN_1500_3000 = {
             "costEur": 0.06
           },
           {
-            "id": "teigwaren_spaghetti_allgemein_trocken",
-            "name": "Teigwaren / Spaghetti (allgemein, trocken)",
-            "qty100g": 0.9111,
-            "grams": 91.11,
-            "kcal": 321,
-            "costEur": 0.118
-          },
-          {
-            "id": "kartoffeln_ungeschaelt_gekocht",
-            "name": "Kartoffeln ungeschält gekocht",
-            "qty100g": 1.7931,
-            "grams": 179.31,
-            "kcal": 127,
-            "costEur": 0.269
-          },
-          {
             "id": "vantastic_minced_soy_sojagranulat",
             "name": "Vantastic Minced Soy (Sojagranulat)",
-            "qty100g": 0.7,
-            "grams": 70,
-            "kcal": 232,
-            "costEur": 0.322
+            "qty100g": 0.7956,
+            "grams": 79.56,
+            "kcal": 264,
+            "costEur": 0.366
           },
           {
             "id": "kikkoman_sojasauce",
@@ -9511,10 +14189,10 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "glasnudeln_trocken",
             "name": "Glasnudeln (trocken)",
-            "qty100g": 0.4265,
-            "grams": 42.65,
-            "kcal": 150,
-            "costEur": 0.171
+            "qty100g": 1.6298,
+            "grams": 162.98,
+            "kcal": 572,
+            "costEur": 0.652
           },
           {
             "id": "dmbio_paranuss",
@@ -9549,12 +14227,229 @@ window.TIERS_VEGAN_1500_3000 = {
             "costEur": 0.113
           },
           {
+            "id": "vegan_basis_kombi_b12_d3_jod_b2_b5_1_stueck",
+            "name": "Vegan-Basis-Kombi (B12/D3/Jod/B2/B5, 1 Stück)",
+            "qty100g": 1,
+            "grams": 1,
+            "kcal": 0,
+            "costEur": 0.15
+          },
+          {
+            "id": "neu_kuerbiskerne",
+            "name": "[NEU] Kürbiskerne",
+            "qty100g": 0.4105,
+            "grams": 41.05,
+            "kcal": 232,
+            "costEur": 0.328
+          },
+          {
+            "id": "neu_kakaopulver_schwach_entoelt",
+            "name": "[NEU] Kakaopulver schwach entölt",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 18,
+            "costEur": 0.043
+          }
+        ]
+      },
+      "planA2_VeganSoyKartoffel": {
+        "feasible": true,
+        "uricLimitUsed": 500,
+        "costEur": 3.85,
+        "kcal": 2100,
+        "proteinG": 115,
+        "carbsG": 218.5,
+        "sugarG": 26.1,
+        "fatG": 81.7,
+        "fatPct": 35,
+        "fiberG": 38.9,
+        "uricMg": 500,
+        "selenUg": 121,
+        "hardMet": "33/33",
+        "items": [
+          {
+            "id": "haferflocken",
+            "name": "Haferflocken",
+            "qty100g": 0.8,
+            "grams": 80,
+            "kcal": 283,
+            "costEur": 0.107
+          },
+          {
+            "id": "beerenmischung",
+            "name": "Beerenmischung",
+            "qty100g": 1,
+            "grams": 100,
+            "kcal": 44,
+            "costEur": 0.48
+          },
+          {
+            "id": "walnuesse",
+            "name": "Walnüsse",
+            "qty100g": 0.0292,
+            "grams": 2.92,
+            "kcal": 21,
+            "costEur": 0.026
+          },
+          {
+            "id": "karotte_gekocht",
+            "name": "Karotte gekocht",
+            "qty100g": 0.5,
+            "grams": 50,
+            "kcal": 9,
+            "costEur": 0.1
+          },
+          {
+            "id": "zwiebeln_gegart",
+            "name": "Zwiebeln gegart",
+            "qty100g": 0.4,
+            "grams": 40,
+            "kcal": 12,
+            "costEur": 0.032
+          },
+          {
+            "id": "tomatenmark",
+            "name": "Tomatenmark",
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 15,
+            "costEur": 0.104
+          },
+          {
+            "id": "hefeflocken",
+            "name": "Hefeflocken",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 14,
+            "costEur": 0.12
+          },
+          {
+            "id": "zitronensaft",
+            "name": "Zitronensaft",
+            "qty100g": 0.15,
+            "grams": 15,
+            "kcal": 4,
+            "costEur": 0.022
+          },
+          {
+            "id": "olivenoel",
+            "name": "Olivenöl",
+            "qty100g": 0.3523,
+            "grams": 35.23,
+            "kcal": 310,
+            "costEur": 0.282
+          },
+          {
+            "id": "dessauer_leitungswasser",
+            "name": "Dessauer Leitungswasser",
+            "qty100g": 40,
+            "grams": 4000,
+            "kcal": 0,
+            "costEur": 0
+          },
+          {
+            "id": "jodiertes_salz",
+            "name": "Jodiertes Salz",
+            "qty100g": 0.0401,
+            "grams": 4.01,
+            "kcal": 0,
+            "costEur": 0.002
+          },
+          {
+            "id": "sonnenblumenkerne",
+            "name": "Sonnenblumenkerne",
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 117,
+            "costEur": 0.07
+          },
+          {
+            "id": "leinoel",
+            "name": "Leinöl",
+            "qty100g": 0.0514,
+            "grams": 5.14,
+            "kcal": 45,
+            "costEur": 0.062
+          },
+          {
+            "id": "kartoffeln_ungeschaelt_gekocht",
+            "name": "Kartoffeln ungeschält gekocht",
+            "qty100g": 1.5,
+            "grams": 150,
+            "kcal": 107,
+            "costEur": 0.225
+          },
+          {
+            "id": "vantastic_minced_soy_sojagranulat",
+            "name": "Vantastic Minced Soy (Sojagranulat)",
+            "qty100g": 0.7911,
+            "grams": 79.11,
+            "kcal": 263,
+            "costEur": 0.364
+          },
+          {
+            "id": "kikkoman_sojasauce",
+            "name": "Kikkoman Sojasauce",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 4,
+            "costEur": 0.03
+          },
+          {
+            "id": "geraeuchertes_paprikapulver",
+            "name": "Geräuchertes Paprikapulver",
+            "qty100g": 0.02,
+            "grams": 2,
+            "kcal": 6,
+            "costEur": 0.04
+          },
+          {
+            "id": "glasnudeln_trocken",
+            "name": "Glasnudeln (trocken)",
+            "qty100g": 1.1468,
+            "grams": 114.68,
+            "kcal": 403,
+            "costEur": 0.459
+          },
+          {
+            "id": "dmbio_paranuss",
+            "name": "dmBio Paranuss",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 28,
+            "costEur": 0.072
+          },
+          {
+            "id": "weizengluten_seitan_fix",
+            "name": "Weizengluten (Seitan-Fix)",
+            "qty100g": 0.281,
+            "grams": 28.1,
+            "kcal": 106,
+            "costEur": 0.211
+          },
+          {
+            "id": "reisprotein_isolat_80",
+            "name": "Reisprotein-Isolat (80%)",
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 78,
+            "costEur": 0.38
+          },
+          {
+            "id": "algenoel_omega_3_epa_dha_vegan",
+            "name": "Algenöl Omega-3 (EPA+DHA, vegan)",
+            "qty100g": 0.005,
+            "grams": 0.5,
+            "kcal": 5,
+            "costEur": 0.113
+          },
+          {
             "id": "calciumcitrat_pulver_vegan_21_ca",
             "name": "Calciumcitrat Pulver (vegan, 21% Ca)",
-            "qty100g": 0.0021,
-            "grams": 0.21,
+            "qty100g": 0.0009,
+            "grams": 0.09,
             "kcal": 0,
-            "costEur": 0.004
+            "costEur": 0.002
           },
           {
             "id": "vegan_basis_kombi_b12_d3_jod_b2_b5_1_stueck",
@@ -9567,10 +14462,18 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "neu_kuerbiskerne",
             "name": "[NEU] Kürbiskerne",
-            "qty100g": 0.2099,
-            "grams": 20.99,
-            "kcal": 119,
-            "costEur": 0.168
+            "qty100g": 0.3363,
+            "grams": 33.63,
+            "kcal": 190,
+            "costEur": 0.269
+          },
+          {
+            "id": "neu_weisskohl_roh",
+            "name": "[NEU] Weißkohl roh",
+            "qty100g": 0.6,
+            "grams": 60,
+            "kcal": 19,
+            "costEur": 0.084
           },
           {
             "id": "neu_kakaopulver_schwach_entoelt",
@@ -9826,32 +14729,32 @@ window.TIERS_VEGAN_1500_3000 = {
     },
     {
       "kcal": 2200,
-      "rotation2of3AvgCostEur": 4.02,
-      "rotation6DayCostEur": 24.13,
-      "rotationMonthCostEur": 120.67,
+      "rotation2of3AvgCostEur": 4.21,
+      "rotation6DayCostEur": 25.24,
+      "rotationMonthCostEur": 126.18,
       "rotationAllHardMet": true,
-      "planA_VeganSoySeitan": {
+      "planA1_VeganSoyPasta": {
         "feasible": true,
         "uricLimitUsed": 500,
-        "costEur": 3.85,
+        "costEur": 4.29,
         "kcal": 2200,
-        "proteinG": 115.8,
-        "carbsG": 234.5,
-        "sugarG": 26.4,
+        "proteinG": 115,
+        "carbsG": 235.3,
+        "sugarG": 27.1,
         "fatG": 85.6,
         "fatPct": 35,
-        "fiberG": 41.7,
+        "fiberG": 37.5,
         "uricMg": 500,
-        "selenUg": 112.1,
+        "selenUg": 123.8,
         "hardMet": "33/33",
         "items": [
           {
             "id": "haferflocken",
             "name": "Haferflocken",
-            "qty100g": 0.8,
-            "grams": 80,
-            "kcal": 283,
-            "costEur": 0.107
+            "qty100g": 0.438,
+            "grams": 43.8,
+            "kcal": 155,
+            "costEur": 0.059
           },
           {
             "id": "beerenmischung",
@@ -9888,18 +14791,18 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "zwiebeln_gegart",
             "name": "Zwiebeln gegart",
-            "qty100g": 0.4,
-            "grams": 40,
-            "kcal": 12,
-            "costEur": 0.032
+            "qty100g": 0.5,
+            "grams": 50,
+            "kcal": 15,
+            "costEur": 0.04
           },
           {
             "id": "tomatenmark",
             "name": "Tomatenmark",
-            "qty100g": 0.2,
-            "grams": 20,
-            "kcal": 15,
-            "costEur": 0.104
+            "qty100g": 0.3,
+            "grams": 30,
+            "kcal": 22,
+            "costEur": 0.156
           },
           {
             "id": "hefeflocken",
@@ -9920,10 +14823,10 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "olivenoel",
             "name": "Olivenöl",
-            "qty100g": 0.3173,
-            "grams": 31.73,
-            "kcal": 280,
-            "costEur": 0.254
+            "qty100g": 0.1946,
+            "grams": 19.46,
+            "kcal": 171,
+            "costEur": 0.156
           },
           {
             "id": "dessauer_leitungswasser",
@@ -9936,18 +14839,26 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "jodiertes_salz",
             "name": "Jodiertes Salz",
-            "qty100g": 0.0393,
-            "grams": 3.93,
+            "qty100g": 0.0395,
+            "grams": 3.95,
             "kcal": 0,
             "costEur": 0.002
           },
           {
             "id": "sonnenblumenkerne",
             "name": "Sonnenblumenkerne",
-            "qty100g": 0.05,
-            "grams": 5,
-            "kcal": 29,
-            "costEur": 0.018
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 117,
+            "costEur": 0.07
+          },
+          {
+            "id": "spinat_tiefgefroren",
+            "name": "Spinat tiefgefroren",
+            "qty100g": 0.7175,
+            "grams": 71.75,
+            "kcal": 13,
+            "costEur": 0.172
           },
           {
             "id": "leinoel",
@@ -9958,28 +14869,12 @@ window.TIERS_VEGAN_1500_3000 = {
             "costEur": 0.06
           },
           {
-            "id": "teigwaren_spaghetti_allgemein_trocken",
-            "name": "Teigwaren / Spaghetti (allgemein, trocken)",
-            "qty100g": 0.929,
-            "grams": 92.9,
-            "kcal": 327,
-            "costEur": 0.121
-          },
-          {
-            "id": "kartoffeln_ungeschaelt_gekocht",
-            "name": "Kartoffeln ungeschält gekocht",
-            "qty100g": 1.8062,
-            "grams": 180.62,
-            "kcal": 128,
-            "costEur": 0.271
-          },
-          {
             "id": "vantastic_minced_soy_sojagranulat",
             "name": "Vantastic Minced Soy (Sojagranulat)",
-            "qty100g": 0.7,
-            "grams": 70,
-            "kcal": 232,
-            "costEur": 0.322
+            "qty100g": 0.8072,
+            "grams": 80.72,
+            "kcal": 268,
+            "costEur": 0.371
           },
           {
             "id": "kikkoman_sojasauce",
@@ -10000,10 +14895,10 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "glasnudeln_trocken",
             "name": "Glasnudeln (trocken)",
-            "qty100g": 0.6031,
-            "grams": 60.31,
-            "kcal": 212,
-            "costEur": 0.241
+            "qty100g": 1.8222,
+            "grams": 182.22,
+            "kcal": 640,
+            "costEur": 0.729
           },
           {
             "id": "dmbio_paranuss",
@@ -10038,12 +14933,229 @@ window.TIERS_VEGAN_1500_3000 = {
             "costEur": 0.113
           },
           {
+            "id": "vegan_basis_kombi_b12_d3_jod_b2_b5_1_stueck",
+            "name": "Vegan-Basis-Kombi (B12/D3/Jod/B2/B5, 1 Stück)",
+            "qty100g": 1,
+            "grams": 1,
+            "kcal": 0,
+            "costEur": 0.15
+          },
+          {
+            "id": "neu_kuerbiskerne",
+            "name": "[NEU] Kürbiskerne",
+            "qty100g": 0.3995,
+            "grams": 39.95,
+            "kcal": 226,
+            "costEur": 0.32
+          },
+          {
+            "id": "neu_kakaopulver_schwach_entoelt",
+            "name": "[NEU] Kakaopulver schwach entölt",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 18,
+            "costEur": 0.043
+          }
+        ]
+      },
+      "planA2_VeganSoyKartoffel": {
+        "feasible": true,
+        "uricLimitUsed": 500,
+        "costEur": 3.95,
+        "kcal": 2200,
+        "proteinG": 115,
+        "carbsG": 234.7,
+        "sugarG": 26.2,
+        "fatG": 85.6,
+        "fatPct": 35,
+        "fiberG": 38.9,
+        "uricMg": 500,
+        "selenUg": 122.4,
+        "hardMet": "33/33",
+        "items": [
+          {
+            "id": "haferflocken",
+            "name": "Haferflocken",
+            "qty100g": 0.8,
+            "grams": 80,
+            "kcal": 283,
+            "costEur": 0.107
+          },
+          {
+            "id": "beerenmischung",
+            "name": "Beerenmischung",
+            "qty100g": 1,
+            "grams": 100,
+            "kcal": 44,
+            "costEur": 0.48
+          },
+          {
+            "id": "walnuesse",
+            "name": "Walnüsse",
+            "qty100g": 0.0283,
+            "grams": 2.83,
+            "kcal": 20,
+            "costEur": 0.025
+          },
+          {
+            "id": "karotte_gekocht",
+            "name": "Karotte gekocht",
+            "qty100g": 0.5,
+            "grams": 50,
+            "kcal": 9,
+            "costEur": 0.1
+          },
+          {
+            "id": "zwiebeln_gegart",
+            "name": "Zwiebeln gegart",
+            "qty100g": 0.4,
+            "grams": 40,
+            "kcal": 12,
+            "costEur": 0.032
+          },
+          {
+            "id": "tomatenmark",
+            "name": "Tomatenmark",
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 15,
+            "costEur": 0.104
+          },
+          {
+            "id": "hefeflocken",
+            "name": "Hefeflocken",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 14,
+            "costEur": 0.12
+          },
+          {
+            "id": "zitronensaft",
+            "name": "Zitronensaft",
+            "qty100g": 0.15,
+            "grams": 15,
+            "kcal": 4,
+            "costEur": 0.022
+          },
+          {
+            "id": "olivenoel",
+            "name": "Olivenöl",
+            "qty100g": 0.3987,
+            "grams": 39.87,
+            "kcal": 351,
+            "costEur": 0.319
+          },
+          {
+            "id": "dessauer_leitungswasser",
+            "name": "Dessauer Leitungswasser",
+            "qty100g": 40,
+            "grams": 4000,
+            "kcal": 0,
+            "costEur": 0
+          },
+          {
+            "id": "jodiertes_salz",
+            "name": "Jodiertes Salz",
+            "qty100g": 0.0401,
+            "grams": 4.01,
+            "kcal": 0,
+            "costEur": 0.002
+          },
+          {
+            "id": "sonnenblumenkerne",
+            "name": "Sonnenblumenkerne",
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 117,
+            "costEur": 0.07
+          },
+          {
+            "id": "leinoel",
+            "name": "Leinöl",
+            "qty100g": 0.0512,
+            "grams": 5.12,
+            "kcal": 45,
+            "costEur": 0.061
+          },
+          {
+            "id": "kartoffeln_ungeschaelt_gekocht",
+            "name": "Kartoffeln ungeschält gekocht",
+            "qty100g": 1.5,
+            "grams": 150,
+            "kcal": 107,
+            "costEur": 0.225
+          },
+          {
+            "id": "vantastic_minced_soy_sojagranulat",
+            "name": "Vantastic Minced Soy (Sojagranulat)",
+            "qty100g": 0.7945,
+            "grams": 79.45,
+            "kcal": 264,
+            "costEur": 0.365
+          },
+          {
+            "id": "kikkoman_sojasauce",
+            "name": "Kikkoman Sojasauce",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 4,
+            "costEur": 0.03
+          },
+          {
+            "id": "geraeuchertes_paprikapulver",
+            "name": "Geräuchertes Paprikapulver",
+            "qty100g": 0.02,
+            "grams": 2,
+            "kcal": 6,
+            "costEur": 0.04
+          },
+          {
+            "id": "glasnudeln_trocken",
+            "name": "Glasnudeln (trocken)",
+            "qty100g": 1.3341,
+            "grams": 133.41,
+            "kcal": 468,
+            "costEur": 0.534
+          },
+          {
+            "id": "dmbio_paranuss",
+            "name": "dmBio Paranuss",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 28,
+            "costEur": 0.072
+          },
+          {
+            "id": "weizengluten_seitan_fix",
+            "name": "Weizengluten (Seitan-Fix)",
+            "qty100g": 0.2853,
+            "grams": 28.53,
+            "kcal": 108,
+            "costEur": 0.214
+          },
+          {
+            "id": "reisprotein_isolat_80",
+            "name": "Reisprotein-Isolat (80%)",
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 78,
+            "costEur": 0.38
+          },
+          {
+            "id": "algenoel_omega_3_epa_dha_vegan",
+            "name": "Algenöl Omega-3 (EPA+DHA, vegan)",
+            "qty100g": 0.005,
+            "grams": 0.5,
+            "kcal": 5,
+            "costEur": 0.113
+          },
+          {
             "id": "calciumcitrat_pulver_vegan_21_ca",
             "name": "Calciumcitrat Pulver (vegan, 21% Ca)",
-            "qty100g": 0.0018,
-            "grams": 0.18,
+            "qty100g": 0.0007,
+            "grams": 0.07,
             "kcal": 0,
-            "costEur": 0.003
+            "costEur": 0.001
           },
           {
             "id": "vegan_basis_kombi_b12_d3_jod_b2_b5_1_stueck",
@@ -10056,10 +15168,18 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "neu_kuerbiskerne",
             "name": "[NEU] Kürbiskerne",
-            "qty100g": 0.1922,
-            "grams": 19.22,
-            "kcal": 109,
-            "costEur": 0.154
+            "qty100g": 0.3212,
+            "grams": 32.12,
+            "kcal": 181,
+            "costEur": 0.257
+          },
+          {
+            "id": "neu_weisskohl_roh",
+            "name": "[NEU] Weißkohl roh",
+            "qty100g": 0.6,
+            "grams": 60,
+            "kcal": 19,
+            "costEur": 0.084
           },
           {
             "id": "neu_kakaopulver_schwach_entoelt",
@@ -10315,32 +15435,32 @@ window.TIERS_VEGAN_1500_3000 = {
     },
     {
       "kcal": 2300,
-      "rotation2of3AvgCostEur": 4.12,
-      "rotation6DayCostEur": 24.73,
-      "rotationMonthCostEur": 123.63,
+      "rotation2of3AvgCostEur": 4.31,
+      "rotation6DayCostEur": 25.85,
+      "rotationMonthCostEur": 129.24,
       "rotationAllHardMet": true,
-      "planA_VeganSoySeitan": {
+      "planA1_VeganSoyPasta": {
         "feasible": true,
         "uricLimitUsed": 500,
-        "costEur": 3.94,
+        "costEur": 4.39,
         "kcal": 2300,
-        "proteinG": 115.5,
-        "carbsG": 251.1,
-        "sugarG": 26.4,
+        "proteinG": 115,
+        "carbsG": 251.5,
+        "sugarG": 27.2,
         "fatG": 89.4,
         "fatPct": 35,
-        "fiberG": 41.7,
+        "fiberG": 37.5,
         "uricMg": 500,
-        "selenUg": 113.3,
+        "selenUg": 125,
         "hardMet": "33/33",
         "items": [
           {
             "id": "haferflocken",
             "name": "Haferflocken",
-            "qty100g": 0.8,
-            "grams": 80,
-            "kcal": 283,
-            "costEur": 0.107
+            "qty100g": 0.427,
+            "grams": 42.7,
+            "kcal": 151,
+            "costEur": 0.057
           },
           {
             "id": "beerenmischung",
@@ -10377,18 +15497,18 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "zwiebeln_gegart",
             "name": "Zwiebeln gegart",
-            "qty100g": 0.4,
-            "grams": 40,
-            "kcal": 12,
-            "costEur": 0.032
+            "qty100g": 0.5,
+            "grams": 50,
+            "kcal": 15,
+            "costEur": 0.04
           },
           {
             "id": "tomatenmark",
             "name": "Tomatenmark",
-            "qty100g": 0.2,
-            "grams": 20,
-            "kcal": 15,
-            "costEur": 0.104
+            "qty100g": 0.3,
+            "grams": 30,
+            "kcal": 22,
+            "costEur": 0.156
           },
           {
             "id": "hefeflocken",
@@ -10409,10 +15529,10 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "olivenoel",
             "name": "Olivenöl",
-            "qty100g": 0.3636,
-            "grams": 36.36,
-            "kcal": 320,
-            "costEur": 0.291
+            "qty100g": 0.2391,
+            "grams": 23.91,
+            "kcal": 211,
+            "costEur": 0.191
           },
           {
             "id": "dessauer_leitungswasser",
@@ -10425,18 +15545,26 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "jodiertes_salz",
             "name": "Jodiertes Salz",
-            "qty100g": 0.0392,
-            "grams": 3.92,
+            "qty100g": 0.0395,
+            "grams": 3.95,
             "kcal": 0,
             "costEur": 0.002
           },
           {
             "id": "sonnenblumenkerne",
             "name": "Sonnenblumenkerne",
-            "qty100g": 0.05,
-            "grams": 5,
-            "kcal": 29,
-            "costEur": 0.018
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 117,
+            "costEur": 0.07
+          },
+          {
+            "id": "spinat_tiefgefroren",
+            "name": "Spinat tiefgefroren",
+            "qty100g": 0.691,
+            "grams": 69.1,
+            "kcal": 12,
+            "costEur": 0.166
           },
           {
             "id": "leinoel",
@@ -10447,28 +15575,12 @@ window.TIERS_VEGAN_1500_3000 = {
             "costEur": 0.06
           },
           {
-            "id": "teigwaren_spaghetti_allgemein_trocken",
-            "name": "Teigwaren / Spaghetti (allgemein, trocken)",
-            "qty100g": 0.9468,
-            "grams": 94.68,
-            "kcal": 333,
-            "costEur": 0.123
-          },
-          {
-            "id": "kartoffeln_ungeschaelt_gekocht",
-            "name": "Kartoffeln ungeschält gekocht",
-            "qty100g": 1.8193,
-            "grams": 181.93,
-            "kcal": 129,
-            "costEur": 0.273
-          },
-          {
             "id": "vantastic_minced_soy_sojagranulat",
             "name": "Vantastic Minced Soy (Sojagranulat)",
-            "qty100g": 0.7,
-            "grams": 70,
-            "kcal": 232,
-            "costEur": 0.322
+            "qty100g": 0.8188,
+            "grams": 81.88,
+            "kcal": 272,
+            "costEur": 0.377
           },
           {
             "id": "kikkoman_sojasauce",
@@ -10489,10 +15601,10 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "glasnudeln_trocken",
             "name": "Glasnudeln (trocken)",
-            "qty100g": 0.7797,
-            "grams": 77.97,
-            "kcal": 274,
-            "costEur": 0.312
+            "qty100g": 2.0147,
+            "grams": 201.47,
+            "kcal": 707,
+            "costEur": 0.806
           },
           {
             "id": "dmbio_paranuss",
@@ -10527,12 +15639,229 @@ window.TIERS_VEGAN_1500_3000 = {
             "costEur": 0.113
           },
           {
+            "id": "vegan_basis_kombi_b12_d3_jod_b2_b5_1_stueck",
+            "name": "Vegan-Basis-Kombi (B12/D3/Jod/B2/B5, 1 Stück)",
+            "qty100g": 1,
+            "grams": 1,
+            "kcal": 0,
+            "costEur": 0.15
+          },
+          {
+            "id": "neu_kuerbiskerne",
+            "name": "[NEU] Kürbiskerne",
+            "qty100g": 0.3886,
+            "grams": 38.86,
+            "kcal": 220,
+            "costEur": 0.311
+          },
+          {
+            "id": "neu_kakaopulver_schwach_entoelt",
+            "name": "[NEU] Kakaopulver schwach entölt",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 18,
+            "costEur": 0.043
+          }
+        ]
+      },
+      "planA2_VeganSoyKartoffel": {
+        "feasible": true,
+        "uricLimitUsed": 500,
+        "costEur": 4.05,
+        "kcal": 2300,
+        "proteinG": 115,
+        "carbsG": 250.9,
+        "sugarG": 26.2,
+        "fatG": 89.4,
+        "fatPct": 35,
+        "fiberG": 38.9,
+        "uricMg": 500,
+        "selenUg": 123.8,
+        "hardMet": "33/33",
+        "items": [
+          {
+            "id": "haferflocken",
+            "name": "Haferflocken",
+            "qty100g": 0.8,
+            "grams": 80,
+            "kcal": 283,
+            "costEur": 0.107
+          },
+          {
+            "id": "beerenmischung",
+            "name": "Beerenmischung",
+            "qty100g": 1,
+            "grams": 100,
+            "kcal": 44,
+            "costEur": 0.48
+          },
+          {
+            "id": "walnuesse",
+            "name": "Walnüsse",
+            "qty100g": 0.0274,
+            "grams": 2.74,
+            "kcal": 20,
+            "costEur": 0.025
+          },
+          {
+            "id": "karotte_gekocht",
+            "name": "Karotte gekocht",
+            "qty100g": 0.5,
+            "grams": 50,
+            "kcal": 9,
+            "costEur": 0.1
+          },
+          {
+            "id": "zwiebeln_gegart",
+            "name": "Zwiebeln gegart",
+            "qty100g": 0.4,
+            "grams": 40,
+            "kcal": 12,
+            "costEur": 0.032
+          },
+          {
+            "id": "tomatenmark",
+            "name": "Tomatenmark",
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 15,
+            "costEur": 0.104
+          },
+          {
+            "id": "hefeflocken",
+            "name": "Hefeflocken",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 14,
+            "costEur": 0.12
+          },
+          {
+            "id": "zitronensaft",
+            "name": "Zitronensaft",
+            "qty100g": 0.15,
+            "grams": 15,
+            "kcal": 4,
+            "costEur": 0.022
+          },
+          {
+            "id": "olivenoel",
+            "name": "Olivenöl",
+            "qty100g": 0.445,
+            "grams": 44.5,
+            "kcal": 392,
+            "costEur": 0.356
+          },
+          {
+            "id": "dessauer_leitungswasser",
+            "name": "Dessauer Leitungswasser",
+            "qty100g": 40,
+            "grams": 4000,
+            "kcal": 0,
+            "costEur": 0
+          },
+          {
+            "id": "jodiertes_salz",
+            "name": "Jodiertes Salz",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 0,
+            "costEur": 0.002
+          },
+          {
+            "id": "sonnenblumenkerne",
+            "name": "Sonnenblumenkerne",
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 117,
+            "costEur": 0.07
+          },
+          {
+            "id": "leinoel",
+            "name": "Leinöl",
+            "qty100g": 0.051,
+            "grams": 5.1,
+            "kcal": 45,
+            "costEur": 0.061
+          },
+          {
+            "id": "kartoffeln_ungeschaelt_gekocht",
+            "name": "Kartoffeln ungeschält gekocht",
+            "qty100g": 1.5,
+            "grams": 150,
+            "kcal": 107,
+            "costEur": 0.225
+          },
+          {
+            "id": "vantastic_minced_soy_sojagranulat",
+            "name": "Vantastic Minced Soy (Sojagranulat)",
+            "qty100g": 0.798,
+            "grams": 79.8,
+            "kcal": 265,
+            "costEur": 0.367
+          },
+          {
+            "id": "kikkoman_sojasauce",
+            "name": "Kikkoman Sojasauce",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 4,
+            "costEur": 0.03
+          },
+          {
+            "id": "geraeuchertes_paprikapulver",
+            "name": "Geräuchertes Paprikapulver",
+            "qty100g": 0.02,
+            "grams": 2,
+            "kcal": 6,
+            "costEur": 0.04
+          },
+          {
+            "id": "glasnudeln_trocken",
+            "name": "Glasnudeln (trocken)",
+            "qty100g": 1.5214,
+            "grams": 152.14,
+            "kcal": 534,
+            "costEur": 0.609
+          },
+          {
+            "id": "dmbio_paranuss",
+            "name": "dmBio Paranuss",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 28,
+            "costEur": 0.072
+          },
+          {
+            "id": "weizengluten_seitan_fix",
+            "name": "Weizengluten (Seitan-Fix)",
+            "qty100g": 0.2896,
+            "grams": 28.96,
+            "kcal": 109,
+            "costEur": 0.217
+          },
+          {
+            "id": "reisprotein_isolat_80",
+            "name": "Reisprotein-Isolat (80%)",
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 78,
+            "costEur": 0.38
+          },
+          {
+            "id": "algenoel_omega_3_epa_dha_vegan",
+            "name": "Algenöl Omega-3 (EPA+DHA, vegan)",
+            "qty100g": 0.005,
+            "grams": 0.5,
+            "kcal": 5,
+            "costEur": 0.113
+          },
+          {
             "id": "calciumcitrat_pulver_vegan_21_ca",
             "name": "Calciumcitrat Pulver (vegan, 21% Ca)",
-            "qty100g": 0.0016,
-            "grams": 0.16,
+            "qty100g": 0.0004,
+            "grams": 0.04,
             "kcal": 0,
-            "costEur": 0.003
+            "costEur": 0.001
           },
           {
             "id": "vegan_basis_kombi_b12_d3_jod_b2_b5_1_stueck",
@@ -10545,10 +15874,18 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "neu_kuerbiskerne",
             "name": "[NEU] Kürbiskerne",
-            "qty100g": 0.1745,
-            "grams": 17.45,
-            "kcal": 99,
-            "costEur": 0.14
+            "qty100g": 0.3061,
+            "grams": 30.61,
+            "kcal": 173,
+            "costEur": 0.245
+          },
+          {
+            "id": "neu_weisskohl_roh",
+            "name": "[NEU] Weißkohl roh",
+            "qty100g": 0.6,
+            "grams": 60,
+            "kcal": 19,
+            "costEur": 0.084
           },
           {
             "id": "neu_kakaopulver_schwach_entoelt",
@@ -10804,32 +16141,32 @@ window.TIERS_VEGAN_1500_3000 = {
     },
     {
       "kcal": 2400,
-      "rotation2of3AvgCostEur": 4.22,
-      "rotation6DayCostEur": 25.32,
-      "rotationMonthCostEur": 126.59,
+      "rotation2of3AvgCostEur": 4.41,
+      "rotation6DayCostEur": 26.46,
+      "rotationMonthCostEur": 132.3,
       "rotationAllHardMet": true,
-      "planA_VeganSoySeitan": {
+      "planA1_VeganSoyPasta": {
         "feasible": true,
         "uricLimitUsed": 500,
-        "costEur": 4.04,
+        "costEur": 4.49,
         "kcal": 2400,
-        "proteinG": 115.2,
+        "proteinG": 115,
         "carbsG": 267.6,
-        "sugarG": 26.4,
+        "sugarG": 27.2,
         "fatG": 93.3,
         "fatPct": 35,
-        "fiberG": 41.8,
+        "fiberG": 37.4,
         "uricMg": 500,
-        "selenUg": 114.6,
+        "selenUg": 126.3,
         "hardMet": "33/33",
         "items": [
           {
             "id": "haferflocken",
             "name": "Haferflocken",
-            "qty100g": 0.8,
-            "grams": 80,
-            "kcal": 283,
-            "costEur": 0.107
+            "qty100g": 0.416,
+            "grams": 41.6,
+            "kcal": 147,
+            "costEur": 0.056
           },
           {
             "id": "beerenmischung",
@@ -10866,18 +16203,18 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "zwiebeln_gegart",
             "name": "Zwiebeln gegart",
-            "qty100g": 0.4,
-            "grams": 40,
-            "kcal": 12,
-            "costEur": 0.032
+            "qty100g": 0.5,
+            "grams": 50,
+            "kcal": 15,
+            "costEur": 0.04
           },
           {
             "id": "tomatenmark",
             "name": "Tomatenmark",
-            "qty100g": 0.2,
-            "grams": 20,
-            "kcal": 15,
-            "costEur": 0.104
+            "qty100g": 0.3,
+            "grams": 30,
+            "kcal": 22,
+            "costEur": 0.156
           },
           {
             "id": "hefeflocken",
@@ -10898,10 +16235,10 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "olivenoel",
             "name": "Olivenöl",
-            "qty100g": 0.4099,
-            "grams": 40.99,
-            "kcal": 361,
-            "costEur": 0.328
+            "qty100g": 0.2836,
+            "grams": 28.36,
+            "kcal": 250,
+            "costEur": 0.227
           },
           {
             "id": "dessauer_leitungswasser",
@@ -10914,18 +16251,26 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "jodiertes_salz",
             "name": "Jodiertes Salz",
-            "qty100g": 0.039,
-            "grams": 3.9,
+            "qty100g": 0.0396,
+            "grams": 3.96,
             "kcal": 0,
             "costEur": 0.002
           },
           {
             "id": "sonnenblumenkerne",
             "name": "Sonnenblumenkerne",
-            "qty100g": 0.05,
-            "grams": 5,
-            "kcal": 29,
-            "costEur": 0.018
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 117,
+            "costEur": 0.07
+          },
+          {
+            "id": "spinat_tiefgefroren",
+            "name": "Spinat tiefgefroren",
+            "qty100g": 0.6646,
+            "grams": 66.46,
+            "kcal": 12,
+            "costEur": 0.159
           },
           {
             "id": "leinoel",
@@ -10936,28 +16281,12 @@ window.TIERS_VEGAN_1500_3000 = {
             "costEur": 0.06
           },
           {
-            "id": "teigwaren_spaghetti_allgemein_trocken",
-            "name": "Teigwaren / Spaghetti (allgemein, trocken)",
-            "qty100g": 0.9647,
-            "grams": 96.47,
-            "kcal": 340,
-            "costEur": 0.125
-          },
-          {
-            "id": "kartoffeln_ungeschaelt_gekocht",
-            "name": "Kartoffeln ungeschält gekocht",
-            "qty100g": 1.8325,
-            "grams": 183.25,
-            "kcal": 130,
-            "costEur": 0.275
-          },
-          {
             "id": "vantastic_minced_soy_sojagranulat",
             "name": "Vantastic Minced Soy (Sojagranulat)",
-            "qty100g": 0.7,
-            "grams": 70,
-            "kcal": 232,
-            "costEur": 0.322
+            "qty100g": 0.8304,
+            "grams": 83.04,
+            "kcal": 276,
+            "costEur": 0.382
           },
           {
             "id": "kikkoman_sojasauce",
@@ -10978,10 +16307,10 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "glasnudeln_trocken",
             "name": "Glasnudeln (trocken)",
-            "qty100g": 0.9563,
-            "grams": 95.63,
-            "kcal": 336,
-            "costEur": 0.383
+            "qty100g": 2.2071,
+            "grams": 220.71,
+            "kcal": 775,
+            "costEur": 0.883
           },
           {
             "id": "dmbio_paranuss",
@@ -11016,12 +16345,229 @@ window.TIERS_VEGAN_1500_3000 = {
             "costEur": 0.113
           },
           {
-            "id": "calciumcitrat_pulver_vegan_21_ca",
-            "name": "Calciumcitrat Pulver (vegan, 21% Ca)",
-            "qty100g": 0.0014,
-            "grams": 0.14,
+            "id": "vegan_basis_kombi_b12_d3_jod_b2_b5_1_stueck",
+            "name": "Vegan-Basis-Kombi (B12/D3/Jod/B2/B5, 1 Stück)",
+            "qty100g": 1,
+            "grams": 1,
+            "kcal": 0,
+            "costEur": 0.15
+          },
+          {
+            "id": "neu_kuerbiskerne",
+            "name": "[NEU] Kürbiskerne",
+            "qty100g": 0.3776,
+            "grams": 37.76,
+            "kcal": 213,
+            "costEur": 0.302
+          },
+          {
+            "id": "neu_kakaopulver_schwach_entoelt",
+            "name": "[NEU] Kakaopulver schwach entölt",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 18,
+            "costEur": 0.043
+          }
+        ]
+      },
+      "planA2_VeganSoyKartoffel": {
+        "feasible": true,
+        "uricLimitUsed": 500,
+        "costEur": 4.16,
+        "kcal": 2400,
+        "proteinG": 115,
+        "carbsG": 267.1,
+        "sugarG": 26.2,
+        "fatG": 93.3,
+        "fatPct": 35,
+        "fiberG": 38.9,
+        "uricMg": 500,
+        "selenUg": 125.2,
+        "hardMet": "33/33",
+        "items": [
+          {
+            "id": "haferflocken",
+            "name": "Haferflocken",
+            "qty100g": 0.8,
+            "grams": 80,
+            "kcal": 283,
+            "costEur": 0.107
+          },
+          {
+            "id": "beerenmischung",
+            "name": "Beerenmischung",
+            "qty100g": 1,
+            "grams": 100,
+            "kcal": 44,
+            "costEur": 0.48
+          },
+          {
+            "id": "walnuesse",
+            "name": "Walnüsse",
+            "qty100g": 0.0265,
+            "grams": 2.65,
+            "kcal": 19,
+            "costEur": 0.024
+          },
+          {
+            "id": "karotte_gekocht",
+            "name": "Karotte gekocht",
+            "qty100g": 0.5,
+            "grams": 50,
+            "kcal": 9,
+            "costEur": 0.1
+          },
+          {
+            "id": "zwiebeln_gegart",
+            "name": "Zwiebeln gegart",
+            "qty100g": 0.4,
+            "grams": 40,
+            "kcal": 12,
+            "costEur": 0.032
+          },
+          {
+            "id": "tomatenmark",
+            "name": "Tomatenmark",
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 15,
+            "costEur": 0.104
+          },
+          {
+            "id": "hefeflocken",
+            "name": "Hefeflocken",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 14,
+            "costEur": 0.12
+          },
+          {
+            "id": "zitronensaft",
+            "name": "Zitronensaft",
+            "qty100g": 0.15,
+            "grams": 15,
+            "kcal": 4,
+            "costEur": 0.022
+          },
+          {
+            "id": "olivenoel",
+            "name": "Olivenöl",
+            "qty100g": 0.4914,
+            "grams": 49.14,
+            "kcal": 433,
+            "costEur": 0.393
+          },
+          {
+            "id": "dessauer_leitungswasser",
+            "name": "Dessauer Leitungswasser",
+            "qty100g": 40,
+            "grams": 4000,
+            "kcal": 0,
+            "costEur": 0
+          },
+          {
+            "id": "jodiertes_salz",
+            "name": "Jodiertes Salz",
+            "qty100g": 0.0399,
+            "grams": 3.99,
             "kcal": 0,
             "costEur": 0.002
+          },
+          {
+            "id": "sonnenblumenkerne",
+            "name": "Sonnenblumenkerne",
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 117,
+            "costEur": 0.07
+          },
+          {
+            "id": "leinoel",
+            "name": "Leinöl",
+            "qty100g": 0.0508,
+            "grams": 5.08,
+            "kcal": 45,
+            "costEur": 0.061
+          },
+          {
+            "id": "kartoffeln_ungeschaelt_gekocht",
+            "name": "Kartoffeln ungeschält gekocht",
+            "qty100g": 1.5,
+            "grams": 150,
+            "kcal": 107,
+            "costEur": 0.225
+          },
+          {
+            "id": "vantastic_minced_soy_sojagranulat",
+            "name": "Vantastic Minced Soy (Sojagranulat)",
+            "qty100g": 0.8014,
+            "grams": 80.14,
+            "kcal": 266,
+            "costEur": 0.369
+          },
+          {
+            "id": "kikkoman_sojasauce",
+            "name": "Kikkoman Sojasauce",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 4,
+            "costEur": 0.03
+          },
+          {
+            "id": "geraeuchertes_paprikapulver",
+            "name": "Geräuchertes Paprikapulver",
+            "qty100g": 0.02,
+            "grams": 2,
+            "kcal": 6,
+            "costEur": 0.04
+          },
+          {
+            "id": "glasnudeln_trocken",
+            "name": "Glasnudeln (trocken)",
+            "qty100g": 1.7086,
+            "grams": 170.86,
+            "kcal": 600,
+            "costEur": 0.683
+          },
+          {
+            "id": "dmbio_paranuss",
+            "name": "dmBio Paranuss",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 28,
+            "costEur": 0.072
+          },
+          {
+            "id": "weizengluten_seitan_fix",
+            "name": "Weizengluten (Seitan-Fix)",
+            "qty100g": 0.294,
+            "grams": 29.4,
+            "kcal": 111,
+            "costEur": 0.22
+          },
+          {
+            "id": "reisprotein_isolat_80",
+            "name": "Reisprotein-Isolat (80%)",
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 78,
+            "costEur": 0.38
+          },
+          {
+            "id": "algenoel_omega_3_epa_dha_vegan",
+            "name": "Algenöl Omega-3 (EPA+DHA, vegan)",
+            "qty100g": 0.005,
+            "grams": 0.5,
+            "kcal": 5,
+            "costEur": 0.113
+          },
+          {
+            "id": "calciumcitrat_pulver_vegan_21_ca",
+            "name": "Calciumcitrat Pulver (vegan, 21% Ca)",
+            "qty100g": 0.0001,
+            "grams": 0.01,
+            "kcal": 0,
+            "costEur": 0
           },
           {
             "id": "vegan_basis_kombi_b12_d3_jod_b2_b5_1_stueck",
@@ -11034,10 +16580,18 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "neu_kuerbiskerne",
             "name": "[NEU] Kürbiskerne",
-            "qty100g": 0.1568,
-            "grams": 15.68,
-            "kcal": 89,
-            "costEur": 0.125
+            "qty100g": 0.291,
+            "grams": 29.1,
+            "kcal": 164,
+            "costEur": 0.233
+          },
+          {
+            "id": "neu_weisskohl_roh",
+            "name": "[NEU] Weißkohl roh",
+            "qty100g": 0.6,
+            "grams": 60,
+            "kcal": 19,
+            "costEur": 0.084
           },
           {
             "id": "neu_kakaopulver_schwach_entoelt",
@@ -11293,32 +16847,32 @@ window.TIERS_VEGAN_1500_3000 = {
     },
     {
       "kcal": 2500,
-      "rotation2of3AvgCostEur": 4.32,
-      "rotation6DayCostEur": 25.91,
-      "rotationMonthCostEur": 129.57,
+      "rotation2of3AvgCostEur": 4.51,
+      "rotation6DayCostEur": 27.07,
+      "rotationMonthCostEur": 135.36,
       "rotationAllHardMet": true,
-      "planA_VeganSoySeitan": {
+      "planA1_VeganSoyPasta": {
         "feasible": true,
         "uricLimitUsed": 500,
-        "costEur": 4.14,
+        "costEur": 4.6,
         "kcal": 2500,
         "proteinG": 115,
-        "carbsG": 284,
-        "sugarG": 26.4,
+        "carbsG": 283.8,
+        "sugarG": 27.3,
         "fatG": 97.2,
         "fatPct": 35,
-        "fiberG": 41.8,
+        "fiberG": 37.4,
         "uricMg": 500,
-        "selenUg": 115.8,
+        "selenUg": 127.5,
         "hardMet": "33/33",
         "items": [
           {
             "id": "haferflocken",
             "name": "Haferflocken",
-            "qty100g": 0.7842,
-            "grams": 78.42,
-            "kcal": 278,
-            "costEur": 0.105
+            "qty100g": 0.4051,
+            "grams": 40.51,
+            "kcal": 143,
+            "costEur": 0.054
           },
           {
             "id": "beerenmischung",
@@ -11355,18 +16909,18 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "zwiebeln_gegart",
             "name": "Zwiebeln gegart",
-            "qty100g": 0.4,
-            "grams": 40,
-            "kcal": 12,
-            "costEur": 0.032
+            "qty100g": 0.5,
+            "grams": 50,
+            "kcal": 15,
+            "costEur": 0.04
           },
           {
             "id": "tomatenmark",
             "name": "Tomatenmark",
-            "qty100g": 0.2,
-            "grams": 20,
-            "kcal": 15,
-            "costEur": 0.104
+            "qty100g": 0.3,
+            "grams": 30,
+            "kcal": 22,
+            "costEur": 0.156
           },
           {
             "id": "hefeflocken",
@@ -11387,10 +16941,10 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "olivenoel",
             "name": "Olivenöl",
-            "qty100g": 0.4545,
-            "grams": 45.45,
-            "kcal": 400,
-            "costEur": 0.364
+            "qty100g": 0.328,
+            "grams": 32.8,
+            "kcal": 289,
+            "costEur": 0.262
           },
           {
             "id": "dessauer_leitungswasser",
@@ -11403,18 +16957,26 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "jodiertes_salz",
             "name": "Jodiertes Salz",
-            "qty100g": 0.0389,
-            "grams": 3.89,
+            "qty100g": 0.0396,
+            "grams": 3.96,
             "kcal": 0,
             "costEur": 0.002
           },
           {
             "id": "sonnenblumenkerne",
             "name": "Sonnenblumenkerne",
-            "qty100g": 0.05,
-            "grams": 5,
-            "kcal": 29,
-            "costEur": 0.018
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 117,
+            "costEur": 0.07
+          },
+          {
+            "id": "spinat_tiefgefroren",
+            "name": "Spinat tiefgefroren",
+            "qty100g": 0.6381,
+            "grams": 63.81,
+            "kcal": 11,
+            "costEur": 0.153
           },
           {
             "id": "leinoel",
@@ -11425,28 +16987,12 @@ window.TIERS_VEGAN_1500_3000 = {
             "costEur": 0.06
           },
           {
-            "id": "teigwaren_spaghetti_allgemein_trocken",
-            "name": "Teigwaren / Spaghetti (allgemein, trocken)",
-            "qty100g": 1.0011,
-            "grams": 100.11,
-            "kcal": 352,
-            "costEur": 0.13
-          },
-          {
-            "id": "kartoffeln_ungeschaelt_gekocht",
-            "name": "Kartoffeln ungeschält gekocht",
-            "qty100g": 1.8462,
-            "grams": 184.62,
-            "kcal": 131,
-            "costEur": 0.277
-          },
-          {
             "id": "vantastic_minced_soy_sojagranulat",
             "name": "Vantastic Minced Soy (Sojagranulat)",
-            "qty100g": 0.7,
-            "grams": 70,
-            "kcal": 232,
-            "costEur": 0.322
+            "qty100g": 0.842,
+            "grams": 84.2,
+            "kcal": 280,
+            "costEur": 0.387
           },
           {
             "id": "kikkoman_sojasauce",
@@ -11467,10 +17013,10 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "glasnudeln_trocken",
             "name": "Glasnudeln (trocken)",
-            "qty100g": 1.1265,
-            "grams": 112.65,
-            "kcal": 395,
-            "costEur": 0.451
+            "qty100g": 2.3995,
+            "grams": 239.95,
+            "kcal": 842,
+            "costEur": 0.96
           },
           {
             "id": "dmbio_paranuss",
@@ -11505,12 +17051,221 @@ window.TIERS_VEGAN_1500_3000 = {
             "costEur": 0.113
           },
           {
-            "id": "calciumcitrat_pulver_vegan_21_ca",
-            "name": "Calciumcitrat Pulver (vegan, 21% Ca)",
-            "qty100g": 0.0011,
-            "grams": 0.11,
+            "id": "vegan_basis_kombi_b12_d3_jod_b2_b5_1_stueck",
+            "name": "Vegan-Basis-Kombi (B12/D3/Jod/B2/B5, 1 Stück)",
+            "qty100g": 1,
+            "grams": 1,
+            "kcal": 0,
+            "costEur": 0.15
+          },
+          {
+            "id": "neu_kuerbiskerne",
+            "name": "[NEU] Kürbiskerne",
+            "qty100g": 0.3666,
+            "grams": 36.66,
+            "kcal": 207,
+            "costEur": 0.293
+          },
+          {
+            "id": "neu_kakaopulver_schwach_entoelt",
+            "name": "[NEU] Kakaopulver schwach entölt",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 18,
+            "costEur": 0.043
+          }
+        ]
+      },
+      "planA2_VeganSoyKartoffel": {
+        "feasible": true,
+        "uricLimitUsed": 500,
+        "costEur": 4.26,
+        "kcal": 2500,
+        "proteinG": 115,
+        "carbsG": 283.4,
+        "sugarG": 26.2,
+        "fatG": 97.2,
+        "fatPct": 35,
+        "fiberG": 38.9,
+        "uricMg": 500,
+        "selenUg": 126.7,
+        "hardMet": "33/33",
+        "items": [
+          {
+            "id": "haferflocken",
+            "name": "Haferflocken",
+            "qty100g": 0.8,
+            "grams": 80,
+            "kcal": 283,
+            "costEur": 0.107
+          },
+          {
+            "id": "beerenmischung",
+            "name": "Beerenmischung",
+            "qty100g": 1,
+            "grams": 100,
+            "kcal": 44,
+            "costEur": 0.48
+          },
+          {
+            "id": "walnuesse",
+            "name": "Walnüsse",
+            "qty100g": 0.0255,
+            "grams": 2.55,
+            "kcal": 18,
+            "costEur": 0.023
+          },
+          {
+            "id": "karotte_gekocht",
+            "name": "Karotte gekocht",
+            "qty100g": 0.5,
+            "grams": 50,
+            "kcal": 9,
+            "costEur": 0.1
+          },
+          {
+            "id": "zwiebeln_gegart",
+            "name": "Zwiebeln gegart",
+            "qty100g": 0.4,
+            "grams": 40,
+            "kcal": 12,
+            "costEur": 0.032
+          },
+          {
+            "id": "tomatenmark",
+            "name": "Tomatenmark",
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 15,
+            "costEur": 0.104
+          },
+          {
+            "id": "hefeflocken",
+            "name": "Hefeflocken",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 14,
+            "costEur": 0.12
+          },
+          {
+            "id": "zitronensaft",
+            "name": "Zitronensaft",
+            "qty100g": 0.15,
+            "grams": 15,
+            "kcal": 4,
+            "costEur": 0.022
+          },
+          {
+            "id": "olivenoel",
+            "name": "Olivenöl",
+            "qty100g": 0.5378,
+            "grams": 53.78,
+            "kcal": 474,
+            "costEur": 0.43
+          },
+          {
+            "id": "dessauer_leitungswasser",
+            "name": "Dessauer Leitungswasser",
+            "qty100g": 40,
+            "grams": 4000,
+            "kcal": 0,
+            "costEur": 0
+          },
+          {
+            "id": "jodiertes_salz",
+            "name": "Jodiertes Salz",
+            "qty100g": 0.0398,
+            "grams": 3.98,
             "kcal": 0,
             "costEur": 0.002
+          },
+          {
+            "id": "sonnenblumenkerne",
+            "name": "Sonnenblumenkerne",
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 117,
+            "costEur": 0.07
+          },
+          {
+            "id": "leinoel",
+            "name": "Leinöl",
+            "qty100g": 0.0506,
+            "grams": 5.06,
+            "kcal": 45,
+            "costEur": 0.061
+          },
+          {
+            "id": "kartoffeln_ungeschaelt_gekocht",
+            "name": "Kartoffeln ungeschält gekocht",
+            "qty100g": 1.5,
+            "grams": 150,
+            "kcal": 107,
+            "costEur": 0.225
+          },
+          {
+            "id": "vantastic_minced_soy_sojagranulat",
+            "name": "Vantastic Minced Soy (Sojagranulat)",
+            "qty100g": 0.8048,
+            "grams": 80.48,
+            "kcal": 267,
+            "costEur": 0.37
+          },
+          {
+            "id": "kikkoman_sojasauce",
+            "name": "Kikkoman Sojasauce",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 4,
+            "costEur": 0.03
+          },
+          {
+            "id": "geraeuchertes_paprikapulver",
+            "name": "Geräuchertes Paprikapulver",
+            "qty100g": 0.02,
+            "grams": 2,
+            "kcal": 6,
+            "costEur": 0.04
+          },
+          {
+            "id": "glasnudeln_trocken",
+            "name": "Glasnudeln (trocken)",
+            "qty100g": 1.8959,
+            "grams": 189.59,
+            "kcal": 665,
+            "costEur": 0.758
+          },
+          {
+            "id": "dmbio_paranuss",
+            "name": "dmBio Paranuss",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 28,
+            "costEur": 0.072
+          },
+          {
+            "id": "weizengluten_seitan_fix",
+            "name": "Weizengluten (Seitan-Fix)",
+            "qty100g": 0.2983,
+            "grams": 29.83,
+            "kcal": 113,
+            "costEur": 0.224
+          },
+          {
+            "id": "reisprotein_isolat_80",
+            "name": "Reisprotein-Isolat (80%)",
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 78,
+            "costEur": 0.38
+          },
+          {
+            "id": "algenoel_omega_3_epa_dha_vegan",
+            "name": "Algenöl Omega-3 (EPA+DHA, vegan)",
+            "qty100g": 0.005,
+            "grams": 0.5,
+            "kcal": 5,
+            "costEur": 0.113
           },
           {
             "id": "vegan_basis_kombi_b12_d3_jod_b2_b5_1_stueck",
@@ -11523,10 +17278,18 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "neu_kuerbiskerne",
             "name": "[NEU] Kürbiskerne",
-            "qty100g": 0.1441,
-            "grams": 14.41,
-            "kcal": 81,
-            "costEur": 0.115
+            "qty100g": 0.2759,
+            "grams": 27.59,
+            "kcal": 156,
+            "costEur": 0.221
+          },
+          {
+            "id": "neu_weisskohl_roh",
+            "name": "[NEU] Weißkohl roh",
+            "qty100g": 0.6,
+            "grams": 60,
+            "kcal": 19,
+            "costEur": 0.084
           },
           {
             "id": "neu_kakaopulver_schwach_entoelt",
@@ -11782,32 +17545,32 @@ window.TIERS_VEGAN_1500_3000 = {
     },
     {
       "kcal": 2600,
-      "rotation2of3AvgCostEur": 4.42,
-      "rotation6DayCostEur": 26.51,
-      "rotationMonthCostEur": 132.55,
+      "rotation2of3AvgCostEur": 4.61,
+      "rotation6DayCostEur": 27.69,
+      "rotationMonthCostEur": 138.43,
       "rotationAllHardMet": true,
-      "planA_VeganSoySeitan": {
+      "planA1_VeganSoyPasta": {
         "feasible": true,
         "uricLimitUsed": 500,
-        "costEur": 4.24,
+        "costEur": 4.7,
         "kcal": 2600,
         "proteinG": 115,
-        "carbsG": 300.2,
-        "sugarG": 26.4,
+        "carbsG": 300,
+        "sugarG": 27.4,
         "fatG": 101.1,
         "fatPct": 35,
-        "fiberG": 41.8,
+        "fiberG": 37.4,
         "uricMg": 500,
-        "selenUg": 116.9,
+        "selenUg": 128.6,
         "hardMet": "33/33",
         "items": [
           {
             "id": "haferflocken",
             "name": "Haferflocken",
-            "qty100g": 0.7556,
-            "grams": 75.56,
-            "kcal": 267,
-            "costEur": 0.101
+            "qty100g": 0.4,
+            "grams": 40,
+            "kcal": 142,
+            "costEur": 0.054
           },
           {
             "id": "beerenmischung",
@@ -11844,18 +17607,18 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "zwiebeln_gegart",
             "name": "Zwiebeln gegart",
-            "qty100g": 0.4,
-            "grams": 40,
-            "kcal": 12,
-            "costEur": 0.032
+            "qty100g": 0.5,
+            "grams": 50,
+            "kcal": 15,
+            "costEur": 0.04
           },
           {
             "id": "tomatenmark",
             "name": "Tomatenmark",
-            "qty100g": 0.2,
-            "grams": 20,
-            "kcal": 15,
-            "costEur": 0.104
+            "qty100g": 0.3,
+            "grams": 30,
+            "kcal": 22,
+            "costEur": 0.156
           },
           {
             "id": "hefeflocken",
@@ -11876,10 +17639,10 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "olivenoel",
             "name": "Olivenöl",
-            "qty100g": 0.4977,
-            "grams": 49.77,
-            "kcal": 438,
-            "costEur": 0.398
+            "qty100g": 0.374,
+            "grams": 37.4,
+            "kcal": 329,
+            "costEur": 0.299
           },
           {
             "id": "dessauer_leitungswasser",
@@ -11892,18 +17655,26 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "jodiertes_salz",
             "name": "Jodiertes Salz",
-            "qty100g": 0.0388,
-            "grams": 3.88,
+            "qty100g": 0.0397,
+            "grams": 3.97,
             "kcal": 0,
             "costEur": 0.002
           },
           {
             "id": "sonnenblumenkerne",
             "name": "Sonnenblumenkerne",
-            "qty100g": 0.05,
-            "grams": 5,
-            "kcal": 29,
-            "costEur": 0.018
+            "qty100g": 0.1954,
+            "grams": 19.54,
+            "kcal": 114,
+            "costEur": 0.068
+          },
+          {
+            "id": "spinat_tiefgefroren",
+            "name": "Spinat tiefgefroren",
+            "qty100g": 0.6149,
+            "grams": 61.49,
+            "kcal": 11,
+            "costEur": 0.148
           },
           {
             "id": "leinoel",
@@ -11914,28 +17685,12 @@ window.TIERS_VEGAN_1500_3000 = {
             "costEur": 0.06
           },
           {
-            "id": "teigwaren_spaghetti_allgemein_trocken",
-            "name": "Teigwaren / Spaghetti (allgemein, trocken)",
-            "qty100g": 1.0523,
-            "grams": 105.23,
-            "kcal": 370,
-            "costEur": 0.137
-          },
-          {
-            "id": "kartoffeln_ungeschaelt_gekocht",
-            "name": "Kartoffeln ungeschält gekocht",
-            "qty100g": 1.8604,
-            "grams": 186.04,
-            "kcal": 132,
-            "costEur": 0.279
-          },
-          {
             "id": "vantastic_minced_soy_sojagranulat",
             "name": "Vantastic Minced Soy (Sojagranulat)",
-            "qty100g": 0.7,
-            "grams": 70,
-            "kcal": 232,
-            "costEur": 0.322
+            "qty100g": 0.8531,
+            "grams": 85.31,
+            "kcal": 283,
+            "costEur": 0.392
           },
           {
             "id": "kikkoman_sojasauce",
@@ -11956,10 +17711,10 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "glasnudeln_trocken",
             "name": "Glasnudeln (trocken)",
-            "qty100g": 1.2916,
-            "grams": 129.16,
-            "kcal": 453,
-            "costEur": 0.517
+            "qty100g": 2.5886,
+            "grams": 258.86,
+            "kcal": 909,
+            "costEur": 1.035
           },
           {
             "id": "dmbio_paranuss",
@@ -11994,12 +17749,221 @@ window.TIERS_VEGAN_1500_3000 = {
             "costEur": 0.113
           },
           {
-            "id": "calciumcitrat_pulver_vegan_21_ca",
-            "name": "Calciumcitrat Pulver (vegan, 21% Ca)",
-            "qty100g": 0.0009,
-            "grams": 0.09,
+            "id": "vegan_basis_kombi_b12_d3_jod_b2_b5_1_stueck",
+            "name": "Vegan-Basis-Kombi (B12/D3/Jod/B2/B5, 1 Stück)",
+            "qty100g": 1,
+            "grams": 1,
+            "kcal": 0,
+            "costEur": 0.15
+          },
+          {
+            "id": "neu_kuerbiskerne",
+            "name": "[NEU] Kürbiskerne",
+            "qty100g": 0.3566,
+            "grams": 35.66,
+            "kcal": 201,
+            "costEur": 0.285
+          },
+          {
+            "id": "neu_kakaopulver_schwach_entoelt",
+            "name": "[NEU] Kakaopulver schwach entölt",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 18,
+            "costEur": 0.043
+          }
+        ]
+      },
+      "planA2_VeganSoyKartoffel": {
+        "feasible": true,
+        "uricLimitUsed": 500,
+        "costEur": 4.36,
+        "kcal": 2600,
+        "proteinG": 115,
+        "carbsG": 299.6,
+        "sugarG": 26.3,
+        "fatG": 101.1,
+        "fatPct": 35,
+        "fiberG": 38.9,
+        "uricMg": 500,
+        "selenUg": 128.1,
+        "hardMet": "33/33",
+        "items": [
+          {
+            "id": "haferflocken",
+            "name": "Haferflocken",
+            "qty100g": 0.8,
+            "grams": 80,
+            "kcal": 283,
+            "costEur": 0.107
+          },
+          {
+            "id": "beerenmischung",
+            "name": "Beerenmischung",
+            "qty100g": 1,
+            "grams": 100,
+            "kcal": 44,
+            "costEur": 0.48
+          },
+          {
+            "id": "walnuesse",
+            "name": "Walnüsse",
+            "qty100g": 0.0246,
+            "grams": 2.46,
+            "kcal": 18,
+            "costEur": 0.022
+          },
+          {
+            "id": "karotte_gekocht",
+            "name": "Karotte gekocht",
+            "qty100g": 0.5,
+            "grams": 50,
+            "kcal": 9,
+            "costEur": 0.1
+          },
+          {
+            "id": "zwiebeln_gegart",
+            "name": "Zwiebeln gegart",
+            "qty100g": 0.4,
+            "grams": 40,
+            "kcal": 12,
+            "costEur": 0.032
+          },
+          {
+            "id": "tomatenmark",
+            "name": "Tomatenmark",
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 15,
+            "costEur": 0.104
+          },
+          {
+            "id": "hefeflocken",
+            "name": "Hefeflocken",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 14,
+            "costEur": 0.12
+          },
+          {
+            "id": "zitronensaft",
+            "name": "Zitronensaft",
+            "qty100g": 0.15,
+            "grams": 15,
+            "kcal": 4,
+            "costEur": 0.022
+          },
+          {
+            "id": "olivenoel",
+            "name": "Olivenöl",
+            "qty100g": 0.5842,
+            "grams": 58.42,
+            "kcal": 515,
+            "costEur": 0.467
+          },
+          {
+            "id": "dessauer_leitungswasser",
+            "name": "Dessauer Leitungswasser",
+            "qty100g": 40,
+            "grams": 4000,
+            "kcal": 0,
+            "costEur": 0
+          },
+          {
+            "id": "jodiertes_salz",
+            "name": "Jodiertes Salz",
+            "qty100g": 0.0397,
+            "grams": 3.97,
             "kcal": 0,
             "costEur": 0.002
+          },
+          {
+            "id": "sonnenblumenkerne",
+            "name": "Sonnenblumenkerne",
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 117,
+            "costEur": 0.07
+          },
+          {
+            "id": "leinoel",
+            "name": "Leinöl",
+            "qty100g": 0.0504,
+            "grams": 5.04,
+            "kcal": 45,
+            "costEur": 0.06
+          },
+          {
+            "id": "kartoffeln_ungeschaelt_gekocht",
+            "name": "Kartoffeln ungeschält gekocht",
+            "qty100g": 1.5,
+            "grams": 150,
+            "kcal": 107,
+            "costEur": 0.225
+          },
+          {
+            "id": "vantastic_minced_soy_sojagranulat",
+            "name": "Vantastic Minced Soy (Sojagranulat)",
+            "qty100g": 0.8082,
+            "grams": 80.82,
+            "kcal": 268,
+            "costEur": 0.372
+          },
+          {
+            "id": "kikkoman_sojasauce",
+            "name": "Kikkoman Sojasauce",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 4,
+            "costEur": 0.03
+          },
+          {
+            "id": "geraeuchertes_paprikapulver",
+            "name": "Geräuchertes Paprikapulver",
+            "qty100g": 0.02,
+            "grams": 2,
+            "kcal": 6,
+            "costEur": 0.04
+          },
+          {
+            "id": "glasnudeln_trocken",
+            "name": "Glasnudeln (trocken)",
+            "qty100g": 2.0832,
+            "grams": 208.32,
+            "kcal": 731,
+            "costEur": 0.833
+          },
+          {
+            "id": "dmbio_paranuss",
+            "name": "dmBio Paranuss",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 28,
+            "costEur": 0.072
+          },
+          {
+            "id": "weizengluten_seitan_fix",
+            "name": "Weizengluten (Seitan-Fix)",
+            "qty100g": 0.3026,
+            "grams": 30.26,
+            "kcal": 114,
+            "costEur": 0.227
+          },
+          {
+            "id": "reisprotein_isolat_80",
+            "name": "Reisprotein-Isolat (80%)",
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 78,
+            "costEur": 0.38
+          },
+          {
+            "id": "algenoel_omega_3_epa_dha_vegan",
+            "name": "Algenöl Omega-3 (EPA+DHA, vegan)",
+            "qty100g": 0.005,
+            "grams": 0.5,
+            "kcal": 5,
+            "costEur": 0.113
           },
           {
             "id": "vegan_basis_kombi_b12_d3_jod_b2_b5_1_stueck",
@@ -12012,10 +17976,18 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "neu_kuerbiskerne",
             "name": "[NEU] Kürbiskerne",
-            "qty100g": 0.1354,
-            "grams": 13.54,
-            "kcal": 76,
-            "costEur": 0.108
+            "qty100g": 0.2609,
+            "grams": 26.09,
+            "kcal": 147,
+            "costEur": 0.209
+          },
+          {
+            "id": "neu_weisskohl_roh",
+            "name": "[NEU] Weißkohl roh",
+            "qty100g": 0.6,
+            "grams": 60,
+            "kcal": 19,
+            "costEur": 0.084
           },
           {
             "id": "neu_kakaopulver_schwach_entoelt",
@@ -12271,32 +18243,32 @@ window.TIERS_VEGAN_1500_3000 = {
     },
     {
       "kcal": 2700,
-      "rotation2of3AvgCostEur": 4.52,
-      "rotation6DayCostEur": 27.11,
-      "rotationMonthCostEur": 135.53,
+      "rotation2of3AvgCostEur": 4.72,
+      "rotation6DayCostEur": 28.3,
+      "rotationMonthCostEur": 141.51,
       "rotationAllHardMet": true,
-      "planA_VeganSoySeitan": {
+      "planA1_VeganSoyPasta": {
         "feasible": true,
         "uricLimitUsed": 500,
-        "costEur": 4.33,
+        "costEur": 4.8,
         "kcal": 2700,
         "proteinG": 115,
-        "carbsG": 316.4,
-        "sugarG": 26.4,
+        "carbsG": 316.2,
+        "sugarG": 27.4,
         "fatG": 105,
         "fatPct": 35,
-        "fiberG": 41.8,
+        "fiberG": 37.4,
         "uricMg": 500,
-        "selenUg": 118.1,
+        "selenUg": 129.5,
         "hardMet": "33/33",
         "items": [
           {
             "id": "haferflocken",
             "name": "Haferflocken",
-            "qty100g": 0.727,
-            "grams": 72.7,
-            "kcal": 257,
-            "costEur": 0.097
+            "qty100g": 0.4,
+            "grams": 40,
+            "kcal": 142,
+            "costEur": 0.054
           },
           {
             "id": "beerenmischung",
@@ -12333,18 +18305,18 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "zwiebeln_gegart",
             "name": "Zwiebeln gegart",
-            "qty100g": 0.4,
-            "grams": 40,
-            "kcal": 12,
-            "costEur": 0.032
+            "qty100g": 0.5,
+            "grams": 50,
+            "kcal": 15,
+            "costEur": 0.04
           },
           {
             "id": "tomatenmark",
             "name": "Tomatenmark",
-            "qty100g": 0.2,
-            "grams": 20,
-            "kcal": 15,
-            "costEur": 0.104
+            "qty100g": 0.3,
+            "grams": 30,
+            "kcal": 22,
+            "costEur": 0.156
           },
           {
             "id": "hefeflocken",
@@ -12365,10 +18337,10 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "olivenoel",
             "name": "Olivenöl",
-            "qty100g": 0.5408,
-            "grams": 54.08,
-            "kcal": 476,
-            "costEur": 0.433
+            "qty100g": 0.4212,
+            "grams": 42.12,
+            "kcal": 371,
+            "costEur": 0.337
           },
           {
             "id": "dessauer_leitungswasser",
@@ -12381,18 +18353,26 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "jodiertes_salz",
             "name": "Jodiertes Salz",
-            "qty100g": 0.0386,
-            "grams": 3.86,
+            "qty100g": 0.0397,
+            "grams": 3.97,
             "kcal": 0,
             "costEur": 0.002
           },
           {
             "id": "sonnenblumenkerne",
             "name": "Sonnenblumenkerne",
-            "qty100g": 0.05,
-            "grams": 5,
-            "kcal": 29,
-            "costEur": 0.018
+            "qty100g": 0.1869,
+            "grams": 18.69,
+            "kcal": 109,
+            "costEur": 0.065
+          },
+          {
+            "id": "spinat_tiefgefroren",
+            "name": "Spinat tiefgefroren",
+            "qty100g": 0.5943,
+            "grams": 59.43,
+            "kcal": 11,
+            "costEur": 0.143
           },
           {
             "id": "leinoel",
@@ -12403,28 +18383,12 @@ window.TIERS_VEGAN_1500_3000 = {
             "costEur": 0.06
           },
           {
-            "id": "teigwaren_spaghetti_allgemein_trocken",
-            "name": "Teigwaren / Spaghetti (allgemein, trocken)",
-            "qty100g": 1.1036,
-            "grams": 110.36,
-            "kcal": 388,
-            "costEur": 0.143
-          },
-          {
-            "id": "kartoffeln_ungeschaelt_gekocht",
-            "name": "Kartoffeln ungeschält gekocht",
-            "qty100g": 1.8746,
-            "grams": 187.46,
-            "kcal": 133,
-            "costEur": 0.281
-          },
-          {
             "id": "vantastic_minced_soy_sojagranulat",
             "name": "Vantastic Minced Soy (Sojagranulat)",
-            "qty100g": 0.7,
-            "grams": 70,
-            "kcal": 232,
-            "costEur": 0.322
+            "qty100g": 0.8637,
+            "grams": 86.37,
+            "kcal": 287,
+            "costEur": 0.397
           },
           {
             "id": "kikkoman_sojasauce",
@@ -12445,10 +18409,10 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "glasnudeln_trocken",
             "name": "Glasnudeln (trocken)",
-            "qty100g": 1.4566,
-            "grams": 145.66,
-            "kcal": 511,
-            "costEur": 0.583
+            "qty100g": 2.7749,
+            "grams": 277.49,
+            "kcal": 974,
+            "costEur": 1.11
           },
           {
             "id": "dmbio_paranuss",
@@ -12483,12 +18447,221 @@ window.TIERS_VEGAN_1500_3000 = {
             "costEur": 0.113
           },
           {
-            "id": "calciumcitrat_pulver_vegan_21_ca",
-            "name": "Calciumcitrat Pulver (vegan, 21% Ca)",
-            "qty100g": 0.0006,
-            "grams": 0.06,
+            "id": "vegan_basis_kombi_b12_d3_jod_b2_b5_1_stueck",
+            "name": "Vegan-Basis-Kombi (B12/D3/Jod/B2/B5, 1 Stück)",
+            "qty100g": 1,
+            "grams": 1,
             "kcal": 0,
-            "costEur": 0.001
+            "costEur": 0.15
+          },
+          {
+            "id": "neu_kuerbiskerne",
+            "name": "[NEU] Kürbiskerne",
+            "qty100g": 0.3475,
+            "grams": 34.75,
+            "kcal": 196,
+            "costEur": 0.278
+          },
+          {
+            "id": "neu_kakaopulver_schwach_entoelt",
+            "name": "[NEU] Kakaopulver schwach entölt",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 18,
+            "costEur": 0.043
+          }
+        ]
+      },
+      "planA2_VeganSoyKartoffel": {
+        "feasible": true,
+        "uricLimitUsed": 500,
+        "costEur": 4.47,
+        "kcal": 2700,
+        "proteinG": 115,
+        "carbsG": 315.8,
+        "sugarG": 26.3,
+        "fatG": 105,
+        "fatPct": 35,
+        "fiberG": 38.9,
+        "uricMg": 500,
+        "selenUg": 129.5,
+        "hardMet": "33/33",
+        "items": [
+          {
+            "id": "haferflocken",
+            "name": "Haferflocken",
+            "qty100g": 0.8,
+            "grams": 80,
+            "kcal": 283,
+            "costEur": 0.107
+          },
+          {
+            "id": "beerenmischung",
+            "name": "Beerenmischung",
+            "qty100g": 1,
+            "grams": 100,
+            "kcal": 44,
+            "costEur": 0.48
+          },
+          {
+            "id": "walnuesse",
+            "name": "Walnüsse",
+            "qty100g": 0.0237,
+            "grams": 2.37,
+            "kcal": 17,
+            "costEur": 0.021
+          },
+          {
+            "id": "karotte_gekocht",
+            "name": "Karotte gekocht",
+            "qty100g": 0.5,
+            "grams": 50,
+            "kcal": 9,
+            "costEur": 0.1
+          },
+          {
+            "id": "zwiebeln_gegart",
+            "name": "Zwiebeln gegart",
+            "qty100g": 0.4,
+            "grams": 40,
+            "kcal": 12,
+            "costEur": 0.032
+          },
+          {
+            "id": "tomatenmark",
+            "name": "Tomatenmark",
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 15,
+            "costEur": 0.104
+          },
+          {
+            "id": "hefeflocken",
+            "name": "Hefeflocken",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 14,
+            "costEur": 0.12
+          },
+          {
+            "id": "zitronensaft",
+            "name": "Zitronensaft",
+            "qty100g": 0.15,
+            "grams": 15,
+            "kcal": 4,
+            "costEur": 0.022
+          },
+          {
+            "id": "olivenoel",
+            "name": "Olivenöl",
+            "qty100g": 0.6306,
+            "grams": 63.06,
+            "kcal": 556,
+            "costEur": 0.504
+          },
+          {
+            "id": "dessauer_leitungswasser",
+            "name": "Dessauer Leitungswasser",
+            "qty100g": 40,
+            "grams": 4000,
+            "kcal": 0,
+            "costEur": 0
+          },
+          {
+            "id": "jodiertes_salz",
+            "name": "Jodiertes Salz",
+            "qty100g": 0.0396,
+            "grams": 3.96,
+            "kcal": 0,
+            "costEur": 0.002
+          },
+          {
+            "id": "sonnenblumenkerne",
+            "name": "Sonnenblumenkerne",
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 117,
+            "costEur": 0.07
+          },
+          {
+            "id": "leinoel",
+            "name": "Leinöl",
+            "qty100g": 0.0502,
+            "grams": 5.02,
+            "kcal": 44,
+            "costEur": 0.06
+          },
+          {
+            "id": "kartoffeln_ungeschaelt_gekocht",
+            "name": "Kartoffeln ungeschält gekocht",
+            "qty100g": 1.5,
+            "grams": 150,
+            "kcal": 107,
+            "costEur": 0.225
+          },
+          {
+            "id": "vantastic_minced_soy_sojagranulat",
+            "name": "Vantastic Minced Soy (Sojagranulat)",
+            "qty100g": 0.8116,
+            "grams": 81.16,
+            "kcal": 269,
+            "costEur": 0.373
+          },
+          {
+            "id": "kikkoman_sojasauce",
+            "name": "Kikkoman Sojasauce",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 4,
+            "costEur": 0.03
+          },
+          {
+            "id": "geraeuchertes_paprikapulver",
+            "name": "Geräuchertes Paprikapulver",
+            "qty100g": 0.02,
+            "grams": 2,
+            "kcal": 6,
+            "costEur": 0.04
+          },
+          {
+            "id": "glasnudeln_trocken",
+            "name": "Glasnudeln (trocken)",
+            "qty100g": 2.2704,
+            "grams": 227.04,
+            "kcal": 797,
+            "costEur": 0.908
+          },
+          {
+            "id": "dmbio_paranuss",
+            "name": "dmBio Paranuss",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 28,
+            "costEur": 0.072
+          },
+          {
+            "id": "weizengluten_seitan_fix",
+            "name": "Weizengluten (Seitan-Fix)",
+            "qty100g": 0.307,
+            "grams": 30.7,
+            "kcal": 116,
+            "costEur": 0.23
+          },
+          {
+            "id": "reisprotein_isolat_80",
+            "name": "Reisprotein-Isolat (80%)",
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 78,
+            "costEur": 0.38
+          },
+          {
+            "id": "algenoel_omega_3_epa_dha_vegan",
+            "name": "Algenöl Omega-3 (EPA+DHA, vegan)",
+            "qty100g": 0.005,
+            "grams": 0.5,
+            "kcal": 5,
+            "costEur": 0.113
           },
           {
             "id": "vegan_basis_kombi_b12_d3_jod_b2_b5_1_stueck",
@@ -12501,10 +18674,18 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "neu_kuerbiskerne",
             "name": "[NEU] Kürbiskerne",
-            "qty100g": 0.1267,
-            "grams": 12.67,
-            "kcal": 72,
-            "costEur": 0.101
+            "qty100g": 0.2458,
+            "grams": 24.58,
+            "kcal": 139,
+            "costEur": 0.197
+          },
+          {
+            "id": "neu_weisskohl_roh",
+            "name": "[NEU] Weißkohl roh",
+            "qty100g": 0.6,
+            "grams": 60,
+            "kcal": 19,
+            "costEur": 0.084
           },
           {
             "id": "neu_kakaopulver_schwach_entoelt",
@@ -12760,32 +18941,32 @@ window.TIERS_VEGAN_1500_3000 = {
     },
     {
       "kcal": 2800,
-      "rotation2of3AvgCostEur": 4.62,
-      "rotation6DayCostEur": 27.7,
-      "rotationMonthCostEur": 138.5,
+      "rotation2of3AvgCostEur": 4.82,
+      "rotation6DayCostEur": 28.92,
+      "rotationMonthCostEur": 144.58,
       "rotationAllHardMet": true,
-      "planA_VeganSoySeitan": {
+      "planA1_VeganSoyPasta": {
         "feasible": true,
         "uricLimitUsed": 500,
-        "costEur": 4.43,
+        "costEur": 4.9,
         "kcal": 2800,
         "proteinG": 115,
-        "carbsG": 332.5,
-        "sugarG": 26.4,
+        "carbsG": 332.3,
+        "sugarG": 27.5,
         "fatG": 108.9,
         "fatPct": 35,
-        "fiberG": 41.8,
+        "fiberG": 37.4,
         "uricMg": 500,
-        "selenUg": 119.2,
+        "selenUg": 130.4,
         "hardMet": "33/33",
         "items": [
           {
             "id": "haferflocken",
             "name": "Haferflocken",
-            "qty100g": 0.6984,
-            "grams": 69.84,
-            "kcal": 247,
-            "costEur": 0.094
+            "qty100g": 0.4,
+            "grams": 40,
+            "kcal": 142,
+            "costEur": 0.054
           },
           {
             "id": "beerenmischung",
@@ -12822,18 +19003,18 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "zwiebeln_gegart",
             "name": "Zwiebeln gegart",
-            "qty100g": 0.4,
-            "grams": 40,
-            "kcal": 12,
-            "costEur": 0.032
+            "qty100g": 0.5,
+            "grams": 50,
+            "kcal": 15,
+            "costEur": 0.04
           },
           {
             "id": "tomatenmark",
             "name": "Tomatenmark",
-            "qty100g": 0.2,
-            "grams": 20,
-            "kcal": 15,
-            "costEur": 0.104
+            "qty100g": 0.3,
+            "grams": 30,
+            "kcal": 22,
+            "costEur": 0.156
           },
           {
             "id": "hefeflocken",
@@ -12854,10 +19035,10 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "olivenoel",
             "name": "Olivenöl",
-            "qty100g": 0.584,
-            "grams": 58.4,
-            "kcal": 515,
-            "costEur": 0.467
+            "qty100g": 0.4684,
+            "grams": 46.84,
+            "kcal": 413,
+            "costEur": 0.375
           },
           {
             "id": "dessauer_leitungswasser",
@@ -12870,18 +19051,26 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "jodiertes_salz",
             "name": "Jodiertes Salz",
-            "qty100g": 0.0385,
-            "grams": 3.85,
+            "qty100g": 0.0397,
+            "grams": 3.97,
             "kcal": 0,
             "costEur": 0.002
           },
           {
             "id": "sonnenblumenkerne",
             "name": "Sonnenblumenkerne",
-            "qty100g": 0.05,
-            "grams": 5,
-            "kcal": 29,
-            "costEur": 0.018
+            "qty100g": 0.1784,
+            "grams": 17.84,
+            "kcal": 104,
+            "costEur": 0.062
+          },
+          {
+            "id": "spinat_tiefgefroren",
+            "name": "Spinat tiefgefroren",
+            "qty100g": 0.5738,
+            "grams": 57.38,
+            "kcal": 10,
+            "costEur": 0.138
           },
           {
             "id": "leinoel",
@@ -12892,28 +19081,12 @@ window.TIERS_VEGAN_1500_3000 = {
             "costEur": 0.06
           },
           {
-            "id": "teigwaren_spaghetti_allgemein_trocken",
-            "name": "Teigwaren / Spaghetti (allgemein, trocken)",
-            "qty100g": 1.1549,
-            "grams": 115.49,
-            "kcal": 407,
-            "costEur": 0.15
-          },
-          {
-            "id": "kartoffeln_ungeschaelt_gekocht",
-            "name": "Kartoffeln ungeschält gekocht",
-            "qty100g": 1.8888,
-            "grams": 188.88,
-            "kcal": 134,
-            "costEur": 0.283
-          },
-          {
             "id": "vantastic_minced_soy_sojagranulat",
             "name": "Vantastic Minced Soy (Sojagranulat)",
-            "qty100g": 0.7,
-            "grams": 70,
-            "kcal": 232,
-            "costEur": 0.322
+            "qty100g": 0.8743,
+            "grams": 87.43,
+            "kcal": 290,
+            "costEur": 0.402
           },
           {
             "id": "kikkoman_sojasauce",
@@ -12934,10 +19107,10 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "glasnudeln_trocken",
             "name": "Glasnudeln (trocken)",
-            "qty100g": 1.6217,
-            "grams": 162.17,
-            "kcal": 569,
-            "costEur": 0.649
+            "qty100g": 2.9611,
+            "grams": 296.11,
+            "kcal": 1039,
+            "costEur": 1.184
           },
           {
             "id": "dmbio_paranuss",
@@ -12972,12 +19145,221 @@ window.TIERS_VEGAN_1500_3000 = {
             "costEur": 0.113
           },
           {
-            "id": "calciumcitrat_pulver_vegan_21_ca",
-            "name": "Calciumcitrat Pulver (vegan, 21% Ca)",
-            "qty100g": 0.0004,
-            "grams": 0.04,
+            "id": "vegan_basis_kombi_b12_d3_jod_b2_b5_1_stueck",
+            "name": "Vegan-Basis-Kombi (B12/D3/Jod/B2/B5, 1 Stück)",
+            "qty100g": 1,
+            "grams": 1,
             "kcal": 0,
-            "costEur": 0.001
+            "costEur": 0.15
+          },
+          {
+            "id": "neu_kuerbiskerne",
+            "name": "[NEU] Kürbiskerne",
+            "qty100g": 0.3384,
+            "grams": 33.84,
+            "kcal": 191,
+            "costEur": 0.271
+          },
+          {
+            "id": "neu_kakaopulver_schwach_entoelt",
+            "name": "[NEU] Kakaopulver schwach entölt",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 18,
+            "costEur": 0.043
+          }
+        ]
+      },
+      "planA2_VeganSoyKartoffel": {
+        "feasible": true,
+        "uricLimitUsed": 500,
+        "costEur": 4.57,
+        "kcal": 2800,
+        "proteinG": 115,
+        "carbsG": 332,
+        "sugarG": 26.3,
+        "fatG": 108.9,
+        "fatPct": 35,
+        "fiberG": 38.9,
+        "uricMg": 500,
+        "selenUg": 130.9,
+        "hardMet": "33/33",
+        "items": [
+          {
+            "id": "haferflocken",
+            "name": "Haferflocken",
+            "qty100g": 0.8,
+            "grams": 80,
+            "kcal": 283,
+            "costEur": 0.107
+          },
+          {
+            "id": "beerenmischung",
+            "name": "Beerenmischung",
+            "qty100g": 1,
+            "grams": 100,
+            "kcal": 44,
+            "costEur": 0.48
+          },
+          {
+            "id": "walnuesse",
+            "name": "Walnüsse",
+            "qty100g": 0.0228,
+            "grams": 2.28,
+            "kcal": 16,
+            "costEur": 0.02
+          },
+          {
+            "id": "karotte_gekocht",
+            "name": "Karotte gekocht",
+            "qty100g": 0.5,
+            "grams": 50,
+            "kcal": 9,
+            "costEur": 0.1
+          },
+          {
+            "id": "zwiebeln_gegart",
+            "name": "Zwiebeln gegart",
+            "qty100g": 0.4,
+            "grams": 40,
+            "kcal": 12,
+            "costEur": 0.032
+          },
+          {
+            "id": "tomatenmark",
+            "name": "Tomatenmark",
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 15,
+            "costEur": 0.104
+          },
+          {
+            "id": "hefeflocken",
+            "name": "Hefeflocken",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 14,
+            "costEur": 0.12
+          },
+          {
+            "id": "zitronensaft",
+            "name": "Zitronensaft",
+            "qty100g": 0.15,
+            "grams": 15,
+            "kcal": 4,
+            "costEur": 0.022
+          },
+          {
+            "id": "olivenoel",
+            "name": "Olivenöl",
+            "qty100g": 0.6769,
+            "grams": 67.69,
+            "kcal": 596,
+            "costEur": 0.542
+          },
+          {
+            "id": "dessauer_leitungswasser",
+            "name": "Dessauer Leitungswasser",
+            "qty100g": 40,
+            "grams": 4000,
+            "kcal": 0,
+            "costEur": 0
+          },
+          {
+            "id": "jodiertes_salz",
+            "name": "Jodiertes Salz",
+            "qty100g": 0.0395,
+            "grams": 3.95,
+            "kcal": 0,
+            "costEur": 0.002
+          },
+          {
+            "id": "sonnenblumenkerne",
+            "name": "Sonnenblumenkerne",
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 117,
+            "costEur": 0.07
+          },
+          {
+            "id": "leinoel",
+            "name": "Leinöl",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 44,
+            "costEur": 0.06
+          },
+          {
+            "id": "kartoffeln_ungeschaelt_gekocht",
+            "name": "Kartoffeln ungeschält gekocht",
+            "qty100g": 1.5,
+            "grams": 150,
+            "kcal": 107,
+            "costEur": 0.225
+          },
+          {
+            "id": "vantastic_minced_soy_sojagranulat",
+            "name": "Vantastic Minced Soy (Sojagranulat)",
+            "qty100g": 0.815,
+            "grams": 81.5,
+            "kcal": 271,
+            "costEur": 0.375
+          },
+          {
+            "id": "kikkoman_sojasauce",
+            "name": "Kikkoman Sojasauce",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 4,
+            "costEur": 0.03
+          },
+          {
+            "id": "geraeuchertes_paprikapulver",
+            "name": "Geräuchertes Paprikapulver",
+            "qty100g": 0.02,
+            "grams": 2,
+            "kcal": 6,
+            "costEur": 0.04
+          },
+          {
+            "id": "glasnudeln_trocken",
+            "name": "Glasnudeln (trocken)",
+            "qty100g": 2.4577,
+            "grams": 245.77,
+            "kcal": 863,
+            "costEur": 0.983
+          },
+          {
+            "id": "dmbio_paranuss",
+            "name": "dmBio Paranuss",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 28,
+            "costEur": 0.072
+          },
+          {
+            "id": "weizengluten_seitan_fix",
+            "name": "Weizengluten (Seitan-Fix)",
+            "qty100g": 0.3113,
+            "grams": 31.13,
+            "kcal": 118,
+            "costEur": 0.233
+          },
+          {
+            "id": "reisprotein_isolat_80",
+            "name": "Reisprotein-Isolat (80%)",
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 78,
+            "costEur": 0.38
+          },
+          {
+            "id": "algenoel_omega_3_epa_dha_vegan",
+            "name": "Algenöl Omega-3 (EPA+DHA, vegan)",
+            "qty100g": 0.005,
+            "grams": 0.5,
+            "kcal": 5,
+            "costEur": 0.113
           },
           {
             "id": "vegan_basis_kombi_b12_d3_jod_b2_b5_1_stueck",
@@ -12990,10 +19372,18 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "neu_kuerbiskerne",
             "name": "[NEU] Kürbiskerne",
-            "qty100g": 0.1179,
-            "grams": 11.79,
-            "kcal": 67,
-            "costEur": 0.094
+            "qty100g": 0.2307,
+            "grams": 23.07,
+            "kcal": 130,
+            "costEur": 0.185
+          },
+          {
+            "id": "neu_weisskohl_roh",
+            "name": "[NEU] Weißkohl roh",
+            "qty100g": 0.6,
+            "grams": 60,
+            "kcal": 19,
+            "costEur": 0.084
           },
           {
             "id": "neu_kakaopulver_schwach_entoelt",
@@ -13249,32 +19639,32 @@ window.TIERS_VEGAN_1500_3000 = {
     },
     {
       "kcal": 2900,
-      "rotation2of3AvgCostEur": 4.72,
-      "rotation6DayCostEur": 28.3,
-      "rotationMonthCostEur": 141.48,
+      "rotation2of3AvgCostEur": 4.92,
+      "rotation6DayCostEur": 29.53,
+      "rotationMonthCostEur": 147.65,
       "rotationAllHardMet": true,
-      "planA_VeganSoySeitan": {
+      "planA1_VeganSoyPasta": {
         "feasible": true,
         "uricLimitUsed": 500,
-        "costEur": 4.53,
+        "costEur": 5,
         "kcal": 2900,
         "proteinG": 115,
-        "carbsG": 348.7,
-        "sugarG": 26.5,
+        "carbsG": 348.5,
+        "sugarG": 27.5,
         "fatG": 112.8,
         "fatPct": 35,
-        "fiberG": 41.8,
+        "fiberG": 37.4,
         "uricMg": 500,
-        "selenUg": 120.4,
+        "selenUg": 131.2,
         "hardMet": "33/33",
         "items": [
           {
             "id": "haferflocken",
             "name": "Haferflocken",
-            "qty100g": 0.6698,
-            "grams": 66.98,
-            "kcal": 237,
-            "costEur": 0.09
+            "qty100g": 0.4,
+            "grams": 40,
+            "kcal": 142,
+            "costEur": 0.054
           },
           {
             "id": "beerenmischung",
@@ -13311,18 +19701,18 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "zwiebeln_gegart",
             "name": "Zwiebeln gegart",
-            "qty100g": 0.4,
-            "grams": 40,
-            "kcal": 12,
-            "costEur": 0.032
+            "qty100g": 0.5,
+            "grams": 50,
+            "kcal": 15,
+            "costEur": 0.04
           },
           {
             "id": "tomatenmark",
             "name": "Tomatenmark",
-            "qty100g": 0.2,
-            "grams": 20,
-            "kcal": 15,
-            "costEur": 0.104
+            "qty100g": 0.3,
+            "grams": 30,
+            "kcal": 22,
+            "costEur": 0.156
           },
           {
             "id": "hefeflocken",
@@ -13343,10 +19733,10 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "olivenoel",
             "name": "Olivenöl",
-            "qty100g": 0.6272,
-            "grams": 62.72,
-            "kcal": 553,
-            "costEur": 0.502
+            "qty100g": 0.5156,
+            "grams": 51.56,
+            "kcal": 454,
+            "costEur": 0.412
           },
           {
             "id": "dessauer_leitungswasser",
@@ -13359,18 +19749,26 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "jodiertes_salz",
             "name": "Jodiertes Salz",
-            "qty100g": 0.0383,
-            "grams": 3.83,
+            "qty100g": 0.0397,
+            "grams": 3.97,
             "kcal": 0,
             "costEur": 0.002
           },
           {
             "id": "sonnenblumenkerne",
             "name": "Sonnenblumenkerne",
-            "qty100g": 0.05,
-            "grams": 5,
-            "kcal": 29,
-            "costEur": 0.018
+            "qty100g": 0.1699,
+            "grams": 16.99,
+            "kcal": 99,
+            "costEur": 0.059
+          },
+          {
+            "id": "spinat_tiefgefroren",
+            "name": "Spinat tiefgefroren",
+            "qty100g": 0.5533,
+            "grams": 55.33,
+            "kcal": 10,
+            "costEur": 0.133
           },
           {
             "id": "leinoel",
@@ -13381,28 +19779,12 @@ window.TIERS_VEGAN_1500_3000 = {
             "costEur": 0.06
           },
           {
-            "id": "teigwaren_spaghetti_allgemein_trocken",
-            "name": "Teigwaren / Spaghetti (allgemein, trocken)",
-            "qty100g": 1.2061,
-            "grams": 120.61,
-            "kcal": 425,
-            "costEur": 0.157
-          },
-          {
-            "id": "kartoffeln_ungeschaelt_gekocht",
-            "name": "Kartoffeln ungeschält gekocht",
-            "qty100g": 1.9031,
-            "grams": 190.31,
-            "kcal": 135,
-            "costEur": 0.285
-          },
-          {
             "id": "vantastic_minced_soy_sojagranulat",
             "name": "Vantastic Minced Soy (Sojagranulat)",
-            "qty100g": 0.7,
-            "grams": 70,
-            "kcal": 232,
-            "costEur": 0.322
+            "qty100g": 0.8849,
+            "grams": 88.49,
+            "kcal": 294,
+            "costEur": 0.407
           },
           {
             "id": "kikkoman_sojasauce",
@@ -13423,10 +19805,10 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "glasnudeln_trocken",
             "name": "Glasnudeln (trocken)",
-            "qty100g": 1.7868,
-            "grams": 178.68,
-            "kcal": 627,
-            "costEur": 0.715
+            "qty100g": 3.1473,
+            "grams": 314.73,
+            "kcal": 1105,
+            "costEur": 1.259
           },
           {
             "id": "dmbio_paranuss",
@@ -13461,12 +19843,221 @@ window.TIERS_VEGAN_1500_3000 = {
             "costEur": 0.113
           },
           {
-            "id": "calciumcitrat_pulver_vegan_21_ca",
-            "name": "Calciumcitrat Pulver (vegan, 21% Ca)",
-            "qty100g": 0.0002,
-            "grams": 0.02,
+            "id": "vegan_basis_kombi_b12_d3_jod_b2_b5_1_stueck",
+            "name": "Vegan-Basis-Kombi (B12/D3/Jod/B2/B5, 1 Stück)",
+            "qty100g": 1,
+            "grams": 1,
+            "kcal": 0,
+            "costEur": 0.15
+          },
+          {
+            "id": "neu_kuerbiskerne",
+            "name": "[NEU] Kürbiskerne",
+            "qty100g": 0.3293,
+            "grams": 32.93,
+            "kcal": 186,
+            "costEur": 0.263
+          },
+          {
+            "id": "neu_kakaopulver_schwach_entoelt",
+            "name": "[NEU] Kakaopulver schwach entölt",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 18,
+            "costEur": 0.043
+          }
+        ]
+      },
+      "planA2_VeganSoyKartoffel": {
+        "feasible": true,
+        "uricLimitUsed": 500,
+        "costEur": 4.68,
+        "kcal": 2900,
+        "proteinG": 115,
+        "carbsG": 348.2,
+        "sugarG": 26.3,
+        "fatG": 112.8,
+        "fatPct": 35,
+        "fiberG": 38.9,
+        "uricMg": 500,
+        "selenUg": 132.4,
+        "hardMet": "33/33",
+        "items": [
+          {
+            "id": "haferflocken",
+            "name": "Haferflocken",
+            "qty100g": 0.8,
+            "grams": 80,
+            "kcal": 283,
+            "costEur": 0.107
+          },
+          {
+            "id": "beerenmischung",
+            "name": "Beerenmischung",
+            "qty100g": 1,
+            "grams": 100,
+            "kcal": 44,
+            "costEur": 0.48
+          },
+          {
+            "id": "walnuesse",
+            "name": "Walnüsse",
+            "qty100g": 0.0218,
+            "grams": 2.18,
+            "kcal": 16,
+            "costEur": 0.02
+          },
+          {
+            "id": "karotte_gekocht",
+            "name": "Karotte gekocht",
+            "qty100g": 0.5,
+            "grams": 50,
+            "kcal": 9,
+            "costEur": 0.1
+          },
+          {
+            "id": "zwiebeln_gegart",
+            "name": "Zwiebeln gegart",
+            "qty100g": 0.4,
+            "grams": 40,
+            "kcal": 12,
+            "costEur": 0.032
+          },
+          {
+            "id": "tomatenmark",
+            "name": "Tomatenmark",
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 15,
+            "costEur": 0.104
+          },
+          {
+            "id": "hefeflocken",
+            "name": "Hefeflocken",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 14,
+            "costEur": 0.12
+          },
+          {
+            "id": "zitronensaft",
+            "name": "Zitronensaft",
+            "qty100g": 0.15,
+            "grams": 15,
+            "kcal": 4,
+            "costEur": 0.022
+          },
+          {
+            "id": "olivenoel",
+            "name": "Olivenöl",
+            "qty100g": 0.7231,
+            "grams": 72.31,
+            "kcal": 637,
+            "costEur": 0.578
+          },
+          {
+            "id": "dessauer_leitungswasser",
+            "name": "Dessauer Leitungswasser",
+            "qty100g": 40,
+            "grams": 4000,
             "kcal": 0,
             "costEur": 0
+          },
+          {
+            "id": "jodiertes_salz",
+            "name": "Jodiertes Salz",
+            "qty100g": 0.0394,
+            "grams": 3.94,
+            "kcal": 0,
+            "costEur": 0.002
+          },
+          {
+            "id": "sonnenblumenkerne",
+            "name": "Sonnenblumenkerne",
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 117,
+            "costEur": 0.07
+          },
+          {
+            "id": "leinoel",
+            "name": "Leinöl",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 44,
+            "costEur": 0.06
+          },
+          {
+            "id": "kartoffeln_ungeschaelt_gekocht",
+            "name": "Kartoffeln ungeschält gekocht",
+            "qty100g": 1.5,
+            "grams": 150,
+            "kcal": 107,
+            "costEur": 0.225
+          },
+          {
+            "id": "vantastic_minced_soy_sojagranulat",
+            "name": "Vantastic Minced Soy (Sojagranulat)",
+            "qty100g": 0.8184,
+            "grams": 81.84,
+            "kcal": 272,
+            "costEur": 0.376
+          },
+          {
+            "id": "kikkoman_sojasauce",
+            "name": "Kikkoman Sojasauce",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 4,
+            "costEur": 0.03
+          },
+          {
+            "id": "geraeuchertes_paprikapulver",
+            "name": "Geräuchertes Paprikapulver",
+            "qty100g": 0.02,
+            "grams": 2,
+            "kcal": 6,
+            "costEur": 0.04
+          },
+          {
+            "id": "glasnudeln_trocken",
+            "name": "Glasnudeln (trocken)",
+            "qty100g": 2.645,
+            "grams": 264.5,
+            "kcal": 928,
+            "costEur": 1.058
+          },
+          {
+            "id": "dmbio_paranuss",
+            "name": "dmBio Paranuss",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 28,
+            "costEur": 0.072
+          },
+          {
+            "id": "weizengluten_seitan_fix",
+            "name": "Weizengluten (Seitan-Fix)",
+            "qty100g": 0.3156,
+            "grams": 31.56,
+            "kcal": 119,
+            "costEur": 0.237
+          },
+          {
+            "id": "reisprotein_isolat_80",
+            "name": "Reisprotein-Isolat (80%)",
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 78,
+            "costEur": 0.38
+          },
+          {
+            "id": "algenoel_omega_3_epa_dha_vegan",
+            "name": "Algenöl Omega-3 (EPA+DHA, vegan)",
+            "qty100g": 0.005,
+            "grams": 0.5,
+            "kcal": 5,
+            "costEur": 0.113
           },
           {
             "id": "vegan_basis_kombi_b12_d3_jod_b2_b5_1_stueck",
@@ -13479,10 +20070,18 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "neu_kuerbiskerne",
             "name": "[NEU] Kürbiskerne",
-            "qty100g": 0.1092,
-            "grams": 10.92,
-            "kcal": 62,
-            "costEur": 0.087
+            "qty100g": 0.2156,
+            "grams": 21.56,
+            "kcal": 122,
+            "costEur": 0.173
+          },
+          {
+            "id": "neu_weisskohl_roh",
+            "name": "[NEU] Weißkohl roh",
+            "qty100g": 0.6,
+            "grams": 60,
+            "kcal": 19,
+            "costEur": 0.084
           },
           {
             "id": "neu_kakaopulver_schwach_entoelt",
@@ -13738,32 +20337,32 @@ window.TIERS_VEGAN_1500_3000 = {
     },
     {
       "kcal": 3000,
-      "rotation2of3AvgCostEur": 4.82,
-      "rotation6DayCostEur": 28.89,
-      "rotationMonthCostEur": 144.47,
+      "rotation2of3AvgCostEur": 5.02,
+      "rotation6DayCostEur": 30.15,
+      "rotationMonthCostEur": 150.73,
       "rotationAllHardMet": true,
-      "planA_VeganSoySeitan": {
+      "planA1_VeganSoyPasta": {
         "feasible": true,
         "uricLimitUsed": 500,
-        "costEur": 4.63,
+        "costEur": 5.11,
         "kcal": 3000,
         "proteinG": 115,
-        "carbsG": 364.9,
-        "sugarG": 26.5,
+        "carbsG": 364.7,
+        "sugarG": 27.6,
         "fatG": 116.7,
         "fatPct": 35,
-        "fiberG": 41.8,
+        "fiberG": 37.4,
         "uricMg": 500,
-        "selenUg": 121.5,
+        "selenUg": 132.1,
         "hardMet": "33/33",
         "items": [
           {
             "id": "haferflocken",
             "name": "Haferflocken",
-            "qty100g": 0.6412,
-            "grams": 64.12,
-            "kcal": 227,
-            "costEur": 0.086
+            "qty100g": 0.4,
+            "grams": 40,
+            "kcal": 142,
+            "costEur": 0.054
           },
           {
             "id": "beerenmischung",
@@ -13800,18 +20399,18 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "zwiebeln_gegart",
             "name": "Zwiebeln gegart",
-            "qty100g": 0.4,
-            "grams": 40,
-            "kcal": 12,
-            "costEur": 0.032
+            "qty100g": 0.5,
+            "grams": 50,
+            "kcal": 15,
+            "costEur": 0.04
           },
           {
             "id": "tomatenmark",
             "name": "Tomatenmark",
-            "qty100g": 0.2,
-            "grams": 20,
-            "kcal": 15,
-            "costEur": 0.104
+            "qty100g": 0.3,
+            "grams": 30,
+            "kcal": 22,
+            "costEur": 0.156
           },
           {
             "id": "hefeflocken",
@@ -13832,10 +20431,10 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "olivenoel",
             "name": "Olivenöl",
-            "qty100g": 0.6704,
-            "grams": 67.04,
-            "kcal": 591,
-            "costEur": 0.536
+            "qty100g": 0.5628,
+            "grams": 56.28,
+            "kcal": 496,
+            "costEur": 0.45
           },
           {
             "id": "dessauer_leitungswasser",
@@ -13848,18 +20447,26 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "jodiertes_salz",
             "name": "Jodiertes Salz",
-            "qty100g": 0.0382,
-            "grams": 3.82,
+            "qty100g": 0.0398,
+            "grams": 3.98,
             "kcal": 0,
             "costEur": 0.002
           },
           {
             "id": "sonnenblumenkerne",
             "name": "Sonnenblumenkerne",
-            "qty100g": 0.05,
-            "grams": 5,
-            "kcal": 29,
-            "costEur": 0.018
+            "qty100g": 0.1613,
+            "grams": 16.13,
+            "kcal": 94,
+            "costEur": 0.056
+          },
+          {
+            "id": "spinat_tiefgefroren",
+            "name": "Spinat tiefgefroren",
+            "qty100g": 0.5327,
+            "grams": 53.27,
+            "kcal": 10,
+            "costEur": 0.128
           },
           {
             "id": "leinoel",
@@ -13870,28 +20477,12 @@ window.TIERS_VEGAN_1500_3000 = {
             "costEur": 0.06
           },
           {
-            "id": "teigwaren_spaghetti_allgemein_trocken",
-            "name": "Teigwaren / Spaghetti (allgemein, trocken)",
-            "qty100g": 1.2574,
-            "grams": 125.74,
-            "kcal": 443,
-            "costEur": 0.163
-          },
-          {
-            "id": "kartoffeln_ungeschaelt_gekocht",
-            "name": "Kartoffeln ungeschält gekocht",
-            "qty100g": 1.9173,
-            "grams": 191.73,
-            "kcal": 136,
-            "costEur": 0.288
-          },
-          {
             "id": "vantastic_minced_soy_sojagranulat",
             "name": "Vantastic Minced Soy (Sojagranulat)",
-            "qty100g": 0.7,
-            "grams": 70,
-            "kcal": 232,
-            "costEur": 0.322
+            "qty100g": 0.8955,
+            "grams": 89.55,
+            "kcal": 297,
+            "costEur": 0.412
           },
           {
             "id": "kikkoman_sojasauce",
@@ -13912,10 +20503,10 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "glasnudeln_trocken",
             "name": "Glasnudeln (trocken)",
-            "qty100g": 1.9519,
-            "grams": 195.19,
-            "kcal": 685,
-            "costEur": 0.781
+            "qty100g": 3.3336,
+            "grams": 333.36,
+            "kcal": 1170,
+            "costEur": 1.333
           },
           {
             "id": "dmbio_paranuss",
@@ -13960,10 +20551,235 @@ window.TIERS_VEGAN_1500_3000 = {
           {
             "id": "neu_kuerbiskerne",
             "name": "[NEU] Kürbiskerne",
-            "qty100g": 0.1005,
-            "grams": 10.05,
-            "kcal": 57,
-            "costEur": 0.08
+            "qty100g": 0.3202,
+            "grams": 32.02,
+            "kcal": 181,
+            "costEur": 0.256
+          },
+          {
+            "id": "neu_kakaopulver_schwach_entoelt",
+            "name": "[NEU] Kakaopulver schwach entölt",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 18,
+            "costEur": 0.043
+          }
+        ]
+      },
+      "planA2_VeganSoyKartoffel": {
+        "feasible": true,
+        "uricLimitUsed": 500,
+        "costEur": 4.78,
+        "kcal": 3000,
+        "proteinG": 115,
+        "carbsG": 364.5,
+        "sugarG": 26.4,
+        "fatG": 116.7,
+        "fatPct": 35,
+        "fiberG": 38.9,
+        "uricMg": 500,
+        "selenUg": 133.8,
+        "hardMet": "33/33",
+        "items": [
+          {
+            "id": "haferflocken",
+            "name": "Haferflocken",
+            "qty100g": 0.8,
+            "grams": 80,
+            "kcal": 283,
+            "costEur": 0.107
+          },
+          {
+            "id": "beerenmischung",
+            "name": "Beerenmischung",
+            "qty100g": 1,
+            "grams": 100,
+            "kcal": 44,
+            "costEur": 0.48
+          },
+          {
+            "id": "walnuesse",
+            "name": "Walnüsse",
+            "qty100g": 0.0209,
+            "grams": 2.09,
+            "kcal": 15,
+            "costEur": 0.019
+          },
+          {
+            "id": "karotte_gekocht",
+            "name": "Karotte gekocht",
+            "qty100g": 0.5,
+            "grams": 50,
+            "kcal": 9,
+            "costEur": 0.1
+          },
+          {
+            "id": "zwiebeln_gegart",
+            "name": "Zwiebeln gegart",
+            "qty100g": 0.4,
+            "grams": 40,
+            "kcal": 12,
+            "costEur": 0.032
+          },
+          {
+            "id": "tomatenmark",
+            "name": "Tomatenmark",
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 15,
+            "costEur": 0.104
+          },
+          {
+            "id": "hefeflocken",
+            "name": "Hefeflocken",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 14,
+            "costEur": 0.12
+          },
+          {
+            "id": "zitronensaft",
+            "name": "Zitronensaft",
+            "qty100g": 0.15,
+            "grams": 15,
+            "kcal": 4,
+            "costEur": 0.022
+          },
+          {
+            "id": "olivenoel",
+            "name": "Olivenöl",
+            "qty100g": 0.7692,
+            "grams": 76.92,
+            "kcal": 678,
+            "costEur": 0.615
+          },
+          {
+            "id": "dessauer_leitungswasser",
+            "name": "Dessauer Leitungswasser",
+            "qty100g": 40,
+            "grams": 4000,
+            "kcal": 0,
+            "costEur": 0
+          },
+          {
+            "id": "jodiertes_salz",
+            "name": "Jodiertes Salz",
+            "qty100g": 0.0393,
+            "grams": 3.93,
+            "kcal": 0,
+            "costEur": 0.002
+          },
+          {
+            "id": "sonnenblumenkerne",
+            "name": "Sonnenblumenkerne",
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 117,
+            "costEur": 0.07
+          },
+          {
+            "id": "leinoel",
+            "name": "Leinöl",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 44,
+            "costEur": 0.06
+          },
+          {
+            "id": "kartoffeln_ungeschaelt_gekocht",
+            "name": "Kartoffeln ungeschält gekocht",
+            "qty100g": 1.5,
+            "grams": 150,
+            "kcal": 107,
+            "costEur": 0.225
+          },
+          {
+            "id": "vantastic_minced_soy_sojagranulat",
+            "name": "Vantastic Minced Soy (Sojagranulat)",
+            "qty100g": 0.8218,
+            "grams": 82.18,
+            "kcal": 273,
+            "costEur": 0.378
+          },
+          {
+            "id": "kikkoman_sojasauce",
+            "name": "Kikkoman Sojasauce",
+            "qty100g": 0.05,
+            "grams": 5,
+            "kcal": 4,
+            "costEur": 0.03
+          },
+          {
+            "id": "geraeuchertes_paprikapulver",
+            "name": "Geräuchertes Paprikapulver",
+            "qty100g": 0.02,
+            "grams": 2,
+            "kcal": 6,
+            "costEur": 0.04
+          },
+          {
+            "id": "glasnudeln_trocken",
+            "name": "Glasnudeln (trocken)",
+            "qty100g": 2.8322,
+            "grams": 283.22,
+            "kcal": 994,
+            "costEur": 1.133
+          },
+          {
+            "id": "dmbio_paranuss",
+            "name": "dmBio Paranuss",
+            "qty100g": 0.04,
+            "grams": 4,
+            "kcal": 28,
+            "costEur": 0.072
+          },
+          {
+            "id": "weizengluten_seitan_fix",
+            "name": "Weizengluten (Seitan-Fix)",
+            "qty100g": 0.32,
+            "grams": 32,
+            "kcal": 121,
+            "costEur": 0.24
+          },
+          {
+            "id": "reisprotein_isolat_80",
+            "name": "Reisprotein-Isolat (80%)",
+            "qty100g": 0.2,
+            "grams": 20,
+            "kcal": 78,
+            "costEur": 0.38
+          },
+          {
+            "id": "algenoel_omega_3_epa_dha_vegan",
+            "name": "Algenöl Omega-3 (EPA+DHA, vegan)",
+            "qty100g": 0.005,
+            "grams": 0.5,
+            "kcal": 5,
+            "costEur": 0.113
+          },
+          {
+            "id": "vegan_basis_kombi_b12_d3_jod_b2_b5_1_stueck",
+            "name": "Vegan-Basis-Kombi (B12/D3/Jod/B2/B5, 1 Stück)",
+            "qty100g": 1,
+            "grams": 1,
+            "kcal": 0,
+            "costEur": 0.15
+          },
+          {
+            "id": "neu_kuerbiskerne",
+            "name": "[NEU] Kürbiskerne",
+            "qty100g": 0.2006,
+            "grams": 20.06,
+            "kcal": 113,
+            "costEur": 0.16
+          },
+          {
+            "id": "neu_weisskohl_roh",
+            "name": "[NEU] Weißkohl roh",
+            "qty100g": 0.6,
+            "grams": 60,
+            "kcal": 19,
+            "costEur": 0.084
           },
           {
             "id": "neu_kakaopulver_schwach_entoelt",

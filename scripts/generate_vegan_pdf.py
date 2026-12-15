@@ -65,11 +65,11 @@ def format_item_line(it):
     if it["id"] == "dmbio_paranuss":
         return f"{name}: {g_str} (1 Nuss separat essen)"
     if it["id"] == "leinoel":
-        return f"{name}: {g_str} (kalt ins abgekühlte Porridge rühren — kein Schroten, 0 % Blausäure/Cadmium)"
+        return f"{name}: {g_str} (kalt ins Porridge — kein Schroten, 0 % Blausäure)"
     if it["id"] == "neu_kakaopulver_schwach_entoelt":
-        return f"{name}: {g_str} (gedeckelt auf 5 g/Tag, bevorzugt Westafrika wegen Cadmium)"
+        return f"{name}: {g_str} (max. 5 g/Tag, bevorzugt Westafrika)"
     if it["id"] == "neu_flohsamenschalen":
-        return f"{name}: {g_str} (falls > 0 g: in Porridge einrühren)"
+        return f"{name}: {g_str} (in Porridge einrühren)"
     if it["id"] == "hefeflocken":
         return f"{name}: {g_str} (erst am Ende unterrühren)"
     if it["id"] == "senfpulver_senfsaat_gemahlen":
@@ -83,15 +83,28 @@ def format_item_line(it):
     return f"{name}: {g_str}"
 
 
+def format_plan_cell(plan, st_small):
+    bf, main = group_plan_items(plan["items"])
+    bf_lines = "<br/>".join(format_item_line(x) for x in bf)
+    main_lines = "<br/>".join(format_item_line(x) for x in main)
+    txt = (
+        f"<b>{plan['costEur']:.2f} € · {plan['kcal']:.0f} kcal · {plan['proteinG']}g P · {plan['uricMg']:.0f}mg HS</b><br/>"
+        f"<b>Frühstück (Schoko-Porridge):</b><br/>{bf_lines}<br/>"
+        f"<i>+ 250 g Wasser, 4 g Stevia, 2 g Zimt</i><br/>"
+        f"<b>Hauptgericht & Extras:</b><br/>{main_lines}"
+    )
+    return Paragraph(txt, st_small)
+
+
 def build_pdf(out_path: Path):
     data = json.loads((REPO / "tiers_vegan_1500_3000.json").read_text(encoding="utf-8"))
     tiers = data["tiers"]
 
     styles = getSampleStyleSheet()
-    st_title = ParagraphStyle("T", parent=styles["Title"], fontName=FONT_BOLD, fontSize=16.5, leading=20, spaceAfter=5, textColor=colors.HexColor("#14532d"))
-    st_h2 = ParagraphStyle("H2", parent=styles["Heading2"], fontName=FONT_BOLD, fontSize=12, leading=15, spaceBefore=7, spaceAfter=4, textColor=colors.HexColor("#166534"))
-    st_body = ParagraphStyle("B", parent=styles["Normal"], fontName=FONT_REG, fontSize=8.6, leading=12.2, textColor=colors.HexColor("#1e293b"))
-    st_small = ParagraphStyle("S", parent=styles["Normal"], fontName=FONT_REG, fontSize=7.4, leading=10.2, textColor=colors.HexColor("#334155"))
+    st_title = ParagraphStyle("T", parent=styles["Title"], fontName=FONT_BOLD, fontSize=16, leading=19.5, spaceAfter=5, textColor=colors.HexColor("#14532d"))
+    st_h2 = ParagraphStyle("H2", parent=styles["Heading2"], fontName=FONT_BOLD, fontSize=11.8, leading=15, spaceBefore=6, spaceAfter=4, textColor=colors.HexColor("#166534"))
+    st_body = ParagraphStyle("B", parent=styles["Normal"], fontName=FONT_REG, fontSize=8.4, leading=12.0, textColor=colors.HexColor("#1e293b"))
+    st_small = ParagraphStyle("S", parent=styles["Normal"], fontName=FONT_REG, fontSize=7.0, leading=9.5, textColor=colors.HexColor("#334155"))
 
     doc = SimpleDocTemplate(
         str(out_path),
@@ -103,57 +116,56 @@ def build_pdf(out_path: Path):
     )
 
     story = []
-    story.append(Paragraph("100 % Veganer Ernährungsplan — Kalorien-Stufen 1.500 bis 3.000 kcal (ohne Sojaquark/Sojajoghurt)", st_title))
+    story.append(Paragraph("100 % Vegan — 3-Plan-Rotation (2× Soy-Seitan + 1× ohne Soy) · 1.500–3.000 kcal", st_title))
     story.append(Paragraph(
-        "Komplett pflanzliche Alternative auf Basis verifizierter BLS/USDA-Daten (inkl. Bereinigung biologisch inaktiver Pflanzen-B12/Vit-D-Scheinwerte). "
-        "Alle 16 Stufen (2/3 Rotation: 4 Tage Plan V-A + 2 Tage Plan V-B) erfüllen 100 % aller harten Constraints: Protein ≥ 115 g (PDCAAS ~1,0 durch Soja+Seitan+Reisprotein), "
+        "Komplett pflanzliche Alternative auf Basis verifizierter BLS/USDA-Daten (ohne Sojaquark/Sojajoghurt, inkl. Bereinigung inaktiver Pflanzen-B12/Vit-D-Scheinwerte). "
+        "Alle 48 Einzelpläne & 16 Rotationsstufen (2× V-A1 + 2× V-A2 + 2× V-B) erfüllen 100 % aller harten Constraints: Protein ≥ 115 g (PDCAAS ~1,0), "
         "Harnsäure ≤ 500 mg, Selen ≥ 70 µg, Zink ≥ 12 mg, Calcium ≥ 1.000 mg, Vit D ≥ 15 µg, EPA+DHA ≥ 0,30 g, B12 ≥ 4 µg, Jod ≥ 200 µg, Fett ≤ 35 %, B3-Äquiv ≥ 5 µg/kcal.",
         st_body,
     ))
     story.append(Spacer(1, 3 * mm))
 
-    story.append(Paragraph("1. Neues Frühstück & Zubereitungs-Konstanten (komplett ohne Sojajoghurt / Sojaquark)", st_h2))
+    story.append(Paragraph("1. Frühstück & 3-Plan-Rotation (2× V-A1 + 2× V-A2 + 2× V-B)", st_h2))
     rules_text = (
-        "• <b>Neues Einheits-Frühstück „Warmes Schoko-Beeren-Zimt-Porridge“ (oder 5-Tage-Baked-Oats-Kuchen):</b> Haferflocken (44–80 g) + <b>20 g Reisprotein-Isolat 80%</b> "
-        "(extrem purinarm mit nur 25 mg Harnsäure/100 g!) + <b>5 g Backkakao</b> (gedeckelt auf max. 5 g/Tag wegen Cadmium, bevorzugt konventioneller/Westafrika-Kakao) + "
-        "<b>2 g Ceylon-Zimt</b> + <b>4 g Flüssigstevia</b> + ~250 g Wasser kurz aufkochen (bzw. 20 Min. im Airfryer als Baked Oats). Direkt vor dem Essen <b>5 g kaltgepresstes Leinöl</b> "
-        "(0 % Blausäure, 0 % Cadmium, kein Schroten!), <b>100 g TK-Beeren</b> & Kerne einrühren. <i>Tausch-Option herzhaft:</i> 100 g Tofu als Kala-Namak-Rührtofu + 150 g Airfryer-Kartoffelecken. Dazu <b>4 g dmBio Paranuss</b> separat.<br/>"
-        "• <b>Plan V-A (4 von 6 Tagen = 2/3) — Airfryer Minced-Soy-Seitan-Chunks + Kartoffeln/Pasta/Karotte-Paprika:</b> <b>70 g Vantastic Minced Soy</b> in heißem Salzwasser einweichen, ausdrücken "
-        "und direkt mit <b>25 g Weizengluten (Seitan-Fix)</b>, 20 g Tomatenmark, <b>5 g Kikkoman Sojasauce</b>, <b>2 g geräuchertem Paprikapulver</b> & Olivenöl zu einem Teig verkneten -> ergibt "
-        "knusprige, saftige Nuggets aus dem Airfryer (kein trockenes Gebrösel!). Dazu Kartoffel-Wedges, Pasta/Glasnudeln, Karotte (Vit A!), Paprika (Vit C!) & am Tisch <b>4 g Hefeflocken</b>.<br/>"
-        "• <b>Plan V-B (2 von 6 Tagen = 1/3) — Brokkoli-Grünkohl-Bohnen-Tofu-Topf mit Seitan-Streifen & Myrosinase:</b> 80–94 g weiße Bohnen (12 h einweichen, 30 min vorkochen!), 50 g Naturtofu (Calciumsulfat), "
-        "36–44 g Seitan-Fix als krosse Streifen, 80 g Brokkoli TK, 60 g Grünkohl TK, 50 g Karotte, Kartoffeln & Glasnudeln. Nach dem Kochen <b>1 g Senfpulver</b> + <b>4 g Hefeflocken</b> einrühren.<br/>"
-        "• <b>Die 3 notwendigen veganen Mikronährstoff-Bausteine (transparent & günstig):</b> "
-        "(1) <b>0,5–1,2 g Algenöl/Tag</b> (z.B. SinoPlaSan ~20,90 €/100 ml -> EPA+DHA 333–800 mg, kalt aufgeträufelt); "
-        "(2) <b>0–2 g Calciumcitrat/Tag</b> (21% Ca, je nach Leitungswasserhärte); "
-        "(3) <b>1× Vegan-Basis-Kombi/Tag</b> (~15 ct/Tag für 10 µg B12, 25 µg D3, 100 µg Jod, 1,4 mg B2 & 3 mg B5 — z.B. als 1 Multi-Kapsel oder Einzeltropfen/Jodidtablette)."
+        "• <b>Einheits-Frühstück „Warmes Schoko-Beeren-Zimt-Porridge“:</b> Haferflocken + <b>20 g Reisprotein-Isolat 80%</b> + <b>5 g Backkakao</b> (max. 5 g wegen Cadmium, bevorzugt Westafrika) + "
+        "<b>2 g Ceylon-Zimt</b> + <b>4 g Flüssigstevia</b> + ~250 g Wasser kurz aufkochen (bzw. Baked Oats im Airfryer). Direkt vor dem Essen <b>5 g kaltgepresstes Leinöl</b> "
+        "(0 % Blausäure, 0 % Cadmium, kein Schroten!), <b>100 g TK-Beeren</b> & Kerne einrühren. Dazu <b>4 g dmBio Paranuss</b> separat.<br/>"
+        "• <b>Vegan A1 (2 von 6 Tagen = 1/3) — Minced-Soy-Seitan Mediterran mit Pasta, Paprika & Spinat:</b> Minced Soy + 25 g Weizengluten (Seitan-Fix), Tomatenmark, 5 g Kikkoman & 2 g geräuchertem Paprikapulver "
+        "zu knusprigen Airfryer-Chunks verkneten; dazu Pasta/Glasnudeln, Paprika TK, Spinat TK, Karotte & am Teller 4 g Hefeflocken.<br/>"
+        "• <b>Vegan A2 (2 von 6 Tagen = 1/3) — Minced-Soy-Seitan Deftig mit Kartoffel-Wedges & Weißkohl-Karotte:</b> Gleiche Airfryer Soy-Seitan-Chunks, dazu 150–400 g krosse Kartoffel-Wedges + "
+        "geschmorter Weißkohl (60–120 g) + Karotte (+ Glasnudeln ab höheren Stufen) als komplett pasta-freie Alternative.<br/>"
+        "• <b>Vegan B (2 von 6 Tagen = 1/3) — Brokkoli-Grünkohl-Bohnen-Tofu-Topf ohne Minced Soy:</b> 80–94 g weiße Bohnen (12 h einweichen, 30 min vorkochen!), 50 g Naturtofu, knusprige Seitan-Streifen, "
+        "80 g Brokkoli TK, 60 g Grünkohl TK, Karotte & Reis. Nach dem Kochen <b>1 g Senfpulver</b> + <b>4 g Hefeflocken</b> einrühren.<br/>"
+        "• <b>3 vegane Mikronährstoff-Bausteine:</b> (1) <b>0,5–1,2 g Algenöl/Tag</b> (EPA+DHA kalt aufträufeln), (2) <b>0–2 g Calciumcitrat/Tag</b> (21 % Ca), (3) <b>1× Vegan-Basis-Kombi/Tag</b> (B12, D3, Jod, B2, B5)."
     )
     story.append(Paragraph(rules_text, st_body))
     story.append(Spacer(1, 3 * mm))
 
-    story.append(Paragraph("2. Master-Übersicht aller 16 veganen Stufen (1.500–3.000 kcal) — 2/3-Rotation Ø/Tag", st_h2))
+    story.append(Paragraph("2. Master-Übersicht aller 16 veganen Stufen (1.500–3.000 kcal) — 3-Plan-Rotation Ø/Tag", st_h2))
     master_rows = [[
         "Stufe", "Ø €/Tag", "6-Tage €", "30-Tage €",
-        "Vegan A €", "Vegan B €", "Ø Prot.", "Ø KH (Zucker)",
-        "Ø Fett (%)", "Ø Ball.", "Ø Harnsäure", "Ø Selen", "Status"
+        "V-A1 €", "V-A2 €", "V-B €", "Ø Prot.", "Ø KH (Zucker)",
+        "Ø Fett (%)", "Ø Ball.", "Ø HS", "Ø Selen", "Status"
     ]]
     for t in tiers:
-        a = t["planA_VeganSoySeitan"]
+        a1 = t["planA1_VeganSoyPasta"]
+        a2 = t["planA2_VeganSoyKartoffel"]
         b = t["planB_VeganBrokkoliTofu"]
-        prot = (a["proteinG"] * 2 + b["proteinG"]) / 3
-        carbs = (a["carbsG"] * 2 + b["carbsG"]) / 3
-        sugar = (a["sugarG"] * 2 + b["sugarG"]) / 3
-        fat = (a["fatG"] * 2 + b["fatG"]) / 3
-        fat_pct = (a["fatPct"] * 2 + b["fatPct"]) / 3
-        fiber = (a["fiberG"] * 2 + b["fiberG"]) / 3
-        uric = (a["uricMg"] * 2 + b["uricMg"]) / 3
-        selen = (a["selenUg"] * 2 + b["selenUg"]) / 3
+        prot = (a1["proteinG"] + a2["proteinG"] + b["proteinG"]) / 3
+        carbs = (a1["carbsG"] + a2["carbsG"] + b["carbsG"]) / 3
+        sugar = (a1["sugarG"] + a2["sugarG"] + b["sugarG"]) / 3
+        fat = (a1["fatG"] + a2["fatG"] + b["fatG"]) / 3
+        fat_pct = (a1["fatPct"] + a2["fatPct"] + b["fatPct"]) / 3
+        fiber = (a1["fiberG"] + a2["fiberG"] + b["fiberG"]) / 3
+        uric = (a1["uricMg"] + a2["uricMg"] + b["uricMg"]) / 3
+        selen = (a1["selenUg"] + a2["selenUg"] + b["selenUg"]) / 3
         master_rows.append([
             f"{t['kcal']} kcal",
             f"{t['rotation2of3AvgCostEur']:.2f} €",
             f"{t['rotation6DayCostEur']:.2f} €",
             f"{t['rotationMonthCostEur']:.2f} €",
-            f"{a['costEur']:.2f} €",
+            f"{a1['costEur']:.2f} €",
+            f"{a2['costEur']:.2f} €",
             f"{b['costEur']:.2f} €",
             f"{prot:.1f} g",
             f"{carbs:.1f} ({sugar:.0f}) g",
@@ -168,7 +180,7 @@ def build_pdf(out_path: Path):
     tbl_master.setStyle(TableStyle([
         ("FONTNAME", (0, 0), (-1, 0), FONT_BOLD),
         ("FONTNAME", (0, 1), (-1, -1), FONT_REG),
-        ("FONTSIZE", (0, 0), (-1, -1), 7.5),
+        ("FONTSIZE", (0, 0), (-1, -1), 7.2),
         ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#14532d")),
         ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
         ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.HexColor("#f0fdf4"), colors.white]),
@@ -177,59 +189,59 @@ def build_pdf(out_path: Path):
         ("ALIGN", (-1, 0), (-1, -1), "CENTER"),
         ("TEXTCOLOR", (-1, 1), (-1, -1), colors.HexColor("#15803d")),
         ("FONTNAME", (-1, 1), (-1, -1), FONT_BOLD),
-        ("TOPPADDING", (0, 0), (-1, -1), 3.0),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 3.0),
+        ("TOPPADDING", (0, 0), (-1, -1), 2.8),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 2.8),
     ]))
     story.append(tbl_master)
 
     story.append(PageBreak())
-    story.append(Paragraph("3. Exakte Gramm-Pläne pro Kalorien-Stufe (100 % Vegan: V-A 4/6 Tage vs. V-B 2/6 Tage)", st_h2))
+    story.append(Paragraph("3. Exakte Gramm-Pläne pro Kalorien-Stufe (Vegan A1 2/6 · Vegan A2 2/6 · Vegan B 2/6)", st_h2))
     story.append(Spacer(1, 2 * mm))
 
-    for chunk_start in range(0, len(tiers), 4):
-        chunk = tiers[chunk_start:chunk_start + 4]
+    for chunk_start in range(0, len(tiers), 2):
+        chunk = tiers[chunk_start:chunk_start + 2]
         rows = [[
-            "Stufe & Kosten",
-            "Vegan A (4/6): Schoko-Porridge",
-            "Vegan A (4/6): Minced-Soy-Seitan & Extras",
-            "Vegan B (2/6): Schoko-Porridge",
-            "Vegan B (2/6): Brokkoli-Bohnen-Tofu & Extras",
+            "Stufe & 3-Plan-Ø",
+            "Vegan A1 (2/6): Soy-Seitan Pasta-Spinat",
+            "Vegan A2 (2/6): Soy-Seitan Kartoffel-Weißkohl",
+            "Vegan B (2/6): Brokkoli-Bohnen-Tofu (ohne Soy)",
         ]]
         for t in chunk:
-            a = t["planA_VeganSoySeitan"]
+            a1 = t["planA1_VeganSoyPasta"]
+            a2 = t["planA2_VeganSoyKartoffel"]
             b = t["planB_VeganBrokkoliTofu"]
-            a_bf, a_main = group_plan_items(a["items"])
-            b_bf, b_main = group_plan_items(b["items"])
             col0 = Paragraph(
-                f"<b>{t['kcal']} kcal</b><br/>"
+                f"<b>{t['kcal']} kcal</b><br/><br/>"
                 f"Ø/Tag: <b>{t['rotation2of3AvgCostEur']:.2f} €</b><br/>"
                 f"6 Tage: <b>{t['rotation6DayCostEur']:.2f} €</b><br/>"
                 f"Monat: {t['rotationMonthCostEur']:.2f} €<br/><br/>"
-                f"V-A: {a['costEur']:.2f} € · {a['proteinG']}g P<br/>"
-                f"V-B: {b['costEur']:.2f} € · {b['proteinG']}g P",
+                f"V-A1: {a1['costEur']:.2f} €<br/>"
+                f"V-A2: {a2['costEur']:.2f} €<br/>"
+                f"V-B: {b['costEur']:.2f} €",
                 st_small,
             )
-            col1 = Paragraph("<br/>".join(format_item_line(x) for x in a_bf) + "<br/><i>+ 250 g Wasser, 4 g Stevia, 2 g Zimt</i>", st_small)
-            col2 = Paragraph("<br/>".join(format_item_line(x) for x in a_main), st_small)
-            col3 = Paragraph("<br/>".join(format_item_line(x) for x in b_bf) + "<br/><i>+ 250 g Wasser, 4 g Stevia, 2 g Zimt</i>", st_small)
-            col4 = Paragraph("<br/>".join(format_item_line(x) for x in b_main), st_small)
-            rows.append([col0, col1, col2, col3, col4])
+            rows.append([
+                col0,
+                format_plan_cell(a1, st_small),
+                format_plan_cell(a2, st_small),
+                format_plan_cell(b, st_small),
+            ])
 
-        col_widths = [34 * mm, 56 * mm, 65 * mm, 55 * mm, 63 * mm]
+        col_widths = [35 * mm, 79 * mm, 79 * mm, 80 * mm]
         tbl = Table(rows, colWidths=col_widths, repeatRows=1)
         tbl.setStyle(TableStyle([
             ("FONTNAME", (0, 0), (-1, 0), FONT_BOLD),
-            ("FONTSIZE", (0, 0), (-1, 0), 7.6),
+            ("FONTSIZE", (0, 0), (-1, 0), 7.4),
             ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#166534")),
             ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
             ("VALIGN", (0, 0), (-1, -1), "TOP"),
             ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.HexColor("#f0fdf4"), colors.white]),
             ("GRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#bbf7d0")),
-            ("TOPPADDING", (0, 0), (-1, -1), 3.8),
-            ("BOTTOMPADDING", (0, 0), (-1, -1), 3.8),
+            ("TOPPADDING", (0, 0), (-1, -1), 3.3),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 3.3),
         ]))
         story.append(tbl)
-        if chunk_start + 4 < len(tiers):
+        if chunk_start + 2 < len(tiers):
             story.append(PageBreak())
 
     doc.build(story)

@@ -21,14 +21,13 @@ async function loadSolver() {
   return ctx.solver || ctx.window.solver;
 }
 
-function buildPlanBaseState(isSoyDay) {
+function buildPlanBaseState(planKey) {
   const foodsDb = JSON.parse(fs.readFileSync(path.join(REPO, 'foods.json'), 'utf-8')).foods;
   const crDb = JSON.parse(fs.readFileSync(path.join(REPO, 'constraints.json'), 'utf-8'));
 
   const constraints = JSON.parse(JSON.stringify(crDb.constraints));
   const ratios = JSON.parse(JSON.stringify(crDb.ratios));
 
-  // Standard user profile constraints (with Selen >= 70 ENABLED via 4g dmBio Paranuss!)
   constraints.protein_min.value = 115;
   constraints.sugar_max.value = 45;
   constraints.vit_d_min.value = 15;
@@ -38,15 +37,14 @@ function buildPlanBaseState(isSoyDay) {
   constraints.zink_min.value = 12000;
   constraints.uric_acid_max.value = 500;
 
-  // Practical ratio bounds (using Niacin equivalents in solver_core!)
   ratios.fat_percent_max.value = 35;
   ratios.vit_b3_kcal_min.enabled = true;
   ratios.vit_b3_kcal_min.value = 5.0;
-  ratios.ph_ca_max.enabled = false; // Legumes/soy naturally exceed 1.2 (informational)
-  ratios.zn_cu_min.enabled = false; // Soy naturally copper-rich (informational)
-  ratios.k_na_min.enabled = false;  // Checked carefully in report
+  ratios.ph_ca_max.enabled = false;
+  ratios.zn_cu_min.enabled = false;
+  ratios.k_na_min.enabled = false;
 
-  const rules = isSoyDay ? {
+  const cBase = {
     magerquark: [2.5, 5.5],
     beerenmischung: [1.0, 1.0],
     haferflocken: [0.0, 0.6],
@@ -54,15 +52,11 @@ function buildPlanBaseState(isSoyDay) {
     leinoel: [0.05, 0.12],
     neu_flohsamenschalen: [0.0, 0.10],
     dmbio_paranuss: [0.04, 0.04],
-    vantastic_minced_soy_sojagranulat: [1.0, 1.0],
     hefeflocken: [0.04, 0.12],
     kikkoman_sojasauce: [0.05, 0.05],
     geraeuchertes_paprikapulver: [0.02, 0.02],
     olivenoel: [0.05, 0.85],
     tomatenmark: [0.20, 0.30],
-    teigwaren_spaghetti_allgemein_trocken: [0.0, 2.2],
-    glasnudeln_trocken: [0.0, 3.8],
-    paprikaschoten_tk: [0.50, 0.80],
     zwiebeln_gegart: [0.40, 0.50],
     sonnenblumenkerne: [0.05, 0.15],
     huehnerei_vollei: [0.60, 1.80],
@@ -71,34 +65,39 @@ function buildPlanBaseState(isSoyDay) {
     eierschalenpulver: [0.0, 0.01],
     jodiertes_salz: [0.02, 0.045],
     dessauer_leitungswasser: [25.0, 40.0]
-  } : {
-    magerquark: [2.5, 5.5],
-    beerenmischung: [1.0, 1.0],
-    haferflocken: [0.0, 0.6],
-    walnuesse: [0.0, 0.3],
-    leinoel: [0.05, 0.12],
-    neu_flohsamenschalen: [0.0, 0.10],
-    dmbio_paranuss: [0.04, 0.04],
-    weisse_bohnen_getrocknet: [1.0, 1.25],
-    brokkoli_tiefgefroren: [0.80, 1.20],
-    gruenkohl_tk: [0.60, 0.90],
-    huehnerei_vollei: [1.20, 2.40],
-    dorschleber_roh: [0.15, 0.18],
-    olivenoel: [0.0, 0.85],
-    tomatenmark: [0.20, 0.30],
-    zwiebeln_gegart: [0.40, 0.50],
-    sonnenblumenkerne: [0.05, 0.15],
-    hefeflocken: [0.04, 0.12],
-    kikkoman_sojasauce: [0.05, 0.05],
-    geraeuchertes_paprikapulver: [0.02, 0.02],
-    senfpulver_senfsaat_gemahlen: [0.01, 0.01],
-    reis: [0.0, 2.2],
-    glasnudeln_trocken: [0.0, 3.8],
-    zitronensaft: [0.25, 0.25],
-    eierschalenpulver: [0.0, 0.01],
-    jodiertes_salz: [0.02, 0.045],
-    dessauer_leitungswasser: [25.0, 40.0]
   };
+
+  let rules;
+  if (planKey === 'planA1') {
+    rules = {
+      ...cBase,
+      vantastic_minced_soy_sojagranulat: [1.0, 1.0],
+      teigwaren_spaghetti_allgemein_trocken: [0.0, 2.2],
+      glasnudeln_trocken: [0.0, 3.8],
+      paprikaschoten_tk: [0.50, 0.80]
+    };
+  } else if (planKey === 'planA2') {
+    rules = {
+      ...cBase,
+      vantastic_minced_soy_sojagranulat: [1.0, 1.0],
+      kartoffeln_ungeschaelt_gekocht: [1.5, 5.0],
+      glasnudeln_trocken: [0.0, 3.8],
+      karotte_gekocht: [0.50, 1.0],
+      neu_weisskohl_roh: [0.60, 1.2]
+    };
+  } else {
+    rules = {
+      ...cBase,
+      olivenoel: [0.0, 0.85],
+      huehnerei_vollei: [1.20, 2.40],
+      weisse_bohnen_getrocknet: [1.0, 1.25],
+      brokkoli_tiefgefroren: [0.80, 1.20],
+      gruenkohl_tk: [0.60, 0.90],
+      senfpulver_senfsaat_gemahlen: [0.01, 0.01],
+      reis: [0.0, 2.2],
+      glasnudeln_trocken: [0.0, 3.8]
+    };
+  }
 
   foodsDb.forEach(f => {
     if (rules[f.id]) {
@@ -118,7 +117,6 @@ function buildPlanBaseState(isSoyDay) {
 (async () => {
   const solver = await loadSolver();
 
-  // First try strict uric <= 500 across all 1600-3000; if a tier fails hardMode at 500, check min feasible uric limit (e.g. 550 or 600 athlete profile)
   function solveWithAutoProfile(baseState, from, to, step) {
     const out = [];
     for (let kcal = from; kcal <= to; kcal += step) {
@@ -149,95 +147,67 @@ function buildPlanBaseState(isSoyDay) {
     return out;
   }
 
-  const stateA = buildPlanBaseState(true);
-  const stateB = buildPlanBaseState(false);
+  const stateA1 = buildPlanBaseState('planA1');
+  const stateA2 = buildPlanBaseState('planA2');
+  const stateB = buildPlanBaseState('planB');
 
-  const sweepA = solveWithAutoProfile(stateA, 1500, 3000, 100);
+  const sweepA1 = solveWithAutoProfile(stateA1, 1500, 3000, 100);
+  const sweepA2 = solveWithAutoProfile(stateA2, 1500, 3000, 100);
   const sweepB = solveWithAutoProfile(stateB, 1500, 3000, 100);
 
-  console.log('=== CLEAN DB VERIFICATION: PLAN A (2/3-Tag: Minced Soy) ===');
-  sweepA.forEach(t => {
-    const dials = ['magerquark', 'haferflocken', 'walnuesse', 'leinoel', 'neu_flohsamenschalen', 'olivenoel', 'teigwaren_spaghetti_allgemein_trocken', 'glasnudeln_trocken', 'hefeflocken', 'sonnenblumenkerne', 'huehnerei_vollei']
-      .map(id => {
-        const it = (t.items || []).find(x => x.id === id);
-        return it ? `${id.split('_')[0]}:${Math.round(it.gramsOrUnits)}g` : null;
-      }).filter(Boolean).join(', ');
-    console.log(`${t.kcalTarget} kcal | OK=${t.feasible && t.allHardMet} | Cost=${(t.totalCostEur||0).toFixed(2)}€ | Uric=${(t.achieved?.uric_acid||0).toFixed(0)}/${t.uricLimitUsed} | Se=${(t.achieved?.selen||0).toFixed(0)}µg | ${dials}`);
-    if (!t.allHardMet || !t.allRatiosMet) console.log('   Violations:', t.violations.map(v => `${v.key}:${v.achieved.toFixed(1)} vs ${v.limit}`));
+  const compactItems = (res) => (res.items || []).map(it => ({
+    id: it.id,
+    name: it.name,
+    qty100g: Number(it.qty100g.toFixed(4)),
+    grams: Number(it.gramsOrUnits.toFixed(2)),
+    kcal: Math.round(it.kcal),
+    costEur: Number(it.costEur.toFixed(3))
+  }));
+
+  const formatPlanSummary = (r) => ({
+    feasible: r.feasible && r.allHardMet,
+    uricLimitUsed: r.uricLimitUsed,
+    costEur: Number(r.totalCostEur.toFixed(2)),
+    kcal: Number(r.totalKcal.toFixed(1)),
+    proteinG: Number(r.macros.proteinG.toFixed(1)),
+    carbsG: Number(r.macros.carbsG.toFixed(1)),
+    sugarG: Number(r.macros.sugarG.toFixed(1)),
+    fatG: Number(r.macros.fatG.toFixed(1)),
+    fatPct: Number(r.macros.fatPct9.toFixed(1)),
+    fiberG: Number(r.macros.fiberG.toFixed(1)),
+    uricMg: Number((r.achieved.uric_acid || 0).toFixed(1)),
+    selenUg: Number((r.achieved.selen || 0).toFixed(1)),
+    hardMet: `${r.hardMetCount}/${r.hardTotalCount}`,
+    items: compactItems(r)
   });
 
-  console.log('\n=== CLEAN DB VERIFICATION: PLAN B (1/3-Tag: Brokkoli-Grünkohl-Bohnen) ===');
-  sweepB.forEach(t => {
-    const dials = ['magerquark', 'haferflocken', 'walnuesse', 'leinoel', 'neu_flohsamenschalen', 'olivenoel', 'reis', 'glasnudeln_trocken', 'weisse_bohnen_getrocknet', 'hefeflocken', 'sonnenblumenkerne', 'huehnerei_vollei']
-      .map(id => {
-        const it = (t.items || []).find(x => x.id === id);
-        return it ? `${id.split('_')[0]}:${Math.round(it.gramsOrUnits)}g` : null;
-      }).filter(Boolean).join(', ');
-    console.log(`${t.kcalTarget} kcal | OK=${t.feasible && t.allHardMet} | Cost=${(t.totalCostEur||0).toFixed(2)}€ | Uric=${(t.achieved?.uric_acid||0).toFixed(0)}/${t.uricLimitUsed} | Se=${(t.achieved?.selen||0).toFixed(0)}µg | ${dials}`);
-    if (!t.allHardMet || !t.allRatiosMet) console.log('   Violations:', t.violations.map(v => `${v.key}:${v.achieved.toFixed(1)} vs ${v.limit}`));
-  });
-
-  // Compute 2:1 Rotation Summary and save compact tiers_1500_3000.json for the web UI!
-  const tiersSummary = sweepA.map((a, idx) => {
+  const tiersSummary = sweepA1.map((a1, idx) => {
+    const a2 = sweepA2[idx];
     const b = sweepB[idx];
-    const rotCost = (2 * a.totalCostEur + b.totalCostEur) / 3;
-    const rotState = JSON.parse(JSON.stringify(stateA));
-    if (rotState.constraints.energy_min) rotState.constraints.energy_min.value = a.kcalTarget;
-    if (rotState.constraints.energy_max) rotState.constraints.energy_max.value = a.kcalTarget + 20;
-    const avgPlan = core.combineRotation(rotState, [a, b], [2, 1], { useNiacinEquivalents: true });
-    const compactItems = (res) => (res.items || []).map(it => ({
-      id: it.id,
-      name: it.name,
-      qty100g: Number(it.qty100g.toFixed(4)),
-      grams: Number(it.gramsOrUnits.toFixed(2)),
-      kcal: Math.round(it.kcal),
-      costEur: Number(it.costEur.toFixed(3))
-    }));
+    const rotCost = (a1.totalCostEur + a2.totalCostEur + b.totalCostEur) / 3;
+    const rotState = JSON.parse(JSON.stringify(stateA1));
+    if (rotState.constraints.energy_min) rotState.constraints.energy_min.value = a1.kcalTarget;
+    if (rotState.constraints.energy_max) rotState.constraints.energy_max.value = a1.kcalTarget + 20;
+    const avgPlan = core.combineRotation(rotState, [a1, a2, b], [1, 1, 1], { useNiacinEquivalents: true });
+
+    console.log(`${a1.kcalTarget} kcal | Rot Ø=${rotCost.toFixed(2)}€ | A1=${a1.totalCostEur.toFixed(2)}€ A2=${a2.totalCostEur.toFixed(2)}€ B=${b.totalCostEur.toFixed(2)}€ | rotOK=${avgPlan.allHardMet}`);
+
     return {
-      kcal: a.kcalTarget,
+      kcal: a1.kcalTarget,
       rotation2of3AvgCostEur: Number(rotCost.toFixed(2)),
       rotation6DayCostEur: Number((rotCost * 6).toFixed(2)),
       rotationMonthCostEur: Number((rotCost * 30).toFixed(2)),
       rotationAllHardMet: avgPlan.allHardMet,
-      planA_MincedSoy: {
-        feasible: a.feasible && a.allHardMet,
-        uricLimitUsed: a.uricLimitUsed,
-        costEur: Number(a.totalCostEur.toFixed(2)),
-        kcal: Number(a.totalKcal.toFixed(1)),
-        proteinG: Number(a.macros.proteinG.toFixed(1)),
-        carbsG: Number(a.macros.carbsG.toFixed(1)),
-        sugarG: Number(a.macros.sugarG.toFixed(1)),
-        fatG: Number(a.macros.fatG.toFixed(1)),
-        fatPct: Number(a.macros.fatPct9.toFixed(1)),
-        fiberG: Number(a.macros.fiberG.toFixed(1)),
-        uricMg: Number((a.achieved.uric_acid || 0).toFixed(1)),
-        selenUg: Number((a.achieved.selen || 0).toFixed(1)),
-        hardMet: `${a.hardMetCount}/${a.hardTotalCount}`,
-        items: compactItems(a)
-      },
-      planB_BrokkoliBohnen: {
-        feasible: b.feasible && b.allHardMet,
-        uricLimitUsed: b.uricLimitUsed,
-        costEur: Number(b.totalCostEur.toFixed(2)),
-        kcal: Number(b.totalKcal.toFixed(1)),
-        proteinG: Number(b.macros.proteinG.toFixed(1)),
-        carbsG: Number(b.macros.carbsG.toFixed(1)),
-        sugarG: Number(b.macros.sugarG.toFixed(1)),
-        fatG: Number(b.macros.fatG.toFixed(1)),
-        fatPct: Number(b.macros.fatPct9.toFixed(1)),
-        fiberG: Number(b.macros.fiberG.toFixed(1)),
-        uricMg: Number((b.achieved.uric_acid || 0).toFixed(1)),
-        selenUg: Number((b.achieved.selen || 0).toFixed(1)),
-        hardMet: `${b.hardMetCount}/${b.hardTotalCount}`,
-        items: compactItems(b)
-      }
+      planA1_MincedSoyPasta: formatPlanSummary(a1),
+      planA2_MincedSoyKartoffel: formatPlanSummary(a2),
+      planB_BrokkoliBohnen: formatPlanSummary(b)
     };
   });
 
   fs.writeFileSync(path.join(REPO, 'tiers_1500_3000.json'), JSON.stringify({
     generatedAt: new Date().toISOString(),
-    rotation: '2/3 Minced Soy + 1/3 Brokkoli-Grünkohl-Bohnen',
+    rotation: '3-Plan-Rotation (je 1/3): A1 Minced Soy Pasta + A2 Minced Soy Kartoffel-Weißkohl + B Brokkoli-Grünkohl-Bohnen',
     tiers: tiersSummary
   }, null, 2), 'utf-8');
-  console.log('\nSaved tiers_1500_3000.json with', tiersSummary.length, 'tiers!');
+  console.log('\nSaved tiers_1500_3000.json with', tiersSummary.length, 'tiers (48 classic plans)!');
 })();

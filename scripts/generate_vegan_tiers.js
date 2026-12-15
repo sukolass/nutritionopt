@@ -14,7 +14,7 @@ async function loadSolver() {
   return ctx.solver || ctx.window.solver;
 }
 
-function buildVeganBaseState(isSoySeitanDay) {
+function buildVeganBaseState(planKey) {
   const foodsDb = JSON.parse(fs.readFileSync(path.join(REPO, 'foods.json'), 'utf-8')).foods;
   const crDb = JSON.parse(fs.readFileSync(path.join(REPO, 'constraints.json'), 'utf-8'));
 
@@ -54,7 +54,6 @@ function buildVeganBaseState(isSoySeitanDay) {
     tomatenmark: [0.20, 0.30],
     zwiebeln_gegart: [0.40, 0.50],
     karotte_gekocht: [0.50, 0.80],
-    kartoffeln_ungeschaelt_gekocht: [0.0, 4.0],
     sonnenblumenkerne: [0.05, 0.20],
     neu_kuerbiskerne: [0.0, 0.50],
     algenoel_omega_3_epa_dha_vegan: [0.005, 0.012],
@@ -67,22 +66,34 @@ function buildVeganBaseState(isSoySeitanDay) {
     vitamin_e_tropfen: [0.0, 1.0]
   };
 
-  const rules = isSoySeitanDay
-    ? {
-        ...common,
-        vantastic_minced_soy_sojagranulat: [0.70, 1.0],
-        paprikaschoten_tk: [0.50, 0.80],
-        teigwaren_spaghetti_allgemein_trocken: [0.0, 2.2]
-      }
-    : {
-        ...common,
-        weisse_bohnen_getrocknet: [0.80, 1.25],
-        rewe_naturtofu: [0.50, 1.50],
-        brokkoli_tiefgefroren: [0.80, 1.20],
-        gruenkohl_tk: [0.60, 0.90],
-        senfpulver_senfsaat_gemahlen: [0.01, 0.01],
-        reis: [0.0, 2.2]
-      };
+  let rules;
+  if (planKey === 'veganA1') {
+    rules = {
+      ...common,
+      vantastic_minced_soy_sojagranulat: [0.70, 1.0],
+      paprikaschoten_tk: [0.50, 0.80],
+      spinat_tiefgefroren: [0.50, 1.20],
+      teigwaren_spaghetti_allgemein_trocken: [0.0, 2.2]
+    };
+  } else if (planKey === 'veganA2') {
+    rules = {
+      ...common,
+      vantastic_minced_soy_sojagranulat: [0.70, 1.0],
+      kartoffeln_ungeschaelt_gekocht: [1.5, 5.0],
+      neu_weisskohl_roh: [0.60, 1.2]
+    };
+  } else {
+    rules = {
+      ...common,
+      kartoffeln_ungeschaelt_gekocht: [0.0, 4.0],
+      weisse_bohnen_getrocknet: [0.80, 1.25],
+      rewe_naturtofu: [0.50, 1.50],
+      brokkoli_tiefgefroren: [0.80, 1.20],
+      gruenkohl_tk: [0.60, 0.90],
+      senfpulver_senfsaat_gemahlen: [0.01, 0.01],
+      reis: [0.0, 2.2]
+    };
+  }
 
   foodsDb.forEach(f => {
     if (rules[f.id]) {
@@ -101,10 +112,12 @@ function buildVeganBaseState(isSoySeitanDay) {
 
 (async () => {
   const solver = await loadSolver();
-  const stateA = buildVeganBaseState(true);
-  const stateB = buildVeganBaseState(false);
+  const stateA1 = buildVeganBaseState('veganA1');
+  const stateA2 = buildVeganBaseState('veganA2');
+  const stateB = buildVeganBaseState('veganB');
 
-  const sweepA = core.solveCalorieSweep(stateA, { from: 1500, to: 3000, step: 100, useNiacinEquivalents: true, hardMode: true }, solver);
+  const sweepA1 = core.solveCalorieSweep(stateA1, { from: 1500, to: 3000, step: 100, useNiacinEquivalents: true, hardMode: true }, solver);
+  const sweepA2 = core.solveCalorieSweep(stateA2, { from: 1500, to: 3000, step: 100, useNiacinEquivalents: true, hardMode: true }, solver);
   const sweepB = core.solveCalorieSweep(stateB, { from: 1500, to: 3000, step: 100, useNiacinEquivalents: true, hardMode: true }, solver);
 
   const compactItems = (res) => (res.items || []).map(it => ({
@@ -116,65 +129,54 @@ function buildVeganBaseState(isSoySeitanDay) {
     costEur: Number(it.costEur.toFixed(3))
   }));
 
-  const tiersSummary = sweepA.map((a, idx) => {
-    const b = sweepB[idx];
-    if (!a.feasible || !a.allHardMet || !b.feasible || !b.allHardMet) {
-      throw new Error(`Vegan tier ${a.kcalTarget} failed hardMode! A=${a.feasible}/${a.allHardMet} B=${b.feasible}/${b.allHardMet}`);
-    }
-    const rotCost = (2 * a.totalCostEur + b.totalCostEur) / 3;
-    const rotState = JSON.parse(JSON.stringify(stateA));
-    rotState.constraints.energy_min.value = a.kcalTarget;
-    rotState.constraints.energy_max.value = a.kcalTarget + 20;
-    const avgPlan = core.combineRotation(rotState, [a, b], [2, 1], { useNiacinEquivalents: true });
+  const formatPlanSummary = (r) => ({
+    feasible: r.feasible && r.allHardMet,
+    uricLimitUsed: 500,
+    costEur: Number(r.totalCostEur.toFixed(2)),
+    kcal: Number(r.totalKcal.toFixed(1)),
+    proteinG: Number(r.macros.proteinG.toFixed(1)),
+    carbsG: Number(r.macros.carbsG.toFixed(1)),
+    sugarG: Number(r.macros.sugarG.toFixed(1)),
+    fatG: Number(r.macros.fatG.toFixed(1)),
+    fatPct: Number(r.macros.fatPct9.toFixed(1)),
+    fiberG: Number(r.macros.fiberG.toFixed(1)),
+    uricMg: Number((r.achieved.uric_acid || 0).toFixed(1)),
+    selenUg: Number((r.achieved.selen || 0).toFixed(1)),
+    hardMet: `${r.hardMetCount}/${r.hardTotalCount}`,
+    items: compactItems(r)
+  });
 
-    console.log(`${a.kcalTarget} kcal | Rot Ø=${rotCost.toFixed(2)}€ | A=${a.totalCostEur.toFixed(2)}€ (HS=${a.achieved.uric_acid.toFixed(0)}, Se=${a.achieved.selen.toFixed(0)}) | B=${b.totalCostEur.toFixed(2)}€ (HS=${b.achieved.uric_acid.toFixed(0)}, Se=${b.achieved.selen.toFixed(0)}) | rotOK=${avgPlan.allHardMet}`);
+  const tiersSummary = sweepA1.map((a1, idx) => {
+    const a2 = sweepA2[idx];
+    const b = sweepB[idx];
+    if (!a1.feasible || !a1.allHardMet || !a2.feasible || !a2.allHardMet || !b.feasible || !b.allHardMet) {
+      throw new Error(`Vegan tier ${a1.kcalTarget} failed hardMode! A1=${a1.feasible}/${a1.allHardMet} A2=${a2.feasible}/${a2.allHardMet} B=${b.feasible}/${b.allHardMet}`);
+    }
+    const rotCost = (a1.totalCostEur + a2.totalCostEur + b.totalCostEur) / 3;
+    const rotState = JSON.parse(JSON.stringify(stateA1));
+    rotState.constraints.energy_min.value = a1.kcalTarget;
+    rotState.constraints.energy_max.value = a1.kcalTarget + 20;
+    const avgPlan = core.combineRotation(rotState, [a1, a2, b], [1, 1, 1], { useNiacinEquivalents: true });
+
+    console.log(`${a1.kcalTarget} kcal | Rot Ø=${rotCost.toFixed(2)}€ | V-A1=${a1.totalCostEur.toFixed(2)}€ V-A2=${a2.totalCostEur.toFixed(2)}€ V-B=${b.totalCostEur.toFixed(2)}€ | rotOK=${avgPlan.allHardMet}`);
 
     return {
-      kcal: a.kcalTarget,
+      kcal: a1.kcalTarget,
       rotation2of3AvgCostEur: Number(rotCost.toFixed(2)),
       rotation6DayCostEur: Number((rotCost * 6).toFixed(2)),
       rotationMonthCostEur: Number((rotCost * 30).toFixed(2)),
       rotationAllHardMet: avgPlan.allHardMet,
-      planA_VeganSoySeitan: {
-        feasible: a.feasible && a.allHardMet,
-        uricLimitUsed: 500,
-        costEur: Number(a.totalCostEur.toFixed(2)),
-        kcal: Number(a.totalKcal.toFixed(1)),
-        proteinG: Number(a.macros.proteinG.toFixed(1)),
-        carbsG: Number(a.macros.carbsG.toFixed(1)),
-        sugarG: Number(a.macros.sugarG.toFixed(1)),
-        fatG: Number(a.macros.fatG.toFixed(1)),
-        fatPct: Number(a.macros.fatPct9.toFixed(1)),
-        fiberG: Number(a.macros.fiberG.toFixed(1)),
-        uricMg: Number((a.achieved.uric_acid || 0).toFixed(1)),
-        selenUg: Number((a.achieved.selen || 0).toFixed(1)),
-        hardMet: `${a.hardMetCount}/${a.hardTotalCount}`,
-        items: compactItems(a)
-      },
-      planB_VeganBrokkoliTofu: {
-        feasible: b.feasible && b.allHardMet,
-        uricLimitUsed: 500,
-        costEur: Number(b.totalCostEur.toFixed(2)),
-        kcal: Number(b.totalKcal.toFixed(1)),
-        proteinG: Number(b.macros.proteinG.toFixed(1)),
-        carbsG: Number(b.macros.carbsG.toFixed(1)),
-        sugarG: Number(b.macros.sugarG.toFixed(1)),
-        fatG: Number(b.macros.fatG.toFixed(1)),
-        fatPct: Number(b.macros.fatPct9.toFixed(1)),
-        fiberG: Number(b.macros.fiberG.toFixed(1)),
-        uricMg: Number((b.achieved.uric_acid || 0).toFixed(1)),
-        selenUg: Number((b.achieved.selen || 0).toFixed(1)),
-        hardMet: `${b.hardMetCount}/${b.hardTotalCount}`,
-        items: compactItems(b)
-      }
+      planA1_VeganSoyPasta: formatPlanSummary(a1),
+      planA2_VeganSoyKartoffel: formatPlanSummary(a2),
+      planB_VeganBrokkoliTofu: formatPlanSummary(b)
     };
   });
 
   fs.writeFileSync(path.join(REPO, 'tiers_vegan_1500_3000.json'), JSON.stringify({
     generatedAt: new Date().toISOString(),
-    rotation: '100% Vegan: 2/3 Schoko-Porridge + Minced-Soy-Seitan & 1/3 Schoko-Porridge + Brokkoli-Bohnen-Tofu',
+    rotation: '100% Vegan 3-Plan-Rotation (je 1/3): V-A1 Minced-Soy-Seitan Pasta-Spinat + V-A2 Minced-Soy-Seitan Kartoffel-Weißkohl + V-B Brokkoli-Bohnen-Tofu',
     tiers: tiersSummary
   }, null, 2), 'utf-8');
 
-  console.log('\nSaved tiers_vegan_1500_3000.json with', tiersSummary.length, 'tiers!');
+  console.log('\nSaved tiers_vegan_1500_3000.json with', tiersSummary.length, 'tiers (48 vegan plans)!');
 })();

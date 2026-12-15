@@ -1735,138 +1735,124 @@ function migrateAppStateToV2(state) {
   }
 }
 
+const CLASSIC_BASE_RULES = {
+  magerquark: [2.5, 5.5],
+  beerenmischung: [1.0, 1.0],
+  haferflocken: [0.0, 0.6],
+  walnuesse: [0.0, 0.3],
+  leinoel: [0.05, 0.12],
+  neu_flohsamenschalen: [0.0, 0.10],
+  dmbio_paranuss: [0.04, 0.04],
+  hefeflocken: [0.04, 0.12],
+  kikkoman_sojasauce: [0.05, 0.05],
+  geraeuchertes_paprikapulver: [0.02, 0.02],
+  olivenoel: [0.05, 0.85],
+  tomatenmark: [0.20, 0.30],
+  zwiebeln_gegart: [0.40, 0.50],
+  sonnenblumenkerne: [0.05, 0.15],
+  huehnerei_vollei: [0.60, 1.80],
+  dorschleber_roh: [0.15, 0.18],
+  zitronensaft: [0.25, 0.25],
+  eierschalenpulver: [0.0, 0.01],
+  jodiertes_salz: [0.02, 0.045],
+  dessauer_leitungswasser: [25.0, 40.0]
+};
+
+const VEGAN_BASE_RULES = {
+  haferflocken: [0.40, 0.80],
+  beerenmischung: [1.0, 1.0],
+  neu_kakaopulver_schwach_entoelt: [0.05, 0.05],
+  leinoel: [0.05, 0.12],
+  neu_flohsamenschalen: [0.0, 0.10],
+  walnuesse: [0.0, 0.30],
+  dmbio_paranuss: [0.04, 0.04],
+  reisprotein_isolat_80: [0.20, 0.50],
+  weizengluten_seitan_fix: [0.25, 0.85],
+  hefeflocken: [0.04, 0.06],
+  kikkoman_sojasauce: [0.05, 0.05],
+  geraeuchertes_paprikapulver: [0.02, 0.02],
+  olivenoel: [0.0, 0.85],
+  tomatenmark: [0.20, 0.30],
+  zwiebeln_gegart: [0.40, 0.50],
+  karotte_gekocht: [0.50, 0.80],
+  sonnenblumenkerne: [0.05, 0.20],
+  neu_kuerbiskerne: [0.0, 0.50],
+  algenoel_omega_3_epa_dha_vegan: [0.005, 0.012],
+  calciumcitrat_pulver_vegan_21_ca: [0.0, 0.05],
+  vegan_basis_kombi_b12_d3_jod_b2_b5_1_stueck: [1, 1],
+  zitronensaft: [0.15, 0.25],
+  jodiertes_salz: [0.02, 0.045],
+  dessauer_leitungswasser: [25.0, 40.0],
+  glasnudeln_trocken: [0.0, 3.8],
+  vitamin_e_tropfen: [0.0, 1.0]
+};
+
 const NUTRITION_PRESETS = {
-  planA: {
-    label: 'Plan A: Minced Soy (2/3)',
+  planA1: {
+    label: 'Plan A1: Minced Soy Pasta (1/3)',
     rules: {
-      magerquark: [2.5, 5.5],
-      beerenmischung: [1.0, 1.0],
-      haferflocken: [0.0, 0.6],
-      walnuesse: [0.0, 0.3],
-      leinoel: [0.05, 0.12],
-      neu_flohsamenschalen: [0.0, 0.10],
-      dmbio_paranuss: [0.04, 0.04],
+      ...CLASSIC_BASE_RULES,
       vantastic_minced_soy_sojagranulat: [1.0, 1.0],
-      hefeflocken: [0.04, 0.12],
-      kikkoman_sojasauce: [0.05, 0.05],
-      geraeuchertes_paprikapulver: [0.02, 0.02],
-      olivenoel: [0.05, 0.85],
-      tomatenmark: [0.20, 0.30],
       teigwaren_spaghetti_allgemein_trocken: [0.0, 2.2],
       glasnudeln_trocken: [0.0, 3.8],
-      paprikaschoten_tk: [0.50, 0.80],
-      zwiebeln_gegart: [0.40, 0.50],
-      sonnenblumenkerne: [0.05, 0.15],
-      huehnerei_vollei: [0.60, 1.80],
-      dorschleber_roh: [0.15, 0.18],
-      zitronensaft: [0.25, 0.25],
-      eierschalenpulver: [0.0, 0.01],
-      jodiertes_salz: [0.02, 0.045],
-      dessauer_leitungswasser: [25.0, 40.0]
+      paprikaschoten_tk: [0.50, 0.80]
+    }
+  },
+  planA2: {
+    label: 'Plan A2: Minced Soy Kartoffel-Weißkohl (1/3)',
+    rules: {
+      ...CLASSIC_BASE_RULES,
+      vantastic_minced_soy_sojagranulat: [1.0, 1.0],
+      kartoffeln_ungeschaelt_gekocht: [1.5, 5.0],
+      glasnudeln_trocken: [0.0, 3.8],
+      karotte_gekocht: [0.50, 1.0],
+      neu_weisskohl_roh: [0.60, 1.2]
     }
   },
   planB: {
     label: 'Plan B: Brokkoli-Grünkohl-Bohnen (1/3)',
     rules: {
-      magerquark: [2.5, 5.5],
-      beerenmischung: [1.0, 1.0],
-      haferflocken: [0.0, 0.6],
-      walnuesse: [0.0, 0.3],
-      leinoel: [0.05, 0.12],
-      neu_flohsamenschalen: [0.0, 0.10],
-      dmbio_paranuss: [0.04, 0.04],
+      ...CLASSIC_BASE_RULES,
+      olivenoel: [0.0, 0.85],
+      huehnerei_vollei: [1.20, 2.40],
       weisse_bohnen_getrocknet: [1.0, 1.25],
       brokkoli_tiefgefroren: [0.80, 1.20],
       gruenkohl_tk: [0.60, 0.90],
-      huehnerei_vollei: [1.20, 2.40],
-      dorschleber_roh: [0.15, 0.18],
-      olivenoel: [0.0, 0.85],
-      tomatenmark: [0.20, 0.30],
-      zwiebeln_gegart: [0.40, 0.50],
-      sonnenblumenkerne: [0.05, 0.15],
-      hefeflocken: [0.04, 0.12],
-      kikkoman_sojasauce: [0.05, 0.05],
-      geraeuchertes_paprikapulver: [0.02, 0.02],
       senfpulver_senfsaat_gemahlen: [0.01, 0.01],
       reis: [0.0, 2.2],
-      glasnudeln_trocken: [0.0, 3.8],
-      zitronensaft: [0.25, 0.25],
-      eierschalenpulver: [0.0, 0.01],
-      jodiertes_salz: [0.02, 0.045],
-      dessauer_leitungswasser: [25.0, 40.0]
+      glasnudeln_trocken: [0.0, 3.8]
     }
   },
-  veganA: {
-    label: 'Vegan A: Schoko-Porridge + Minced-Soy-Seitan (2/3)',
+  veganA1: {
+    label: 'Vegan A1: Porridge + Soy-Seitan Pasta-Spinat (1/3)',
     rules: {
-      haferflocken: [0.40, 0.80],
-      beerenmischung: [1.0, 1.0],
-      neu_kakaopulver_schwach_entoelt: [0.05, 0.05],
-      leinoel: [0.05, 0.12],
-      neu_flohsamenschalen: [0.0, 0.10],
-      walnuesse: [0.0, 0.30],
-      dmbio_paranuss: [0.04, 0.04],
-      reisprotein_isolat_80: [0.20, 0.50],
-      weizengluten_seitan_fix: [0.25, 0.85],
+      ...VEGAN_BASE_RULES,
       vantastic_minced_soy_sojagranulat: [0.70, 1.0],
-      hefeflocken: [0.04, 0.06],
-      kikkoman_sojasauce: [0.05, 0.05],
-      geraeuchertes_paprikapulver: [0.02, 0.02],
-      olivenoel: [0.0, 0.85],
-      tomatenmark: [0.20, 0.30],
-      zwiebeln_gegart: [0.40, 0.50],
-      karotte_gekocht: [0.50, 0.80],
       paprikaschoten_tk: [0.50, 0.80],
-      kartoffeln_ungeschaelt_gekocht: [0.0, 4.0],
-      sonnenblumenkerne: [0.05, 0.20],
-      neu_kuerbiskerne: [0.0, 0.50],
-      teigwaren_spaghetti_allgemein_trocken: [0.0, 2.2],
-      glasnudeln_trocken: [0.0, 3.8],
-      algenoel_omega_3_epa_dha_vegan: [0.005, 0.012],
-      calciumcitrat_pulver_vegan_21_ca: [0.0, 0.05],
-      vegan_basis_kombi_b12_d3_jod_b2_b5_1_stueck: [1, 1],
-      zitronensaft: [0.15, 0.25],
-      jodiertes_salz: [0.02, 0.045],
-      dessauer_leitungswasser: [25.0, 40.0],
-      vitamin_e_tropfen: [0.0, 1.0]
+      spinat_tiefgefroren: [0.50, 1.20],
+      teigwaren_spaghetti_allgemein_trocken: [0.0, 2.2]
+    }
+  },
+  veganA2: {
+    label: 'Vegan A2: Porridge + Soy-Seitan Kartoffel-Weißkohl (1/3)',
+    rules: {
+      ...VEGAN_BASE_RULES,
+      vantastic_minced_soy_sojagranulat: [0.70, 1.0],
+      kartoffeln_ungeschaelt_gekocht: [1.5, 5.0],
+      neu_weisskohl_roh: [0.60, 1.2]
     }
   },
   veganB: {
-    label: 'Vegan B: Schoko-Porridge + Brokkoli-Bohnen-Tofu (1/3)',
+    label: 'Vegan B: Porridge + Brokkoli-Bohnen-Tofu (1/3)',
     rules: {
-      haferflocken: [0.40, 0.80],
-      beerenmischung: [1.0, 1.0],
-      neu_kakaopulver_schwach_entoelt: [0.05, 0.05],
-      leinoel: [0.05, 0.12],
-      neu_flohsamenschalen: [0.0, 0.10],
-      walnuesse: [0.0, 0.30],
-      dmbio_paranuss: [0.04, 0.04],
-      reisprotein_isolat_80: [0.20, 0.50],
-      weizengluten_seitan_fix: [0.25, 0.85],
+      ...VEGAN_BASE_RULES,
+      kartoffeln_ungeschaelt_gekocht: [0.0, 4.0],
       weisse_bohnen_getrocknet: [0.80, 1.25],
       rewe_naturtofu: [0.50, 1.50],
       brokkoli_tiefgefroren: [0.80, 1.20],
       gruenkohl_tk: [0.60, 0.90],
       senfpulver_senfsaat_gemahlen: [0.01, 0.01],
-      hefeflocken: [0.04, 0.06],
-      kikkoman_sojasauce: [0.05, 0.05],
-      geraeuchertes_paprikapulver: [0.02, 0.02],
-      olivenoel: [0.0, 0.85],
-      tomatenmark: [0.20, 0.30],
-      zwiebeln_gegart: [0.40, 0.50],
-      karotte_gekocht: [0.50, 0.80],
-      kartoffeln_ungeschaelt_gekocht: [0.0, 4.0],
-      sonnenblumenkerne: [0.05, 0.20],
-      neu_kuerbiskerne: [0.0, 0.50],
-      reis: [0.0, 2.2],
-      glasnudeln_trocken: [0.0, 3.8],
-      algenoel_omega_3_epa_dha_vegan: [0.005, 0.012],
-      calciumcitrat_pulver_vegan_21_ca: [0.0, 0.05],
-      vegan_basis_kombi_b12_d3_jod_b2_b5_1_stueck: [1, 1],
-      zitronensaft: [0.15, 0.25],
-      jodiertes_salz: [0.02, 0.045],
-      dessauer_leitungswasser: [25.0, 40.0],
-      vitamin_e_tropfen: [0.0, 1.0]
+      reis: [0.0, 2.2]
     }
   }
 };
@@ -1904,7 +1890,8 @@ function setTargetCalories(kcal, { save = true, render = true } = {}) {
 
 function applyNutritionPreset(presetId, targetKcal) {
   const kcal = Number(targetKcal) || (appState.constraints.energy_min ? appState.constraints.energy_min.value : 1800) || 1800;
-  if (presetId === 'open') {
+  const resolvedPresetId = presetId === 'planA' ? 'planA1' : (presetId === 'veganA' ? 'veganA1' : presetId);
+  if (resolvedPresetId === 'open') {
     const baseFoods = (window.INITIAL_APP_STATE && window.INITIAL_APP_STATE.foods) || [];
     const baseByName = {};
     baseFoods.forEach(f => { baseByName[f.lebensmittel] = f; });
@@ -1915,8 +1902,8 @@ function applyNutritionPreset(presetId, targetKcal) {
       f.max_qty = bf && typeof bf.max_qty === 'number' ? bf.max_qty : 100;
     });
     setTargetCalories(kcal, { save: false, render: false });
-  } else if (NUTRITION_PRESETS[presetId]) {
-    const rules = NUTRITION_PRESETS[presetId].rules;
+  } else if (NUTRITION_PRESETS[resolvedPresetId]) {
+    const rules = NUTRITION_PRESETS[resolvedPresetId].rules;
     const slugify = window.NutritionOptCore ? window.NutritionOptCore.slugifyFoodId : (x => x);
     appState.foods.forEach(f => {
       const id = f.id || slugify(f.lebensmittel);
@@ -2113,19 +2100,23 @@ function renderTiersTab(viewMode, dietMode) {
 
   if (isVegan) {
     if (currentTierView === 'rotation') {
-      banner.innerHTML = '<strong>🌱 100 % Vegan (ohne Sojaquark / Sojajoghurt) — 2/3-Rotation:</strong> Frühstück als <em>Warmes Schoko-Beeren-Zimt-Porridge</em> (Haferflocken + 20 g Reisprotein 80% + 5 g Backkakao [max. 5 g wegen Cadmium, bevorzugt Westafrika] + 5 g kaltes Leinöl [0 % Blausäure/Cadmium, kein Schroten] + Beeren + 4 g Paranuss separat). 4 Tage <em>Vegan A</em> (70 g Minced Soy + 25 g Seitan als knusprige Airfryer-Chunks + Kartoffeln/Pasta) + 2 Tage <em>Vegan B</em> (Brokkoli-Grünkohl-Bohnen-Tofu-Topf + Seitan + 1 g Senfpulver). Mikronährstoffe: Algenöl EPA+DHA, Calciumcitrat & 1× Vegan-Basis (B12/D3/Jod/B2/B5). Alle Stufen erfüllen 100 % aller harten Constraints.';
-    } else if (currentTierView === 'planA') {
-      banner.innerHTML = '<strong>🌱 Vegan A — Schoko-Porridge & Airfryer Minced-Soy-Seitan (4 von 6 Tagen):</strong> Frühstück mit 5 g kaltem Leinöl (kein Schroten, 0 % Blausäure) & 5 g Backkakao (max. 5 g wegen Cadmium). 70 g Minced Soy + 25 g Weizengluten verknetet ergeben bissfeste, knusprige Airfryer-Nuggets (PDCAAS ~1,0 durch Lysin+Methionin!). Ohne tierische Produkte, 0 % Sojajoghurt.';
+      banner.innerHTML = '<strong>🌱 100 % Vegan — 3-Plan-Rotation (2× V-A1 + 2× V-A2 + 2× V-B = 2/3 Soy + 1/3 ohne):</strong> Frühstück als <em>Warmes Schoko-Beeren-Zimt-Porridge</em> (Haferflocken + 20 g Reisprotein 80% + 5 g Backkakao [max. 5 g wegen Cadmium, bevorzugt Westafrika] + 5 g kaltes Leinöl [0 % Blausäure/Cadmium, kein Schroten] + Beeren + 4 g Paranuss separat). <strong>2 Tage V-A1</strong> (Minced-Soy-Seitan mit Pasta, Paprika & Spinat), <strong>2 Tage V-A2</strong> (Minced-Soy-Seitan mit Airfryer-Kartoffel-Wedges & Weißkohl-Karotte), <strong>2 Tage V-B</strong> (Brokkoli-Grünkohl-Bohnen-Tofu-Topf + Seitan + Reis + 1 g Senfpulver).';
+    } else if (currentTierView === 'planA1') {
+      banner.innerHTML = '<strong>🌱 Vegan A1 — Minced-Soy-Seitan Pasta-Spinat (2 von 6 Tagen):</strong> 70 g Minced Soy + 25 g Seitan als knusprige Airfryer-Chunks mit Pasta/Glasnudeln, Paprika & Spinat. Frühstück mit 5 g kaltem Leinöl & 5 g Backkakao.';
+    } else if (currentTierView === 'planA2') {
+      banner.innerHTML = '<strong>🌱 Vegan A2 — Minced-Soy-Seitan Kartoffel-Wedges & Weißkohl-Karotte (2 von 6 Tagen):</strong> 70 g Minced Soy + 25 g Seitan mit krossen Kartoffel-Wedges & geschmortem Weißkohl-Karotten-Gemüse. Komplett ohne Pasta, als echte deftige Abwechslung zu V-A1.';
     } else {
-      banner.innerHTML = '<strong>🌱 Vegan B — Schoko-Porridge & Brokkoli-Grünkohl-Bohnen-Tofu (2 von 6 Tagen):</strong> Frühstück mit 5 g kaltem Leinöl & 5 g Backkakao (Westafrika empfohlen). 80–94 g weiße Bohnen + 50 g Naturtofu + knuspriges Seitan-Topping + 80 g Brokkoli + 60 g Grünkohl + 1 g Senfpulver (erst nach dem Kochen!) + 4 g Hefeflocken frisch am Teller.';
+      banner.innerHTML = '<strong>🌱 Vegan B — Brokkoli-Grünkohl-Bohnen-Tofu-Topf (2 von 6 Tagen, ohne Minced Soy):</strong> 80–94 g weiße Bohnen + 50 g Naturtofu + knuspriges Seitan-Topping + 80 g Brokkoli + 60 g Grünkohl + Reis + 1 g Senfpulver (erst nach dem Kochen!) + 4 g Hefeflocken frisch am Teller.';
     }
   } else {
     if (currentTierView === 'rotation') {
-      banner.innerHTML = '<strong>6-Tage-Rotationsmodell (2/3 Minced Soy + 1/3 Brokkoli-Grünkohl-Bohnen):</strong> Frühstück mit 5 g kaltgepresstem Leinöl (0 % Blausäure/Cadmium, kein Schroten). 4 Tage <em>Plan A</em> (100 g Vantastic Minced Soy = 45,99 ct/Tag aus 15-kg-Gebinde à 68,99 €) + 2 Tage <em>Plan B</em> (120–125 g weiße Bohnen + Brokkoli + Grünkohl + 1 g Senfpulver frisch). Alle Stufen erfüllen <strong>Protein ≥ 115 g</strong>, <strong>Harnsäure ≤ 500 mg</strong>, <strong>Selen ≥ 70 µg</strong> (durch 4 g dmBio Paranuss separat), <strong>Zink ≥ 12 mg</strong>, <strong>Vit D ≥ 15 µg</strong> (15–16 g/Tag Dorschleber, an 2 Tagen separat), <strong>EPA+DHA ≥ 0,30 g</strong> und <strong>Fettanteil ≤ 35 %</strong>.';
-    } else if (currentTierView === 'planA') {
-      banner.innerHTML = '<strong>Plan A — Vantastic Minced Soy (4 von 6 Tagen):</strong> Salzwasser-Rehydrierung + leicht ausdrücken, Marinade mit Olivenöl, Tomatenmark, 5 g Kikkoman & 2 g geräuchertem Paprikapulver (Airfryer), 4 g Hefeflocken frisch am Tisch. Frühstück: Quark + 180 g Wasser + 4 g Flüssigstevia + 2 g Ceylon-Zimt + 100 g TK-Beeren + Walnüsse + 5 g kaltes Leinöl [0 % Blausäure/Cadmium, kein Schroten] (4 g Paranuss & Dorschleber separat).';
+      banner.innerHTML = '<strong>🥛 Klassisch — 3-Plan-Rotation (2× A1 + 2× A2 + 2× B = 2/3 Minced Soy + 1/3 ohne):</strong> Frühstück mit Quark + 180 g Wasser + 4 g Flüssigstevia + 2 g Ceylon-Zimt + <strong>5 g kaltem Leinöl</strong> (0 % Blausäure/Cadmium) + Beeren + 4 g Paranuss separat (Dorschleber an 2 Tagen separat). <strong>2 Tage Plan A1</strong> (Minced Soy Airfryer + Pasta/Glasnudeln + Paprika), <strong>2 Tage Plan A2</strong> (Minced Soy Airfryer + Kartoffel-Wedges + Weißkohl-Karotten-Pfanne), <strong>2 Tage Plan B</strong> (Brokkoli-Grünkohl-Bohnen-Topf + 1 g Senfpulver). Alle 96 Pläne erfüllen 100 % aller harten Constraints.';
+    } else if (currentTierView === 'planA1') {
+      banner.innerHTML = '<strong>🍝 Plan A1 — Minced Soy Pasta-Bowl (2 von 6 Tagen):</strong> 100 g Minced Soy in Salzwasser rehydriert + Olivenöl-Tomatenmark-Kikkoman-Paprika-Marinade (Airfryer) + Spaghetti/Glasnudeln + Paprika TK + 4 g Hefeflocken frisch am Teller.';
+    } else if (currentTierView === 'planA2') {
+      banner.innerHTML = '<strong>🥔 Plan A2 — Minced Soy Kartoffel-Wedges & Weißkohl-Karotten-Pfanne (2 von 6 Tagen):</strong> 100 g Minced Soy wie in A1 aus dem Airfryer, aber komplett andere Beilage: 150–400 g krosse Kartoffel-Wedges + deftige Weißkohl-Karotten-Zwiebel-Pfanne (+ Glasnudeln ab höheren Stufen) + 4 g Hefeflocken.';
     } else {
-      banner.innerHTML = '<strong>Plan B — Brokkoli-Grünkohl-Bohnen-Topf (2 von 6 Tagen):</strong> 120–125 g weiße Bohnen getrocknet + 80 g Brokkoli TK + 60 g Grünkohl TK + Reis/Glasnudeln + 1 g Senfpulver (Myrosinase!) & 4 g Hefeflocken erst nach dem Erhitzen unterrühren. Frühstück identisch (Quark + 5 g kaltes Leinöl, ohne Sojaflocken), 4 g Paranuss & Dorschleber separat.';
+      banner.innerHTML = '<strong>🥦 Plan B — Brokkoli-Grünkohl-Bohnen-Topf (2 von 6 Tagen, ohne Minced Soy):</strong> 120–125 g weiße Bohnen getrocknet + 80 g Brokkoli TK + 60 g Grünkohl TK + Reis/Glasnudeln + 1 g Senfpulver (Myrosinase!) & 4 g Hefeflocken erst nach dem Erhitzen unterrühren.';
     }
   }
 
@@ -2134,33 +2125,31 @@ function renderTiersTab(viewMode, dietMode) {
   html += '</tr></thead><tbody>';
 
   dataset.tiers.forEach(tier => {
-    const a = isVegan ? tier.planA_VeganSoySeitan : tier.planA_MincedSoy;
+    const a1 = isVegan ? tier.planA1_VeganSoyPasta : tier.planA1_MincedSoyPasta;
+    const a2 = isVegan ? tier.planA2_VeganSoyKartoffel : tier.planA2_MincedSoyKartoffel;
     const b = isVegan ? tier.planB_VeganBrokkoliTofu : tier.planB_BrokkoliBohnen;
     let costDay, cost6, cost30, prot, carbs, sugar, fat, fatPct, fiber, uric, selen, ok;
-    if (currentTierView === 'planA') {
-      costDay = a.costEur; cost6 = +(a.costEur * 6).toFixed(2); cost30 = +(a.costEur * 30).toFixed(2);
-      prot = a.proteinG; carbs = a.carbsG; sugar = a.sugarG; fat = a.fatG; fatPct = a.fatPct;
-      fiber = a.fiberG; uric = a.uricMg; selen = a.selenUg; ok = a.feasible && a.hardMet;
-    } else if (currentTierView === 'planB') {
-      costDay = b.costEur; cost6 = +(b.costEur * 6).toFixed(2); cost30 = +(b.costEur * 30).toFixed(2);
-      prot = b.proteinG; carbs = b.carbsG; sugar = b.sugarG; fat = b.fatG; fatPct = b.fatPct;
-      fiber = b.fiberG; uric = b.uricMg; selen = b.selenUg; ok = b.feasible && b.hardMet;
+    const activeSingle = currentTierView === 'planA1' ? a1 : (currentTierView === 'planA2' ? a2 : (currentTierView === 'planB' ? b : null));
+    if (activeSingle) {
+      costDay = activeSingle.costEur; cost6 = +(activeSingle.costEur * 6).toFixed(2); cost30 = +(activeSingle.costEur * 30).toFixed(2);
+      prot = activeSingle.proteinG; carbs = activeSingle.carbsG; sugar = activeSingle.sugarG; fat = activeSingle.fatG; fatPct = activeSingle.fatPct;
+      fiber = activeSingle.fiberG; uric = activeSingle.uricMg; selen = activeSingle.selenUg; ok = activeSingle.feasible && activeSingle.hardMet;
     } else {
       costDay = tier.rotation2of3AvgCostEur; cost6 = tier.rotation6DayCostEur; cost30 = tier.rotationMonthCostEur;
-      prot = +((a.proteinG * 2 + b.proteinG) / 3).toFixed(1);
-      carbs = +((a.carbsG * 2 + b.carbsG) / 3).toFixed(1);
-      sugar = +((a.sugarG * 2 + b.sugarG) / 3).toFixed(1);
-      fat = +((a.fatG * 2 + b.fatG) / 3).toFixed(1);
-      fatPct = +((a.fatPct * 2 + b.fatPct) / 3).toFixed(1);
-      fiber = +((a.fiberG * 2 + b.fiberG) / 3).toFixed(1);
-      uric = +((a.uricMg * 2 + b.uricMg) / 3).toFixed(1);
-      selen = +((a.selenUg * 2 + b.selenUg) / 3).toFixed(1);
+      prot = +((a1.proteinG + a2.proteinG + b.proteinG) / 3).toFixed(1);
+      carbs = +((a1.carbsG + a2.carbsG + b.carbsG) / 3).toFixed(1);
+      sugar = +((a1.sugarG + a2.sugarG + b.sugarG) / 3).toFixed(1);
+      fat = +((a1.fatG + a2.fatG + b.fatG) / 3).toFixed(1);
+      fatPct = +((a1.fatPct + a2.fatPct + b.fatPct) / 3).toFixed(1);
+      fiber = +((a1.fiberG + a2.fiberG + b.fiberG) / 3).toFixed(1);
+      uric = +((a1.uricMg + a2.uricMg + b.uricMg) / 3).toFixed(1);
+      selen = +((a1.selenUg + a2.selenUg + b.selenUg) / 3).toFixed(1);
       ok = tier.rotationAllHardMet;
     }
 
     const loadPreset = isVegan
-      ? (currentTierView === 'planB' ? 'veganB' : 'veganA')
-      : (currentTierView === 'planB' ? 'planB' : 'planA');
+      ? (currentTierView === 'planA2' ? 'veganA2' : (currentTierView === 'planB' ? 'veganB' : 'veganA1'))
+      : (currentTierView === 'planA2' ? 'planA2' : (currentTierView === 'planB' ? 'planB' : 'planA1'));
 
     html += `<tr data-testid="tier-row-${tier.kcal}">
       <td><strong>${tier.kcal} kcal</strong></td>
@@ -2187,7 +2176,8 @@ function renderTiersTab(viewMode, dietMode) {
 }
 
 function buildTierDetailHtml(tier, isVegan) {
-  const planA = isVegan ? tier.planA_VeganSoySeitan : tier.planA_MincedSoy;
+  const planA1 = isVegan ? tier.planA1_VeganSoyPasta : tier.planA1_MincedSoyPasta;
+  const planA2 = isVegan ? tier.planA2_VeganSoyKartoffel : tier.planA2_MincedSoyKartoffel;
   const planB = isVegan ? tier.planB_VeganBrokkoliTofu : tier.planB_BrokkoliBohnen;
   const renderCard = (title, plan) => {
     const items = (plan.items || []).filter(it => it.grams > 0.05 && it.id !== 'dessauer_leitungswasser');
@@ -2201,8 +2191,9 @@ function buildTierDetailHtml(tier, isVegan) {
     </div>`;
   };
   return `<div class="tiers-detail-grid">
-    ${renderCard(isVegan ? '🌱 Vegan A: Porridge + Minced-Soy-Seitan (4/6)' : '🥩 Plan A: Minced Soy (4/6 Tage)', planA)}
-    ${renderCard(isVegan ? '🌱 Vegan B: Porridge + Brokkoli-Bohnen-Tofu (2/6)' : '🥦 Plan B: Brokkoli-Grünkohl-Bohnen (2/6 Tage)', planB)}
+    ${renderCard(isVegan ? '🌱 V-A1: Soy-Seitan Pasta-Spinat (2/6)' : '🍝 Plan A1: Minced Soy Pasta (2/6)', planA1)}
+    ${renderCard(isVegan ? '🌱 V-A2: Soy-Seitan Kartoffel-Kohl (2/6)' : '🥔 Plan A2: Minced Soy Kartoffel-Kohl (2/6)', planA2)}
+    ${renderCard(isVegan ? '🌱 V-B: Brokkoli-Bohnen-Tofu (2/6)' : '🥦 Plan B: Brokkoli-Grünkohl-Bohnen (2/6)', planB)}
   </div>`;
 }
 
@@ -2213,7 +2204,8 @@ function toggleTierDetails(kcal) {
 }
 
 function loadTierIntoOptimizer(kcal, presetId) {
-  const preset = NUTRITION_PRESETS[presetId] ? presetId : 'planA';
+  const fallback = presetId === 'planA' ? 'planA1' : (presetId === 'veganA' ? 'veganA1' : presetId);
+  const preset = NUTRITION_PRESETS[fallback] ? fallback : 'planA1';
   applyNutritionPreset(preset, kcal);
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
@@ -2235,20 +2227,24 @@ function recomputeTiersLive() {
 
   try {
     const isVegan = currentTierDiet === 'vegan';
-    applyNutritionPreset(isVegan ? 'veganA' : 'planA', 1800);
-    const stateA = JSON.parse(JSON.stringify(appState));
+    applyNutritionPreset(isVegan ? 'veganA1' : 'planA1', 1800);
+    const stateA1 = JSON.parse(JSON.stringify(appState));
+    applyNutritionPreset(isVegan ? 'veganA2' : 'planA2', 1800);
+    const stateA2 = JSON.parse(JSON.stringify(appState));
     applyNutritionPreset(isVegan ? 'veganB' : 'planB', 1800);
     const stateB = JSON.parse(JSON.stringify(appState));
 
-    const sweepA = window.NutritionOptCore.solveCalorieSweep(stateA, { from: 1500, to: 3000, step: 100, useNiacinEquivalents: true, hardMode: true }, solver);
+    const sweepA1 = window.NutritionOptCore.solveCalorieSweep(stateA1, { from: 1500, to: 3000, step: 100, useNiacinEquivalents: true, hardMode: true }, solver);
+    const sweepA2 = window.NutritionOptCore.solveCalorieSweep(stateA2, { from: 1500, to: 3000, step: 100, useNiacinEquivalents: true, hardMode: true }, solver);
     const sweepB = window.NutritionOptCore.solveCalorieSweep(stateB, { from: 1500, to: 3000, step: 100, useNiacinEquivalents: true, hardMode: true }, solver);
 
-    const newTiers = sweepA.map((pa, idx) => {
+    const newTiers = sweepA1.map((pa1, idx) => {
+      const pa2 = sweepA2[idx];
       const pb = sweepB[idx];
-      const rotState = JSON.parse(JSON.stringify(stateA));
-      if (rotState.constraints.energy_min) rotState.constraints.energy_min.value = pa.kcalTarget;
-      if (rotState.constraints.energy_max) rotState.constraints.energy_max.value = pa.kcalTarget + 20;
-      const rot = window.NutritionOptCore.combineRotation(rotState, [pa, pb], [2, 1], { useNiacinEquivalents: true });
+      const rotState = JSON.parse(JSON.stringify(stateA1));
+      if (rotState.constraints.energy_min) rotState.constraints.energy_min.value = pa1.kcalTarget;
+      if (rotState.constraints.energy_max) rotState.constraints.energy_max.value = pa1.kcalTarget + 20;
+      const rot = window.NutritionOptCore.combineRotation(rotState, [pa1, pa2, pb], [1, 1, 1], { useNiacinEquivalents: true });
       const toPlanObj = r => ({
         feasible: r.feasible,
         uricLimitUsed: 500,
@@ -2266,22 +2262,24 @@ function recomputeTiersLive() {
         items: r.items || []
       });
       const avgCost = rot ? +rot.totalCostEur.toFixed(2) : 0;
-      const keyA = isVegan ? 'planA_VeganSoySeitan' : 'planA_MincedSoy';
+      const keyA1 = isVegan ? 'planA1_VeganSoyPasta' : 'planA1_MincedSoyPasta';
+      const keyA2 = isVegan ? 'planA2_VeganSoyKartoffel' : 'planA2_MincedSoyKartoffel';
       const keyB = isVegan ? 'planB_VeganBrokkoliTofu' : 'planB_BrokkoliBohnen';
       return {
-        kcal: pa.kcalTarget,
+        kcal: pa1.kcalTarget,
         rotation2of3AvgCostEur: avgCost,
         rotation6DayCostEur: +(avgCost * 6).toFixed(2),
         rotationMonthCostEur: +(avgCost * 30).toFixed(2),
-        rotationAllHardMet: !!(pa.feasible && pa.allHardMet && pb.feasible && pb.allHardMet && rot && rot.allHardMet),
-        [keyA]: toPlanObj(pa),
+        rotationAllHardMet: !!(pa1.feasible && pa1.allHardMet && pa2.feasible && pa2.allHardMet && pb.feasible && pb.allHardMet && rot && rot.allHardMet),
+        [keyA1]: toPlanObj(pa1),
+        [keyA2]: toPlanObj(pa2),
         [keyB]: toPlanObj(pb)
       };
     });
 
     const outObj = {
       generatedAt: new Date().toISOString(),
-      rotation: isVegan ? '100% Vegan Live berechnet' : '2/3 Minced Soy + 1/3 Brokkoli-Grünkohl-Bohnen (Live berechnet)',
+      rotation: isVegan ? '100% Vegan 3-Plan Live berechnet' : '3-Plan-Rotation Live berechnet',
       tiers: newTiers
     };
     if (isVegan) window.TIERS_VEGAN_1500_3000 = outObj;
@@ -2304,18 +2302,19 @@ function buildTiersMarkdown() {
   if (!dataset || !dataset.tiers) return '';
   const lines = ['| Stufe | Kosten/Tag | 6-Tage | Protein | KH | Fett (%) | Ballastst. | Harnsäure | Selen | Status |', '| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |'];
   dataset.tiers.forEach(t => {
-    const a = isVegan ? t.planA_VeganSoySeitan : t.planA_MincedSoy;
+    const a1 = isVegan ? t.planA1_VeganSoyPasta : t.planA1_MincedSoyPasta;
+    const a2 = isVegan ? t.planA2_VeganSoyKartoffel : t.planA2_MincedSoyKartoffel;
     const b = isVegan ? t.planB_VeganBrokkoliTofu : t.planB_BrokkoliBohnen;
-    const avg = currentTierView === 'planA' ? a : (currentTierView === 'planB' ? b : null);
+    const avg = currentTierView === 'planA1' ? a1 : (currentTierView === 'planA2' ? a2 : (currentTierView === 'planB' ? b : null));
     const costDay = avg ? avg.costEur : t.rotation2of3AvgCostEur;
     const cost6 = avg ? +(avg.costEur * 6).toFixed(2) : t.rotation6DayCostEur;
-    const prot = avg ? avg.proteinG : ((a.proteinG * 2 + b.proteinG) / 3).toFixed(1);
-    const carbs = avg ? avg.carbsG : ((a.carbsG * 2 + b.carbsG) / 3).toFixed(1);
-    const fat = avg ? avg.fatG : ((a.fatG * 2 + b.fatG) / 3).toFixed(1);
-    const fatPct = avg ? avg.fatPct : ((a.fatPct * 2 + b.fatPct) / 3).toFixed(1);
-    const fiber = avg ? avg.fiberG : ((a.fiberG * 2 + b.fiberG) / 3).toFixed(1);
-    const uric = avg ? avg.uricMg : ((a.uricMg * 2 + b.uricMg) / 3).toFixed(1);
-    const selen = avg ? avg.selenUg : ((a.selenUg * 2 + b.selenUg) / 3).toFixed(1);
+    const prot = avg ? avg.proteinG : ((a1.proteinG + a2.proteinG + b.proteinG) / 3).toFixed(1);
+    const carbs = avg ? avg.carbsG : ((a1.carbsG + a2.carbsG + b.carbsG) / 3).toFixed(1);
+    const fat = avg ? avg.fatG : ((a1.fatG + a2.fatG + b.fatG) / 3).toFixed(1);
+    const fatPct = avg ? avg.fatPct : ((a1.fatPct + a2.fatPct + b.fatPct) / 3).toFixed(1);
+    const fiber = avg ? avg.fiberG : ((a1.fiberG + a2.fiberG + b.fiberG) / 3).toFixed(1);
+    const uric = avg ? avg.uricMg : ((a1.uricMg + a2.uricMg + b.uricMg) / 3).toFixed(1);
+    const selen = avg ? avg.selenUg : ((a1.selenUg + a2.selenUg + b.selenUg) / 3).toFixed(1);
     const ok = avg ? (avg.feasible && avg.hardMet) : t.rotationAllHardMet;
     lines.push(`| ${t.kcal} kcal | ${costDay.toFixed(2)} € | ${cost6.toFixed(2)} € | ${prot} g | ${carbs} g | ${fat} g (${fatPct}%) | ${fiber} g | ${uric} mg | ${selen} µg | ${ok ? 'OK' : 'WARN'} |`);
   });

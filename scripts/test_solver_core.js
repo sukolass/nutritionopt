@@ -83,7 +83,12 @@ strictRatios.k_na_min.enabled = false;
 let verifiedPlans = 0;
 tiersData.tiers.forEach(tier => {
   assert.strictEqual(tier.rotationAllHardMet, true, `Classic tier ${tier.kcal} rotationAllHardMet false`);
-  [['planA_MincedSoy', tier.planA_MincedSoy], ['planB_BrokkoliBohnen', tier.planB_BrokkoliBohnen]].forEach(([label, plan]) => {
+  [
+    ['planA1_MincedSoyPasta', tier.planA1_MincedSoyPasta],
+    ['planA2_MincedSoyKartoffel', tier.planA2_MincedSoyKartoffel],
+    ['planB_BrokkoliBohnen', tier.planB_BrokkoliBohnen]
+  ].forEach(([label, plan]) => {
+    assert(plan && plan.feasible, `${tier.kcal} ${label} missing or infeasible`);
     const qtyMap = {};
     plan.items.forEach(it => { qtyMap[it.id] = it.qty100g; });
     assert(!qtyMap.leinsamen, `${tier.kcal} ${label} unexpectedly contains leinsamen`);
@@ -101,7 +106,7 @@ tiersData.tiers.forEach(tier => {
   });
 });
 
-// 5. Verify exact (unrounded) live LP solve at representative tiers 1500, 1800, 2200, 3000
+// 5. Verify exact (unrounded) live LP solve at representative tiers 1500, 1800, 2200, 3000 (A1 & A2)
 const vm = require('vm');
 const cachedSolverPath = path.join(__dirname, 'lp_solver_cached.js');
 if (fs.existsSync(cachedSolverPath)) {
@@ -109,33 +114,47 @@ if (fs.existsSync(cachedSolverPath)) {
   ctx.global = ctx; ctx.self = ctx;
   vm.runInNewContext(fs.readFileSync(cachedSolverPath, 'utf-8'), ctx);
   const solverLib = ctx.solver || ctx.window.solver;
-  const planARules = {
+  const planA1Rules = {
     magerquark:[2.5,5.5], beerenmischung:[1,1], haferflocken:[0,0.6], walnuesse:[0,0.3], leinoel:[0.05,0.12], neu_flohsamenschalen:[0,0.1], dmbio_paranuss:[0.04,0.04],
     vantastic_minced_soy_sojagranulat:[1,1], hefeflocken:[0.04,0.12], kikkoman_sojasauce:[0.05,0.05], geraeuchertes_paprikapulver:[0.02,0.02],
     olivenoel:[0.05,0.85], tomatenmark:[0.2,0.3], teigwaren_spaghetti_allgemein_trocken:[0,2.2], glasnudeln_trocken:[0,3.8],
     paprikaschoten_tk:[0.5,0.8], zwiebeln_gegart:[0.4,0.5], sonnenblumenkerne:[0.05,0.15], huehnerei_vollei:[0.6,1.8],
     dorschleber_roh:[0.15,0.18], zitronensaft:[0.25,0.25], eierschalenpulver:[0,0.01], jodiertes_salz:[0.02,0.045], dessauer_leitungswasser:[25,40]
   };
-  const liveFoods = JSON.parse(JSON.stringify(foodsDb)).map(f => {
-    const r = planARules[f.id];
-    f.enabled = !!r; f.min_qty = r ? r[0] : 0; f.max_qty = r ? r[1] : 0;
-    return f;
-  });
-  [1500, 1800, 2200, 3000].forEach(k => {
-    const c = JSON.parse(JSON.stringify(strictConstraints));
-    c.energy_min.value = k; c.energy_max.value = k + 20;
-    const sol = core.solve({ foods: liveFoods, constraints: c, ratios: strictRatios }, solverLib, { useNiacinEquivalents: true, hardMode: true });
-    assert.strictEqual(sol.feasible && sol.allHardMet && sol.allRatiosMet, true, `Exact LP failed at ${k} kcal: ${JSON.stringify(sol.violations)}`);
+  const planA2Rules = {
+    magerquark:[2.5,5.5], beerenmischung:[1,1], haferflocken:[0,0.6], walnuesse:[0,0.3], leinoel:[0.05,0.12], neu_flohsamenschalen:[0,0.1], dmbio_paranuss:[0.04,0.04],
+    vantastic_minced_soy_sojagranulat:[1,1], hefeflocken:[0.04,0.12], kikkoman_sojasauce:[0.05,0.05], geraeuchertes_paprikapulver:[0.02,0.02],
+    olivenoel:[0.05,0.85], tomatenmark:[0.2,0.3], kartoffeln_ungeschaelt_gekocht:[1.5,5.0], glasnudeln_trocken:[0,3.8],
+    karotte_gekocht:[0.5,1.0], neu_weisskohl_roh:[0.6,1.2], zwiebeln_gegart:[0.4,0.5], sonnenblumenkerne:[0.05,0.15], huehnerei_vollei:[0.6,1.8],
+    dorschleber_roh:[0.15,0.18], zitronensaft:[0.25,0.25], eierschalenpulver:[0,0.01], jodiertes_salz:[0.02,0.045], dessauer_leitungswasser:[25,40]
+  };
+  [planA1Rules, planA2Rules].forEach((rules, idx) => {
+    const liveFoods = JSON.parse(JSON.stringify(foodsDb)).map(f => {
+      const r = rules[f.id];
+      f.enabled = !!r; f.min_qty = r ? r[0] : 0; f.max_qty = r ? r[1] : 0;
+      return f;
+    });
+    [1500, 1800, 2200, 3000].forEach(k => {
+      const c = JSON.parse(JSON.stringify(strictConstraints));
+      c.energy_min.value = k; c.energy_max.value = k + 20;
+      const sol = core.solve({ foods: liveFoods, constraints: c, ratios: strictRatios }, solverLib, { useNiacinEquivalents: true, hardMode: true });
+      assert.strictEqual(sol.feasible && sol.allHardMet && sol.allRatiosMet, true, `Exact LP (${idx===0?'A1':'A2'}) failed at ${k} kcal: ${JSON.stringify(sol.violations)}`);
+    });
   });
 }
 
-console.log(`ALL CLASSIC CHECKS PASSED (${verifiedPlans} plans). Auditing 32 VEGAN plans...`);
+console.log(`ALL CLASSIC CHECKS PASSED (${verifiedPlans} plans). Auditing 48 VEGAN plans...`);
 
 assert.strictEqual(veganTiersData.tiers.length, 16, 'Expected 16 vegan tiers');
 let verifiedVeganPlans = 0;
 veganTiersData.tiers.forEach(tier => {
   assert.strictEqual(tier.rotationAllHardMet, true, `Vegan tier ${tier.kcal} rotationAllHardMet false`);
-  [['planA_VeganSoySeitan', tier.planA_VeganSoySeitan], ['planB_VeganBrokkoliTofu', tier.planB_VeganBrokkoliTofu]].forEach(([label, plan]) => {
+  [
+    ['planA1_VeganSoyPasta', tier.planA1_VeganSoyPasta],
+    ['planA2_VeganSoyKartoffel', tier.planA2_VeganSoyKartoffel],
+    ['planB_VeganBrokkoliTofu', tier.planB_VeganBrokkoliTofu]
+  ].forEach(([label, plan]) => {
+    assert(plan && plan.feasible, `Vegan ${tier.kcal} ${label} missing or infeasible`);
     const qtyMap = {};
     plan.items.forEach(it => { qtyMap[it.id] = it.qty100g; });
     assert(!qtyMap.leinsamen, `Vegan ${tier.kcal} ${label} unexpectedly contains leinsamen`);
@@ -157,4 +176,4 @@ veganTiersData.tiers.forEach(tier => {
   });
 });
 
-console.log(`ALL NODE UNIT TESTS PASSED! (${verifiedPlans} classic + ${verifiedVeganPlans} vegan tier plans = 100% GREEN, 165 foods verified)`);
+console.log(`ALL NODE UNIT TESTS PASSED! (${verifiedPlans} classic + ${verifiedVeganPlans} vegan = ${verifiedPlans + verifiedVeganPlans} tier plans 100% GREEN, 165 foods verified)`);
