@@ -36,7 +36,8 @@ BREAKFAST_IDS = {
     "haferflocken",
     "beerenmischung",
     "walnuesse",
-    "leinsamen",
+    "leinoel",
+    "neu_flohsamenschalen",
     "dmbio_paranuss",
 }
 SEPARATE_IDS = {"dorschleber_roh", "dmbio_paranuss", "dessauer_leitungswasser"}
@@ -63,8 +64,10 @@ def format_item_line(it):
         return f"{name}: {g_str} (an 2 von 6 Tagen separat je ~{g*3:.0f} g)"
     if it["id"] == "dmbio_paranuss":
         return f"{name}: {g_str} (1 Nuss separat essen)"
-    if it["id"] == "leinsamen":
-        return f"{name} geschrotet: {g_str} (frisch ins kalte Frühstück)"
+    if it["id"] == "leinoel":
+        return f"{name}: {g_str} (kalt in Quark einrühren — kein Schroten, 0 % Blausäure/Cadmium)"
+    if it["id"] == "neu_flohsamenschalen":
+        return f"{name}: {g_str} (in Quark + Wasser quellen lassen)"
     if it["id"] == "hefeflocken":
         return f"{name}: {g_str} (erst am Ende untermischen)"
     if it["id"] == "senfpulver_senfsaat_gemahlen":
@@ -95,7 +98,7 @@ def build_pdf(out_path: Path):
     story = []
     story.append(Paragraph("2/3 Minced Soy + 1/3 Brokkoli-Grünkohl-Bohnen — Kalorien-Stufen 1.500 bis 3.000 kcal", st_title))
     story.append(Paragraph(
-        "Berechnet & vollständig verifiziert mit dem Stigler-Optimierer v2.0 (160 Lebensmittel, korrigierte BLS/USDA-Purin-, Selen- & Omega-6-Werte). "
+        "Berechnet & vollständig verifiziert mit dem Stigler-Optimierer v2.0 (165 Lebensmittel, korrigierte BLS/USDA-Purin-, Selen- & Omega-6-Werte). "
         "Alle 16 Kalorien-Stufen (je 100 kcal Schrittweite) erfüllen sämtliche harten Nährstoff-Constraints inkl. Harnsäure ≤ 500 mg, Selen ≥ 70 µg, Zink ≥ 12 mg, "
         "Protein ≥ 115 g, Vitamin D ≥ 15 µg, EPA+DHA ≥ 0,30 g, Fettanteil ≤ 35 % sowie Vitamin B3-Äquivalent ≥ 5,0 µg/kcal.",
         st_body,
@@ -105,7 +108,8 @@ def build_pdf(out_path: Path):
     story.append(Paragraph("1. Feste Regeln & Zubereitungs-Konstanten im 6-Tage-Zyklus (4× Plan A + 2× Plan B)", st_h2))
     rules_text = (
         "• <b>Einheits-Frühstück (jeden Tag):</b> Magerquark (Menge je Stufe) + <b>180 g Leitungswasser</b> + <b>4 g Flüssigstevia</b> + <b>2 g Ceylon-Zimt</b> + "
-        "Haferflocken + <b>25 g geschrotete Leinsamen</b> (frisch eingerührt) + <b>100 g Beerenmischung</b> + ganze Walnüsse (je nach Stufe) + <b>4 g dmBio Paranuss</b> (1 ganze Nuss separat gegessen für sicheres Selen). <i>Keine Sojaflocken</i> wegen täglicher Soja-Rotation.<br/>"
+        "Haferflocken + <b>5 g kaltgepresstes Leinöl</b> (direkt aus dem Kühlschrank kalt in den Quark rühren — 0 % Blausäure, 0 % Cadmium, kein Schroten; bei 1.500 kcal A optional ~8,4 g Flohsamenschalen) + "
+        "<b>100 g Beerenmischung</b> + ganze Walnüsse (je nach Stufe) + <b>4 g dmBio Paranuss</b> (1 ganze Nuss separat gegessen für sicheres Selen). <i>Keine Sojaflocken</i> wegen täglicher Soja-Rotation.<br/>"
         "• <b>Plan A — Vantastic Minced Soy (4 von 6 Tagen = 2/3):</b> Fest <b>100 g/Tag Minced Soy</b> (15-kg-Gebinde à 68,99 € = <b>45,99 ct/Tag</b>). "
         "In heißem Salzwasser einweichen, leicht ausdrücken, mit Olivenöl, 20 g Tomatenmark, <b>5 g Kikkoman Sojasauce</b> und <b>2 g geräuchertem Paprikapulver</b> marinieren und im Airfryer rösten. "
         "Erst am Teller <b>4 g Hefeflocken</b> frisch unterheben (schützt Hitze-empfindliche B-Vitamine, hält Purin-Budget ≤ 500 mg). Dazu Paprika TK, Zwiebeln, Spaghetti & Glasnudeln je Stufe + Rührei.<br/>"

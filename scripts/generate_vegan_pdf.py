@@ -34,7 +34,8 @@ BREAKFAST_IDS = {
     "haferflocken",
     "beerenmischung",
     "neu_kakaopulver_schwach_entoelt",
-    "leinsamen",
+    "leinoel",
+    "neu_flohsamenschalen",
     "walnuesse",
     "dmbio_paranuss",
     "reisprotein_isolat_80",
@@ -63,8 +64,12 @@ def format_item_line(it):
     g_str = f"{g:.0f} g" if g >= 10 else (f"{g:.2f} g" if g < 2 else f"{g:.1f} g")
     if it["id"] == "dmbio_paranuss":
         return f"{name}: {g_str} (1 Nuss separat essen)"
-    if it["id"] == "leinsamen":
-        return f"{name} geschrotet: {g_str} (erst unter 60 °C einrühren!)"
+    if it["id"] == "leinoel":
+        return f"{name}: {g_str} (kalt ins abgekühlte Porridge rühren — kein Schroten, 0 % Blausäure/Cadmium)"
+    if it["id"] == "neu_kakaopulver_schwach_entoelt":
+        return f"{name}: {g_str} (gedeckelt auf 5 g/Tag, bevorzugt Westafrika wegen Cadmium)"
+    if it["id"] == "neu_flohsamenschalen":
+        return f"{name}: {g_str} (falls > 0 g: in Porridge einrühren)"
     if it["id"] == "hefeflocken":
         return f"{name}: {g_str} (erst am Ende unterrühren)"
     if it["id"] == "senfpulver_senfsaat_gemahlen":
@@ -110,9 +115,9 @@ def build_pdf(out_path: Path):
     story.append(Paragraph("1. Neues Frühstück & Zubereitungs-Konstanten (komplett ohne Sojajoghurt / Sojaquark)", st_h2))
     rules_text = (
         "• <b>Neues Einheits-Frühstück „Warmes Schoko-Beeren-Zimt-Porridge“ (oder 5-Tage-Baked-Oats-Kuchen):</b> Haferflocken (44–80 g) + <b>20 g Reisprotein-Isolat 80%</b> "
-        "(extrem purinarm mit nur 25 mg Harnsäure/100 g!) + <b>8–12 g Backkakao</b> (überdeckt Eiweißpulver vollständig zu Schoko-Dessert-Geschmack) + "
-        "<b>2 g Ceylon-Zimt</b> + <b>4 g Flüssigstevia</b> + ~250 g Wasser kurz aufkochen (bzw. 20 Min. im Airfryer als Baked Oats). Erst unter 60 °C <b>25 g geschrotete Leinsamen</b>, "
-        "<b>100 g TK-Beeren</b> & Kerne einrühren. <i>Tausch-Option herzhaft:</i> 100 g Tofu als Kala-Namak-Rührtofu + 150 g Airfryer-Kartoffelecken. Dazu <b>4 g dmBio Paranuss</b> separat.<br/>"
+        "(extrem purinarm mit nur 25 mg Harnsäure/100 g!) + <b>5 g Backkakao</b> (gedeckelt auf max. 5 g/Tag wegen Cadmium, bevorzugt konventioneller/Westafrika-Kakao) + "
+        "<b>2 g Ceylon-Zimt</b> + <b>4 g Flüssigstevia</b> + ~250 g Wasser kurz aufkochen (bzw. 20 Min. im Airfryer als Baked Oats). Direkt vor dem Essen <b>5 g kaltgepresstes Leinöl</b> "
+        "(0 % Blausäure, 0 % Cadmium, kein Schroten!), <b>100 g TK-Beeren</b> & Kerne einrühren. <i>Tausch-Option herzhaft:</i> 100 g Tofu als Kala-Namak-Rührtofu + 150 g Airfryer-Kartoffelecken. Dazu <b>4 g dmBio Paranuss</b> separat.<br/>"
         "• <b>Plan V-A (4 von 6 Tagen = 2/3) — Airfryer Minced-Soy-Seitan-Chunks + Kartoffeln/Pasta/Karotte-Paprika:</b> <b>70 g Vantastic Minced Soy</b> in heißem Salzwasser einweichen, ausdrücken "
         "und direkt mit <b>25 g Weizengluten (Seitan-Fix)</b>, 20 g Tomatenmark, <b>5 g Kikkoman Sojasauce</b>, <b>2 g geräuchertem Paprikapulver</b> & Olivenöl zu einem Teig verkneten -> ergibt "
         "knusprige, saftige Nuggets aus dem Airfryer (kein trockenes Gebrösel!). Dazu Kartoffel-Wedges, Pasta/Glasnudeln, Karotte (Vit A!), Paprika (Vit C!) & am Tisch <b>4 g Hefeflocken</b>.<br/>"

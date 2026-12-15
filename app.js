@@ -1743,7 +1743,8 @@ const NUTRITION_PRESETS = {
       beerenmischung: [1.0, 1.0],
       haferflocken: [0.0, 0.6],
       walnuesse: [0.0, 0.3],
-      leinsamen: [0.15, 0.25],
+      leinoel: [0.05, 0.12],
+      neu_flohsamenschalen: [0.0, 0.10],
       dmbio_paranuss: [0.04, 0.04],
       vantastic_minced_soy_sojagranulat: [1.0, 1.0],
       hefeflocken: [0.04, 0.12],
@@ -1771,7 +1772,8 @@ const NUTRITION_PRESETS = {
       beerenmischung: [1.0, 1.0],
       haferflocken: [0.0, 0.6],
       walnuesse: [0.0, 0.3],
-      leinsamen: [0.15, 0.25],
+      leinoel: [0.05, 0.12],
+      neu_flohsamenschalen: [0.0, 0.10],
       dmbio_paranuss: [0.04, 0.04],
       weisse_bohnen_getrocknet: [1.0, 1.25],
       brokkoli_tiefgefroren: [0.80, 1.20],
@@ -1799,8 +1801,9 @@ const NUTRITION_PRESETS = {
     rules: {
       haferflocken: [0.40, 0.80],
       beerenmischung: [1.0, 1.0],
-      neu_kakaopulver_schwach_entoelt: [0.08, 0.12],
-      leinsamen: [0.20, 0.25],
+      neu_kakaopulver_schwach_entoelt: [0.05, 0.05],
+      leinoel: [0.05, 0.12],
+      neu_flohsamenschalen: [0.0, 0.10],
       walnuesse: [0.0, 0.30],
       dmbio_paranuss: [0.04, 0.04],
       reisprotein_isolat_80: [0.20, 0.50],
@@ -1833,8 +1836,9 @@ const NUTRITION_PRESETS = {
     rules: {
       haferflocken: [0.40, 0.80],
       beerenmischung: [1.0, 1.0],
-      neu_kakaopulver_schwach_entoelt: [0.08, 0.12],
-      leinsamen: [0.20, 0.25],
+      neu_kakaopulver_schwach_entoelt: [0.05, 0.05],
+      leinoel: [0.05, 0.12],
+      neu_flohsamenschalen: [0.0, 0.10],
       walnuesse: [0.0, 0.30],
       dmbio_paranuss: [0.04, 0.04],
       reisprotein_isolat_80: [0.20, 0.50],
@@ -2109,19 +2113,19 @@ function renderTiersTab(viewMode, dietMode) {
 
   if (isVegan) {
     if (currentTierView === 'rotation') {
-      banner.innerHTML = '<strong>🌱 100 % Vegan (ohne Sojaquark / Sojajoghurt) — 2/3-Rotation:</strong> Frühstück als <em>Warmes Schoko-Beeren-Zimt-Porridge</em> (Haferflocken + 20 g Reisprotein 80% + Kakao + 25 g Leinsamen + Beeren + 4 g Paranuss separat). 4 Tage <em>Vegan A</em> (70 g Minced Soy + 25 g Seitan als knusprige Airfryer-Chunks + Kartoffeln/Pasta) + 2 Tage <em>Vegan B</em> (Brokkoli-Grünkohl-Bohnen-Tofu-Topf + Seitan + 1 g Senfpulver). Mikronährstoffe: Algenöl EPA+DHA, Calciumcitrat & 1× Vegan-Basis (B12/D3/Jod/B2/B5). Alle Stufen erfüllen 100 % aller harten Constraints.';
+      banner.innerHTML = '<strong>🌱 100 % Vegan (ohne Sojaquark / Sojajoghurt) — 2/3-Rotation:</strong> Frühstück als <em>Warmes Schoko-Beeren-Zimt-Porridge</em> (Haferflocken + 20 g Reisprotein 80% + 5 g Backkakao [max. 5 g wegen Cadmium, bevorzugt Westafrika] + 5 g kaltes Leinöl [0 % Blausäure/Cadmium, kein Schroten] + Beeren + 4 g Paranuss separat). 4 Tage <em>Vegan A</em> (70 g Minced Soy + 25 g Seitan als knusprige Airfryer-Chunks + Kartoffeln/Pasta) + 2 Tage <em>Vegan B</em> (Brokkoli-Grünkohl-Bohnen-Tofu-Topf + Seitan + 1 g Senfpulver). Mikronährstoffe: Algenöl EPA+DHA, Calciumcitrat & 1× Vegan-Basis (B12/D3/Jod/B2/B5). Alle Stufen erfüllen 100 % aller harten Constraints.';
     } else if (currentTierView === 'planA') {
-      banner.innerHTML = '<strong>🌱 Vegan A — Schoko-Porridge & Airfryer Minced-Soy-Seitan (4 von 6 Tagen):</strong> 70 g Minced Soy + 25 g Weizengluten verknetet ergeben bissfeste, knusprige Airfryer-Nuggets (PDCAAS ~1,0 durch Lysin+Methionin!). Ohne tierische Produkte, 0 % Sojajoghurt.';
+      banner.innerHTML = '<strong>🌱 Vegan A — Schoko-Porridge & Airfryer Minced-Soy-Seitan (4 von 6 Tagen):</strong> Frühstück mit 5 g kaltem Leinöl (kein Schroten, 0 % Blausäure) & 5 g Backkakao (max. 5 g wegen Cadmium). 70 g Minced Soy + 25 g Weizengluten verknetet ergeben bissfeste, knusprige Airfryer-Nuggets (PDCAAS ~1,0 durch Lysin+Methionin!). Ohne tierische Produkte, 0 % Sojajoghurt.';
     } else {
-      banner.innerHTML = '<strong>🌱 Vegan B — Schoko-Porridge & Brokkoli-Grünkohl-Bohnen-Tofu (2 von 6 Tagen):</strong> 80–94 g weiße Bohnen + 50 g Naturtofu + knuspriges Seitan-Topping + 80 g Brokkoli + 60 g Grünkohl + 1 g Senfpulver (erst nach dem Kochen!) + 4 g Hefeflocken frisch am Teller.';
+      banner.innerHTML = '<strong>🌱 Vegan B — Schoko-Porridge & Brokkoli-Grünkohl-Bohnen-Tofu (2 von 6 Tagen):</strong> Frühstück mit 5 g kaltem Leinöl & 5 g Backkakao (Westafrika empfohlen). 80–94 g weiße Bohnen + 50 g Naturtofu + knuspriges Seitan-Topping + 80 g Brokkoli + 60 g Grünkohl + 1 g Senfpulver (erst nach dem Kochen!) + 4 g Hefeflocken frisch am Teller.';
     }
   } else {
     if (currentTierView === 'rotation') {
-      banner.innerHTML = '<strong>6-Tage-Rotationsmodell (2/3 Minced Soy + 1/3 Brokkoli-Grünkohl-Bohnen):</strong> 4 Tage <em>Plan A</em> (100 g Vantastic Minced Soy = 45,99 ct/Tag aus 15-kg-Gebinde à 68,99 €) + 2 Tage <em>Plan B</em> (120–125 g weiße Bohnen + Brokkoli + Grünkohl + 1 g Senfpulver frisch). Alle Stufen erfüllen <strong>Protein ≥ 115 g</strong>, <strong>Harnsäure ≤ 500 mg</strong>, <strong>Selen ≥ 70 µg</strong> (durch 4 g dmBio Paranuss separat), <strong>Zink ≥ 12 mg</strong>, <strong>Vit D ≥ 15 µg</strong> (15–16 g/Tag Dorschleber, an 2 Tagen separat), <strong>EPA+DHA ≥ 0,30 g</strong> und <strong>Fettanteil ≤ 35 %</strong>.';
+      banner.innerHTML = '<strong>6-Tage-Rotationsmodell (2/3 Minced Soy + 1/3 Brokkoli-Grünkohl-Bohnen):</strong> Frühstück mit 5 g kaltgepresstem Leinöl (0 % Blausäure/Cadmium, kein Schroten). 4 Tage <em>Plan A</em> (100 g Vantastic Minced Soy = 45,99 ct/Tag aus 15-kg-Gebinde à 68,99 €) + 2 Tage <em>Plan B</em> (120–125 g weiße Bohnen + Brokkoli + Grünkohl + 1 g Senfpulver frisch). Alle Stufen erfüllen <strong>Protein ≥ 115 g</strong>, <strong>Harnsäure ≤ 500 mg</strong>, <strong>Selen ≥ 70 µg</strong> (durch 4 g dmBio Paranuss separat), <strong>Zink ≥ 12 mg</strong>, <strong>Vit D ≥ 15 µg</strong> (15–16 g/Tag Dorschleber, an 2 Tagen separat), <strong>EPA+DHA ≥ 0,30 g</strong> und <strong>Fettanteil ≤ 35 %</strong>.';
     } else if (currentTierView === 'planA') {
-      banner.innerHTML = '<strong>Plan A — Vantastic Minced Soy (4 von 6 Tagen):</strong> Salzwasser-Rehydrierung + leicht ausdrücken, Marinade mit Olivenöl, Tomatenmark, 5 g Kikkoman & 2 g geräuchertem Paprikapulver (Airfryer), 4 g Hefeflocken frisch am Tisch. Frühstück: Quark + 180 g Wasser + 4 g Flüssigstevia + 2 g Ceylon-Zimt + 100 g TK-Beeren + Walnüsse + Leinsamen (4 g Paranuss & Dorschleber separat).';
+      banner.innerHTML = '<strong>Plan A — Vantastic Minced Soy (4 von 6 Tagen):</strong> Salzwasser-Rehydrierung + leicht ausdrücken, Marinade mit Olivenöl, Tomatenmark, 5 g Kikkoman & 2 g geräuchertem Paprikapulver (Airfryer), 4 g Hefeflocken frisch am Tisch. Frühstück: Quark + 180 g Wasser + 4 g Flüssigstevia + 2 g Ceylon-Zimt + 100 g TK-Beeren + Walnüsse + 5 g kaltes Leinöl [0 % Blausäure/Cadmium, kein Schroten] (4 g Paranuss & Dorschleber separat).';
     } else {
-      banner.innerHTML = '<strong>Plan B — Brokkoli-Grünkohl-Bohnen-Topf (2 von 6 Tagen):</strong> 120–125 g weiße Bohnen getrocknet + 80 g Brokkoli TK + 60 g Grünkohl TK + Reis/Glasnudeln + 1 g Senfpulver (Myrosinase!) & 4 g Hefeflocken erst nach dem Erhitzen unterrühren. Frühstück identisch (ohne Sojaflocken), 4 g Paranuss & Dorschleber separat.';
+      banner.innerHTML = '<strong>Plan B — Brokkoli-Grünkohl-Bohnen-Topf (2 von 6 Tagen):</strong> 120–125 g weiße Bohnen getrocknet + 80 g Brokkoli TK + 60 g Grünkohl TK + Reis/Glasnudeln + 1 g Senfpulver (Myrosinase!) & 4 g Hefeflocken erst nach dem Erhitzen unterrühren. Frühstück identisch (Quark + 5 g kaltes Leinöl, ohne Sojaflocken), 4 g Paranuss & Dorschleber separat.';
     }
   }
 

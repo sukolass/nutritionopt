@@ -22,7 +22,7 @@ function buildVeganBaseState(isSoySeitanDay) {
   const ratios = JSON.parse(JSON.stringify(crDb.ratios));
 
   constraints.protein_min.value = 115;
-  constraints.sugar_max.value = 60;
+  constraints.sugar_max.value = 45;
   constraints.vit_d_min.value = 15;
   constraints.epa_dha_min.value = 0.30;
   constraints.selen_min.enabled = true;
@@ -40,8 +40,9 @@ function buildVeganBaseState(isSoySeitanDay) {
   const common = {
     haferflocken: [0.40, 0.80],
     beerenmischung: [1.0, 1.0],
-    neu_kakaopulver_schwach_entoelt: [0.08, 0.12],
-    leinsamen: [0.20, 0.25],
+    neu_kakaopulver_schwach_entoelt: [0.05, 0.05],
+    leinoel: [0.05, 0.12],
+    neu_flohsamenschalen: [0.0, 0.10],
     walnuesse: [0.0, 0.30],
     dmbio_paranuss: [0.04, 0.04],
     reisprotein_isolat_80: [0.20, 0.50],

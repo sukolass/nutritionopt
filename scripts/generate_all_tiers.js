@@ -30,7 +30,7 @@ function buildPlanBaseState(isSoyDay) {
 
   // Standard user profile constraints (with Selen >= 70 ENABLED via 4g dmBio Paranuss!)
   constraints.protein_min.value = 115;
-  constraints.sugar_max.value = 60;
+  constraints.sugar_max.value = 45;
   constraints.vit_d_min.value = 15;
   constraints.epa_dha_min.value = 0.30;
   constraints.selen_min.enabled = true;
@@ -51,7 +51,8 @@ function buildPlanBaseState(isSoyDay) {
     beerenmischung: [1.0, 1.0],
     haferflocken: [0.0, 0.6],
     walnuesse: [0.0, 0.3],
-    leinsamen: [0.15, 0.25],
+    leinoel: [0.05, 0.12],
+    neu_flohsamenschalen: [0.0, 0.10],
     dmbio_paranuss: [0.04, 0.04],
     vantastic_minced_soy_sojagranulat: [1.0, 1.0],
     hefeflocken: [0.04, 0.12],
@@ -75,7 +76,8 @@ function buildPlanBaseState(isSoyDay) {
     beerenmischung: [1.0, 1.0],
     haferflocken: [0.0, 0.6],
     walnuesse: [0.0, 0.3],
-    leinsamen: [0.15, 0.25],
+    leinoel: [0.05, 0.12],
+    neu_flohsamenschalen: [0.0, 0.10],
     dmbio_paranuss: [0.04, 0.04],
     weisse_bohnen_getrocknet: [1.0, 1.25],
     brokkoli_tiefgefroren: [0.80, 1.20],
@@ -155,7 +157,7 @@ function buildPlanBaseState(isSoyDay) {
 
   console.log('=== CLEAN DB VERIFICATION: PLAN A (2/3-Tag: Minced Soy) ===');
   sweepA.forEach(t => {
-    const dials = ['magerquark', 'haferflocken', 'walnuesse', 'leinsamen', 'olivenoel', 'teigwaren_spaghetti_allgemein_trocken', 'glasnudeln_trocken', 'hefeflocken', 'sonnenblumenkerne', 'huehnerei_vollei']
+    const dials = ['magerquark', 'haferflocken', 'walnuesse', 'leinoel', 'neu_flohsamenschalen', 'olivenoel', 'teigwaren_spaghetti_allgemein_trocken', 'glasnudeln_trocken', 'hefeflocken', 'sonnenblumenkerne', 'huehnerei_vollei']
       .map(id => {
         const it = (t.items || []).find(x => x.id === id);
         return it ? `${id.split('_')[0]}:${Math.round(it.gramsOrUnits)}g` : null;
@@ -166,7 +168,7 @@ function buildPlanBaseState(isSoyDay) {
 
   console.log('\n=== CLEAN DB VERIFICATION: PLAN B (1/3-Tag: Brokkoli-Grünkohl-Bohnen) ===');
   sweepB.forEach(t => {
-    const dials = ['magerquark', 'haferflocken', 'walnuesse', 'leinsamen', 'olivenoel', 'reis', 'glasnudeln_trocken', 'weisse_bohnen_getrocknet', 'hefeflocken', 'sonnenblumenkerne', 'huehnerei_vollei']
+    const dials = ['magerquark', 'haferflocken', 'walnuesse', 'leinoel', 'neu_flohsamenschalen', 'olivenoel', 'reis', 'glasnudeln_trocken', 'weisse_bohnen_getrocknet', 'hefeflocken', 'sonnenblumenkerne', 'huehnerei_vollei']
       .map(id => {
         const it = (t.items || []).find(x => x.id === id);
         return it ? `${id.split('_')[0]}:${Math.round(it.gramsOrUnits)}g` : null;

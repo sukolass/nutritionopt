@@ -82,9 +82,12 @@ strictRatios.k_na_min.enabled = false;
 
 let verifiedPlans = 0;
 tiersData.tiers.forEach(tier => {
+  assert.strictEqual(tier.rotationAllHardMet, true, `Classic tier ${tier.kcal} rotationAllHardMet false`);
   [['planA_MincedSoy', tier.planA_MincedSoy], ['planB_BrokkoliBohnen', tier.planB_BrokkoliBohnen]].forEach(([label, plan]) => {
     const qtyMap = {};
     plan.items.forEach(it => { qtyMap[it.id] = it.qty100g; });
+    assert(!qtyMap.leinsamen, `${tier.kcal} ${label} unexpectedly contains leinsamen`);
+    assert((qtyMap.leinoel || 0) * 100 >= 4.9, `${tier.kcal} ${label} missing >=4.9g leinoel`);
     const c = JSON.parse(JSON.stringify(strictConstraints));
     c.energy_min.value = tier.kcal;
     c.energy_max.value = tier.kcal + 20;
@@ -107,7 +110,7 @@ if (fs.existsSync(cachedSolverPath)) {
   vm.runInNewContext(fs.readFileSync(cachedSolverPath, 'utf-8'), ctx);
   const solverLib = ctx.solver || ctx.window.solver;
   const planARules = {
-    magerquark:[2.5,5.5], beerenmischung:[1,1], haferflocken:[0,0.6], walnuesse:[0,0.3], leinsamen:[0.15,0.25], dmbio_paranuss:[0.04,0.04],
+    magerquark:[2.5,5.5], beerenmischung:[1,1], haferflocken:[0,0.6], walnuesse:[0,0.3], leinoel:[0.05,0.12], neu_flohsamenschalen:[0,0.1], dmbio_paranuss:[0.04,0.04],
     vantastic_minced_soy_sojagranulat:[1,1], hefeflocken:[0.04,0.12], kikkoman_sojasauce:[0.05,0.05], geraeuchertes_paprikapulver:[0.02,0.02],
     olivenoel:[0.05,0.85], tomatenmark:[0.2,0.3], teigwaren_spaghetti_allgemein_trocken:[0,2.2], glasnudeln_trocken:[0,3.8],
     paprikaschoten_tk:[0.5,0.8], zwiebeln_gegart:[0.4,0.5], sonnenblumenkerne:[0.05,0.15], huehnerei_vollei:[0.6,1.8],
@@ -135,6 +138,9 @@ veganTiersData.tiers.forEach(tier => {
   [['planA_VeganSoySeitan', tier.planA_VeganSoySeitan], ['planB_VeganBrokkoliTofu', tier.planB_VeganBrokkoliTofu]].forEach(([label, plan]) => {
     const qtyMap = {};
     plan.items.forEach(it => { qtyMap[it.id] = it.qty100g; });
+    assert(!qtyMap.leinsamen, `Vegan ${tier.kcal} ${label} unexpectedly contains leinsamen`);
+    assert((qtyMap.leinoel || 0) * 100 >= 4.9, `Vegan ${tier.kcal} ${label} missing >=4.9g leinoel`);
+    assert((qtyMap.neu_kakaopulver_schwach_entoelt || 0) * 100 <= 5.05, `Vegan ${tier.kcal} ${label} cacao > 5.05g`);
     const c = JSON.parse(JSON.stringify(strictConstraints));
     c.energy_min.value = tier.kcal;
     c.energy_max.value = tier.kcal + 20;
