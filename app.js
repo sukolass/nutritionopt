@@ -1842,6 +1842,17 @@ const NUTRITION_PRESETS = {
       neu_weisskohl_roh: [0.60, 1.2]
     }
   },
+  planA3: {
+    label: 'Plan A3: Kraut-Hack-Pfanne (Weißkohl + Soy)',
+    rules: {
+      ...CLASSIC_BASE_RULES,
+      vantastic_minced_soy_sojagranulat: [1.0, 1.0],
+      neu_weisskohl_roh: [2.0, 3.5],
+      reis: [0.0, 2.2],
+      glasnudeln_trocken: [0.0, 3.8],
+      senfpulver_senfsaat_gemahlen: [0.01, 0.01]
+    }
+  },
   planB: {
     label: 'Plan B: Brokkoli-Grünkohl-Bohnen (1/3)',
     rules: {
@@ -2117,6 +2128,10 @@ function renderTiersTab(viewMode, dietMode) {
     return;
   }
 
+  if (isVegan && currentTierView === 'planA3') {
+    currentTierView = 'rotation';
+  }
+
   document.querySelectorAll('.tier-diet-btn').forEach(btn => {
     const isAct = btn.dataset.tierDiet === currentTierDiet;
     btn.classList.toggle('active', isAct);
@@ -2125,6 +2140,9 @@ function renderTiersTab(viewMode, dietMode) {
   });
 
   document.querySelectorAll('.tier-view-btn').forEach(btn => {
+    if (btn.dataset.tierView === 'planA3') {
+      btn.style.display = isVegan ? 'none' : '';
+    }
     const isAct = btn.dataset.tierView === currentTierView;
     btn.classList.toggle('active', isAct);
     btn.classList.toggle('btn-accent', isAct);
@@ -2143,13 +2161,15 @@ function renderTiersTab(viewMode, dietMode) {
     }
   } else {
     if (currentTierView === 'rotation') {
-      banner.innerHTML = '<strong>🥛 Klassisch — 3-Plan-Rotation (2× A1 + 2× A2 + 2× B = 2/3 Minced Soy + 1/3 ohne):</strong> Frühstück mit Quark + 180 g Wasser + 4 g Flüssigstevia + 2 g Ceylon-Zimt + <strong>5 g kaltem Leinöl</strong> (0 % Blausäure/Cadmium) + Beeren + 4 g Paranuss separat (Dorschleber an 2 Tagen separat). <strong>2 Tage Plan A1</strong> (Minced Soy Airfryer + Pasta/Glasnudeln + Paprika), <strong>2 Tage Plan A2</strong> (Minced Soy Airfryer + Kartoffel-Wedges + Weißkohl-Karotten-Pfanne), <strong>2 Tage Plan B</strong> (Brokkoli-Grünkohl-Bohnen-Topf + 1 g Senfpulver). Alle 96 Pläne erfüllen 100 % aller harten Constraints.';
+      banner.innerHTML = '<strong>🥛 Klassisch — 4-Plan-Rotation (2/3 Minced Soy [A1 Pasta · A2 Kartoffel · A3 Kraut-Pfanne] + 1/3 Plan B ohne Soy):</strong> Frühstück mit Quark + 180 g Wasser + 4 g Flüssigstevia + 2 g Ceylon-Zimt + <strong>5 g kaltem Leinöl</strong> (0 % Blausäure/Cadmium) + Beeren + 4 g Paranuss separat (Dorschleber separat an 2 Tagen). <strong>Plan A1</strong> (Pasta-Bowl), <strong>Plan A2</strong> (Kartoffel-Wedges), <strong>Plan A3</strong> (<strong>Kraut-Hack-Pfanne mit 200 g Weißkohl</strong> + 1 g Senfpulver) & <strong>Plan B</strong> (Brokkoli-Grünkohl-Bohnen-Topf). Alle 112 Pläne erfüllen 100 % aller harten Constraints.';
     } else if (currentTierView === 'planA1') {
-      banner.innerHTML = '<strong>🍝 Plan A1 — Minced Soy Pasta-Bowl (2 von 6 Tagen):</strong> 100 g Minced Soy in Salzwasser rehydriert + Olivenöl-Tomatenmark-Kikkoman-Paprika-Marinade (Airfryer) + Spaghetti/Glasnudeln + Paprika TK + 4 g Hefeflocken frisch am Teller.';
+      banner.innerHTML = '<strong>🍝 Plan A1 — Minced Soy Pasta-Bowl:</strong> 100 g Minced Soy in Salzwasser rehydriert + Olivenöl-Tomatenmark-Kikkoman-Paprika-Marinade (Airfryer) + Spaghetti/Glasnudeln + Paprika TK + 4 g Hefeflocken frisch am Teller.';
     } else if (currentTierView === 'planA2') {
-      banner.innerHTML = '<strong>🥔 Plan A2 — Minced Soy Kartoffel-Wedges & Weißkohl-Karotten-Pfanne (2 von 6 Tagen):</strong> 100 g Minced Soy wie in A1 aus dem Airfryer, aber komplett andere Beilage: 150–400 g krosse Kartoffel-Wedges + deftige Weißkohl-Karotten-Zwiebel-Pfanne (+ Glasnudeln ab höheren Stufen) + 4 g Hefeflocken.';
+      banner.innerHTML = '<strong>🥔 Plan A2 — Minced Soy Kartoffel-Wedges & Weißkohl-Karotten-Pfanne:</strong> 100 g Minced Soy aus dem Airfryer + 150 g Kartoffel-Wedges + 60 g Weißkohl + 50 g Karotte (+ Glasnudeln ab höheren Stufen) + 4 g Hefeflocken.';
+    } else if (currentTierView === 'planA3') {
+      banner.innerHTML = '<strong>🥬 Plan A3 — Klassische Kraut-Hack-Pfanne (Weißkohl + 100 g Minced Soy):</strong> <strong>200 g frischer Weißkohl</strong> fein geschnitten in Zwiebel-Tomatenmark-Olivenöl geschmort + 100 g Minced Soy + Glasnudeln/Reis + Rührei. Am Ende <strong>1 g Senfpulver</strong> (Myrosinase für Weißkohl!) & <strong>4 g Hefeflocken</strong> unterrühren.';
     } else {
-      banner.innerHTML = '<strong>🥦 Plan B — Brokkoli-Grünkohl-Bohnen-Topf (2 von 6 Tagen, ohne Minced Soy):</strong> 120–125 g weiße Bohnen getrocknet + 80 g Brokkoli TK + 60 g Grünkohl TK + Reis/Glasnudeln + 1 g Senfpulver (Myrosinase!) & 4 g Hefeflocken erst nach dem Erhitzen unterrühren.';
+      banner.innerHTML = '<strong>🥦 Plan B — Brokkoli-Grünkohl-Bohnen-Topf (ohne Minced Soy):</strong> 120–125 g weiße Bohnen getrocknet + 80 g Brokkoli TK + 60 g Grünkohl TK + Reis/Glasnudeln + 1 g Senfpulver (Myrosinase!) & 4 g Hefeflocken erst nach dem Erhitzen unterrühren.';
     }
   }
 
@@ -2160,29 +2180,38 @@ function renderTiersTab(viewMode, dietMode) {
   dataset.tiers.forEach(tier => {
     const a1 = isVegan ? tier.planA1_VeganSoyPasta : tier.planA1_MincedSoyPasta;
     const a2 = isVegan ? tier.planA2_VeganSoyKartoffel : tier.planA2_MincedSoyKartoffel;
+    const a3 = !isVegan ? tier.planA3_MincedSoyWeisskohl : null;
     const b = isVegan ? tier.planB_VeganBrokkoliTofu : tier.planB_BrokkoliBohnen;
+    const planList = a3 ? [a1, a2, a3, b] : [a1, a2, b];
+    const weights = a3 ? [2, 2, 2, 3] : [1, 1, 1];
+    const wAvg = (field) => {
+      const num = planList.reduce((acc, p, i) => acc + p[field] * weights[i], 0);
+      const den = weights.reduce((a, c) => a + c, 0);
+      return +(num / den).toFixed(1);
+    };
+
     let costDay, cost6, cost30, prot, carbs, sugar, fat, fatPct, fiber, uric, selen, ok;
-    const activeSingle = currentTierView === 'planA1' ? a1 : (currentTierView === 'planA2' ? a2 : (currentTierView === 'planB' ? b : null));
+    const activeSingle = currentTierView === 'planA1' ? a1 : (currentTierView === 'planA2' ? a2 : (currentTierView === 'planA3' && a3 ? a3 : (currentTierView === 'planB' ? b : null)));
     if (activeSingle) {
       costDay = activeSingle.costEur; cost6 = +(activeSingle.costEur * 6).toFixed(2); cost30 = +(activeSingle.costEur * 30).toFixed(2);
       prot = activeSingle.proteinG; carbs = activeSingle.carbsG; sugar = activeSingle.sugarG; fat = activeSingle.fatG; fatPct = activeSingle.fatPct;
       fiber = activeSingle.fiberG; uric = activeSingle.uricMg; selen = activeSingle.selenUg; ok = activeSingle.feasible && activeSingle.hardMet;
     } else {
       costDay = tier.rotation2of3AvgCostEur; cost6 = tier.rotation6DayCostEur; cost30 = tier.rotationMonthCostEur;
-      prot = +((a1.proteinG + a2.proteinG + b.proteinG) / 3).toFixed(1);
-      carbs = +((a1.carbsG + a2.carbsG + b.carbsG) / 3).toFixed(1);
-      sugar = +((a1.sugarG + a2.sugarG + b.sugarG) / 3).toFixed(1);
-      fat = +((a1.fatG + a2.fatG + b.fatG) / 3).toFixed(1);
-      fatPct = +((a1.fatPct + a2.fatPct + b.fatPct) / 3).toFixed(1);
-      fiber = +((a1.fiberG + a2.fiberG + b.fiberG) / 3).toFixed(1);
-      uric = +((a1.uricMg + a2.uricMg + b.uricMg) / 3).toFixed(1);
-      selen = +((a1.selenUg + a2.selenUg + b.selenUg) / 3).toFixed(1);
+      prot = wAvg('proteinG');
+      carbs = wAvg('carbsG');
+      sugar = wAvg('sugarG');
+      fat = wAvg('fatG');
+      fatPct = wAvg('fatPct');
+      fiber = wAvg('fiberG');
+      uric = wAvg('uricMg');
+      selen = wAvg('selenUg');
       ok = tier.rotationAllHardMet;
     }
 
     const loadPreset = isVegan
       ? (currentTierView === 'planA2' ? 'veganA2' : (currentTierView === 'planB' ? 'veganB' : 'veganA1'))
-      : (currentTierView === 'planA2' ? 'planA2' : (currentTierView === 'planB' ? 'planB' : 'planA1'));
+      : (currentTierView === 'planA2' ? 'planA2' : (currentTierView === 'planA3' ? 'planA3' : (currentTierView === 'planB' ? 'planB' : 'planA1')));
 
     html += `<tr data-testid="tier-row-${tier.kcal}">
       <td><strong>${tier.kcal} kcal</strong></td>
@@ -2211,6 +2240,7 @@ function renderTiersTab(viewMode, dietMode) {
 function buildTierDetailHtml(tier, isVegan) {
   const planA1 = isVegan ? tier.planA1_VeganSoyPasta : tier.planA1_MincedSoyPasta;
   const planA2 = isVegan ? tier.planA2_VeganSoyKartoffel : tier.planA2_MincedSoyKartoffel;
+  const planA3 = !isVegan ? tier.planA3_MincedSoyWeisskohl : null;
   const planB = isVegan ? tier.planB_VeganBrokkoliTofu : tier.planB_BrokkoliBohnen;
   const renderCard = (title, plan) => {
     const items = (plan.items || []).filter(it => it.grams > 0.05 && it.id !== 'dessauer_leitungswasser');
@@ -2224,9 +2254,10 @@ function buildTierDetailHtml(tier, isVegan) {
     </div>`;
   };
   return `<div class="tiers-detail-grid">
-    ${renderCard(isVegan ? '🌱 V-A1: Soy-Seitan Pasta-Spinat (2/6)' : '🍝 Plan A1: Minced Soy Pasta (2/6)', planA1)}
-    ${renderCard(isVegan ? '🌱 V-A2: Soy-Seitan Kartoffel-Kohl (2/6)' : '🥔 Plan A2: Minced Soy Kartoffel-Kohl (2/6)', planA2)}
-    ${renderCard(isVegan ? '🌱 V-B: Brokkoli-Bohnen-Tofu (2/6)' : '🥦 Plan B: Brokkoli-Grünkohl-Bohnen (2/6)', planB)}
+    ${renderCard(isVegan ? '🌱 V-A1: Soy-Seitan Pasta-Spinat (2/6)' : '🍝 Plan A1: Minced Soy Pasta (2/9)', planA1)}
+    ${renderCard(isVegan ? '🌱 V-A2: Soy-Seitan Kartoffel-Kohl (2/6)' : '🥔 Plan A2: Minced Soy Kartoffel-Kohl (2/9)', planA2)}
+    ${planA3 ? renderCard('🥬 Plan A3: Kraut-Hack-Pfanne / 200 g Weißkohl (2/9)', planA3) : ''}
+    ${renderCard(isVegan ? '🌱 V-B: Brokkoli-Bohnen-Tofu (2/6)' : '🥦 Plan B: Brokkoli-Grünkohl-Bohnen (1/3)', planB)}
   </div>`;
 }
 
@@ -2264,20 +2295,29 @@ function recomputeTiersLive() {
     const stateA1 = JSON.parse(JSON.stringify(appState));
     applyNutritionPreset(isVegan ? 'veganA2' : 'planA2', 1800);
     const stateA2 = JSON.parse(JSON.stringify(appState));
+    let stateA3 = null;
+    if (!isVegan) {
+      applyNutritionPreset('planA3', 1800);
+      stateA3 = JSON.parse(JSON.stringify(appState));
+    }
     applyNutritionPreset(isVegan ? 'veganB' : 'planB', 1800);
     const stateB = JSON.parse(JSON.stringify(appState));
 
     const sweepA1 = window.NutritionOptCore.solveCalorieSweep(stateA1, { from: 1500, to: 3000, step: 100, useNiacinEquivalents: true, hardMode: true }, solver);
     const sweepA2 = window.NutritionOptCore.solveCalorieSweep(stateA2, { from: 1500, to: 3000, step: 100, useNiacinEquivalents: true, hardMode: true }, solver);
+    const sweepA3 = stateA3 ? window.NutritionOptCore.solveCalorieSweep(stateA3, { from: 1500, to: 3000, step: 100, useNiacinEquivalents: true, hardMode: true }, solver) : null;
     const sweepB = window.NutritionOptCore.solveCalorieSweep(stateB, { from: 1500, to: 3000, step: 100, useNiacinEquivalents: true, hardMode: true }, solver);
 
     const newTiers = sweepA1.map((pa1, idx) => {
       const pa2 = sweepA2[idx];
+      const pa3 = sweepA3 ? sweepA3[idx] : null;
       const pb = sweepB[idx];
       const rotState = JSON.parse(JSON.stringify(stateA1));
       if (rotState.constraints.energy_min) rotState.constraints.energy_min.value = pa1.kcalTarget;
       if (rotState.constraints.energy_max) rotState.constraints.energy_max.value = pa1.kcalTarget + 20;
-      const rot = window.NutritionOptCore.combineRotation(rotState, [pa1, pa2, pb], [1, 1, 1], { useNiacinEquivalents: true });
+      const plansArr = pa3 ? [pa1, pa2, pa3, pb] : [pa1, pa2, pb];
+      const weightsArr = pa3 ? [2, 2, 2, 3] : [1, 1, 1];
+      const rot = window.NutritionOptCore.combineRotation(rotState, plansArr, weightsArr, { useNiacinEquivalents: true });
       const toPlanObj = r => ({
         feasible: r.feasible,
         uricLimitUsed: 500,
@@ -2298,21 +2338,23 @@ function recomputeTiersLive() {
       const keyA1 = isVegan ? 'planA1_VeganSoyPasta' : 'planA1_MincedSoyPasta';
       const keyA2 = isVegan ? 'planA2_VeganSoyKartoffel' : 'planA2_MincedSoyKartoffel';
       const keyB = isVegan ? 'planB_VeganBrokkoliTofu' : 'planB_BrokkoliBohnen';
-      return {
+      const outTier = {
         kcal: pa1.kcalTarget,
         rotation2of3AvgCostEur: avgCost,
         rotation6DayCostEur: +(avgCost * 6).toFixed(2),
         rotationMonthCostEur: +(avgCost * 30).toFixed(2),
-        rotationAllHardMet: !!(pa1.feasible && pa1.allHardMet && pa2.feasible && pa2.allHardMet && pb.feasible && pb.allHardMet && rot && rot.allHardMet),
+        rotationAllHardMet: !!(plansArr.every(p => p.feasible && p.allHardMet) && rot && rot.allHardMet),
         [keyA1]: toPlanObj(pa1),
         [keyA2]: toPlanObj(pa2),
         [keyB]: toPlanObj(pb)
       };
+      if (pa3) outTier.planA3_MincedSoyWeisskohl = toPlanObj(pa3);
+      return outTier;
     });
 
     const outObj = {
       generatedAt: new Date().toISOString(),
-      rotation: isVegan ? '100% Vegan 3-Plan Live berechnet' : '3-Plan-Rotation Live berechnet',
+      rotation: isVegan ? '100% Vegan 3-Plan Live berechnet' : 'Klassisch 4-Plan-Rotation Live berechnet',
       tiers: newTiers
     };
     if (isVegan) window.TIERS_VEGAN_1500_3000 = outObj;
@@ -2337,17 +2379,19 @@ function buildTiersMarkdown() {
   dataset.tiers.forEach(t => {
     const a1 = isVegan ? t.planA1_VeganSoyPasta : t.planA1_MincedSoyPasta;
     const a2 = isVegan ? t.planA2_VeganSoyKartoffel : t.planA2_MincedSoyKartoffel;
+    const a3 = !isVegan ? t.planA3_MincedSoyWeisskohl : null;
     const b = isVegan ? t.planB_VeganBrokkoliTofu : t.planB_BrokkoliBohnen;
-    const avg = currentTierView === 'planA1' ? a1 : (currentTierView === 'planA2' ? a2 : (currentTierView === 'planB' ? b : null));
+    const avg = currentTierView === 'planA1' ? a1 : (currentTierView === 'planA2' ? a2 : (currentTierView === 'planA3' && a3 ? a3 : (currentTierView === 'planB' ? b : null)));
+    const wAvg = (f) => a3 ? ((2 * a1[f] + 2 * a2[f] + 2 * a3[f] + 3 * b[f]) / 9).toFixed(1) : ((a1[f] + a2[f] + b[f]) / 3).toFixed(1);
     const costDay = avg ? avg.costEur : t.rotation2of3AvgCostEur;
     const cost6 = avg ? +(avg.costEur * 6).toFixed(2) : t.rotation6DayCostEur;
-    const prot = avg ? avg.proteinG : ((a1.proteinG + a2.proteinG + b.proteinG) / 3).toFixed(1);
-    const carbs = avg ? avg.carbsG : ((a1.carbsG + a2.carbsG + b.carbsG) / 3).toFixed(1);
-    const fat = avg ? avg.fatG : ((a1.fatG + a2.fatG + b.fatG) / 3).toFixed(1);
-    const fatPct = avg ? avg.fatPct : ((a1.fatPct + a2.fatPct + b.fatPct) / 3).toFixed(1);
-    const fiber = avg ? avg.fiberG : ((a1.fiberG + a2.fiberG + b.fiberG) / 3).toFixed(1);
-    const uric = avg ? avg.uricMg : ((a1.uricMg + a2.uricMg + b.uricMg) / 3).toFixed(1);
-    const selen = avg ? avg.selenUg : ((a1.selenUg + a2.selenUg + b.selenUg) / 3).toFixed(1);
+    const prot = avg ? avg.proteinG : wAvg('proteinG');
+    const carbs = avg ? avg.carbsG : wAvg('carbsG');
+    const fat = avg ? avg.fatG : wAvg('fatG');
+    const fatPct = avg ? avg.fatPct : wAvg('fatPct');
+    const fiber = avg ? avg.fiberG : wAvg('fiberG');
+    const uric = avg ? avg.uricMg : wAvg('uricMg');
+    const selen = avg ? avg.selenUg : wAvg('selenUg');
     const ok = avg ? (avg.feasible && avg.hardMet) : t.rotationAllHardMet;
     lines.push(`| ${t.kcal} kcal | ${costDay.toFixed(2)} € | ${cost6.toFixed(2)} € | ${prot} g | ${carbs} g | ${fat} g (${fatPct}%) | ${fiber} g | ${uric} mg | ${selen} µg | ${ok ? 'OK' : 'WARN'} |`);
   });

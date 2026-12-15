@@ -55,16 +55,24 @@ def main():
         foods_count = driver.execute_script("return window.NutritionOpt.getState().foods.length;")
         assert foods_count == 165, f"Expected 165 foods in UI, got {foods_count}"
 
-        # Test Preset Plan A1 & Plan A2 @ 1800 kcal via Agent API + UI render
+        # Test Preset Plan A2 & Plan A3 @ 1800 kcal via Agent API + UI render
         driver.execute_script("""
             document.querySelector('[data-testid="tab-results"]').click();
             window.NutritionOpt.applyPreset('planA2', 1800);
             window.NutritionOpt.solve({ updateUI: true });
         """)
-        time.sleep(0.7)
+        time.sleep(0.6)
         a2_res = driver.execute_script("return window.NutritionOpt.getLastResult();")
         assert a2_res and a2_res["allHardMet"] is True, f"Plan A2 hard constraints not met: {a2_res}"
-        assert "Weißkohl" in driver.find_element(By.CSS_SELECTOR, '[data-testid="result-foods"]').text, "Weisskohl missing in Plan A2"
+
+        driver.execute_script("""
+            window.NutritionOpt.applyPreset('planA3', 1800);
+            window.NutritionOpt.solve({ updateUI: true });
+        """)
+        time.sleep(0.6)
+        a3_res = driver.execute_script("return window.NutritionOpt.getLastResult();")
+        assert a3_res and a3_res["allHardMet"] is True, f"Plan A3 hard constraints not met: {a3_res}"
+        assert "Weißkohl" in driver.find_element(By.CSS_SELECTOR, '[data-testid="result-foods"]').text, "Weisskohl missing in Plan A3"
 
         # Test backwards-compatible 'planA' alias -> planA1
         driver.execute_script("""
@@ -87,10 +95,10 @@ def main():
         ui_shot = ARTIFACTS / "screenshot_nutritionopt_v2_ui.png"
         driver.save_screenshot(str(ui_shot))
 
-        # Test Stufen & Rotation tab (4 view buttons + 3 detail cards)
+        # Test Stufen & Rotation tab (5 view buttons + 4 detail cards in Classic)
         driver.find_element(By.CSS_SELECTOR, '[data-testid="tab-tiers"]').click()
         time.sleep(0.4)
-        for view_key in ["rotation", "planA1", "planA2", "planB"]:
+        for view_key in ["rotation", "planA1", "planA2", "planA3", "planB"]:
             driver.find_element(By.CSS_SELECTOR, f'[data-testid="btn-tier-view-{view_key}"]').click()
             time.sleep(0.15)
             rows = driver.find_elements(By.CSS_SELECTOR, 'tr[data-testid^="tier-row-"]')
@@ -103,14 +111,15 @@ def main():
         detail_el = driver.find_element(By.ID, "tier-detail-1800")
         assert detail_el.is_displayed(), "1800 kcal detail drawer did not open"
         classic_cards = detail_el.find_elements(By.CSS_SELECTOR, ".tiers-detail-card")
-        assert len(classic_cards) == 3, f"Expected 3 cards in classic detail, got {len(classic_cards)}"
+        assert len(classic_cards) == 4, f"Expected 4 cards in classic detail, got {len(classic_cards)}"
 
         tiers_shot = ARTIFACTS / "screenshot_nutritionopt_v2_tiers.png"
         driver.save_screenshot(str(tiers_shot))
 
-        # Test Vegan toggle inside Tiers tab & Vegan Preset solve (V-A1 + V-A2)
+        # Test Vegan toggle inside Tiers tab (planA3 button hidden, 3 detail cards) & Vegan Preset solve (V-A1 + V-A2)
         driver.find_element(By.CSS_SELECTOR, '[data-testid="btn-tier-diet-vegan"]').click()
         time.sleep(0.3)
+        assert not driver.find_element(By.CSS_SELECTOR, '[data-testid="btn-tier-view-planA3"]').is_displayed(), "planA3 button should be hidden in vegan mode"
         vegan_rows = driver.find_elements(By.CSS_SELECTOR, 'tr[data-testid^="tier-row-"]')
         assert len(vegan_rows) == 16, f"Expected 16 vegan tier rows, got {len(vegan_rows)}"
         assert "Prüfen" not in driver.find_element(By.CSS_SELECTOR, '[data-testid="tiers-content"]').text

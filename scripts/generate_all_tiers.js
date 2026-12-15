@@ -85,6 +85,15 @@ function buildPlanBaseState(planKey) {
       karotte_gekocht: [0.50, 1.0],
       neu_weisskohl_roh: [0.60, 1.2]
     };
+  } else if (planKey === 'planA3') {
+    rules = {
+      ...cBase,
+      vantastic_minced_soy_sojagranulat: [1.0, 1.0],
+      neu_weisskohl_roh: [2.0, 3.5],
+      reis: [0.0, 2.2],
+      glasnudeln_trocken: [0.0, 3.8],
+      senfpulver_senfsaat_gemahlen: [0.01, 0.01]
+    };
   } else {
     rules = {
       ...cBase,
@@ -149,10 +158,12 @@ function buildPlanBaseState(planKey) {
 
   const stateA1 = buildPlanBaseState('planA1');
   const stateA2 = buildPlanBaseState('planA2');
+  const stateA3 = buildPlanBaseState('planA3');
   const stateB = buildPlanBaseState('planB');
 
   const sweepA1 = solveWithAutoProfile(stateA1, 1500, 3000, 100);
   const sweepA2 = solveWithAutoProfile(stateA2, 1500, 3000, 100);
+  const sweepA3 = solveWithAutoProfile(stateA3, 1500, 3000, 100);
   const sweepB = solveWithAutoProfile(stateB, 1500, 3000, 100);
 
   const compactItems = (res) => (res.items || []).map(it => ({
@@ -183,14 +194,15 @@ function buildPlanBaseState(planKey) {
 
   const tiersSummary = sweepA1.map((a1, idx) => {
     const a2 = sweepA2[idx];
+    const a3 = sweepA3[idx];
     const b = sweepB[idx];
-    const rotCost = (a1.totalCostEur + a2.totalCostEur + b.totalCostEur) / 3;
+    const rotCost = (2 * a1.totalCostEur + 2 * a2.totalCostEur + 2 * a3.totalCostEur + 3 * b.totalCostEur) / 9;
     const rotState = JSON.parse(JSON.stringify(stateA1));
     if (rotState.constraints.energy_min) rotState.constraints.energy_min.value = a1.kcalTarget;
     if (rotState.constraints.energy_max) rotState.constraints.energy_max.value = a1.kcalTarget + 20;
-    const avgPlan = core.combineRotation(rotState, [a1, a2, b], [1, 1, 1], { useNiacinEquivalents: true });
+    const avgPlan = core.combineRotation(rotState, [a1, a2, a3, b], [2, 2, 2, 3], { useNiacinEquivalents: true });
 
-    console.log(`${a1.kcalTarget} kcal | Rot Ø=${rotCost.toFixed(2)}€ | A1=${a1.totalCostEur.toFixed(2)}€ A2=${a2.totalCostEur.toFixed(2)}€ B=${b.totalCostEur.toFixed(2)}€ | rotOK=${avgPlan.allHardMet}`);
+    console.log(`${a1.kcalTarget} kcal | Rot Ø=${rotCost.toFixed(2)}€ | A1=${a1.totalCostEur.toFixed(2)}€ A2=${a2.totalCostEur.toFixed(2)}€ A3=${a3.totalCostEur.toFixed(2)}€ B=${b.totalCostEur.toFixed(2)}€ | rotOK=${avgPlan.allHardMet}`);
 
     return {
       kcal: a1.kcalTarget,
@@ -200,14 +212,15 @@ function buildPlanBaseState(planKey) {
       rotationAllHardMet: avgPlan.allHardMet,
       planA1_MincedSoyPasta: formatPlanSummary(a1),
       planA2_MincedSoyKartoffel: formatPlanSummary(a2),
+      planA3_MincedSoyWeisskohl: formatPlanSummary(a3),
       planB_BrokkoliBohnen: formatPlanSummary(b)
     };
   });
 
   fs.writeFileSync(path.join(REPO, 'tiers_1500_3000.json'), JSON.stringify({
     generatedAt: new Date().toISOString(),
-    rotation: '3-Plan-Rotation (je 1/3): A1 Minced Soy Pasta + A2 Minced Soy Kartoffel-Weißkohl + B Brokkoli-Grünkohl-Bohnen',
+    rotation: 'Klassisch 4-Plan-Rotation (2/3 Soy: A1 Pasta, A2 Kartoffel, A3 Weißkohl-Krautpfanne + 1/3 B Brokkoli-Bohnen)',
     tiers: tiersSummary
   }, null, 2), 'utf-8');
-  console.log('\nSaved tiers_1500_3000.json with', tiersSummary.length, 'tiers (48 classic plans)!');
+  console.log('\nSaved tiers_1500_3000.json with', tiersSummary.length, 'tiers (64 classic plans)!');
 })();
